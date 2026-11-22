@@ -25,8 +25,8 @@ export function SectionHeading({
         {description && (
           <p
             className={cn(
-              'mt-4 max-w-xl text-sm leading-7 text-muted-foreground',
-              light && 'text-slate-300',
+              'mt-4 max-w-xl text-sm leading-7 text-ink-soft',
+              light && 'text-paper/80',
             )}
           >
             {description}
@@ -34,7 +34,7 @@ export function SectionHeading({
         )}
       </div>
       {href && (
-        <Link href={href} className={cn('text-link', light && 'text-white')}>
+        <Link href={href} className={cn('text-link', light && 'text-paper')}>
           {linkLabel}
           <ArrowUpRight className="size-4" />
         </Link>

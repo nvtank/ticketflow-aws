@@ -1,4 +1,5 @@
 'use client';
+
 import { useQuery } from '@tanstack/react-query';
 import { Search, SlidersHorizontal } from 'lucide-react';
 import Link from 'next/link';
@@ -11,12 +12,16 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { Input } from '@/components/ui/input';
 import { EventGrid } from './event-card';
 import { QueryNotice } from './event-detail';
-const control = 'h-11 w-full rounded-xl border bg-card px-3 text-sm';
+
+const control =
+  'h-11 w-full rounded-[10px] border border-ink/20 bg-paper px-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-accent';
+
 export function EventCatalog({ searchable = false }: { searchable?: boolean }) {
-  const params = useSearchParams(),
-    router = useRouter();
-  const query = params.get('q') ?? '',
-    category = params.get('category') ?? '';
+  const params = useSearchParams();
+  const router = useRouter();
+  const query = params.get('q') ?? '';
+  const category = params.get('category') ?? '';
+
   const filter = new URLSearchParams(params.toString());
   filter.set('pageSize', searchable ? '9' : '6');
   for (const key of ['from', 'to']) {
@@ -26,24 +31,27 @@ export function EventCatalog({ searchable = false }: { searchable?: boolean }) {
       if (Number.isFinite(date.getTime())) filter.set(key, date.toISOString());
     }
   }
+
   const events = useQuery({
     queryKey: ['events', 'catalog', filter.toString()],
     queryFn: ({ signal }) =>
       apiGet(`/events?${filter}`, eventListSchema, { signal, anonymous: true }),
     retry: false,
   });
+
   const goPage = (page: number) => {
     const next = new URLSearchParams(params.toString());
     next.set('page', String(page));
     router.push(`/events?${next}`);
   };
+
   return (
     <div>
       {searchable && (
         <form
           key={params.toString()}
           id="search"
-          className="mb-9 scroll-mt-32 rounded-2xl border bg-card p-5 shadow-sm md:p-6"
+          className="mb-10 scroll-mt-32 rounded-[16px] border border-dashed border-ink/25 bg-paper-2 p-5 md:p-6"
           onSubmit={(event) => {
             event.preventDefault();
             const next = new URLSearchParams();
@@ -54,9 +62,9 @@ export function EventCatalog({ searchable = false }: { searchable?: boolean }) {
             router.push(`/events?${next}`);
           }}
         >
-          <p className="mb-4 flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-            <SlidersHorizontal className="size-4" />
-            Tìm đúng trải nghiệm dành cho bạn
+          <p className="ds-mono mb-4 flex items-center gap-2 text-accent">
+            <SlidersHorizontal className="size-3.5" />
+            BỘ LỌC SÂN KHẤU · TÌM ĐÚNG ĐÊM DIỄN DÀNH CHO BẠN
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <label className="sr-only" htmlFor="event-search">
@@ -65,19 +73,19 @@ export function EventCatalog({ searchable = false }: { searchable?: boolean }) {
             <Input
               id="event-search"
               name="q"
-              placeholder="Bạn muốn trải nghiệm điều gì?"
+              placeholder="Bạn muốn trải nghiệm đêm diễn nào?"
               defaultValue={query}
               maxLength={120}
             />
-            <Button type="submit">
+            <Button type="submit" variant="stub">
               <Search />
               Tìm kiếm
             </Button>
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="text-xs text-muted-foreground">
+            <label className="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-soft uppercase">
               Danh mục
-              <select className={control + ' mt-1'} name="category" defaultValue={category}>
+              <select className={control + ' mt-1.5'} name="category" defaultValue={category}>
                 <option value="">Tất cả danh mục</option>
                 {EVENT_CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -86,33 +94,38 @@ export function EventCatalog({ searchable = false }: { searchable?: boolean }) {
                 ))}
               </select>
             </label>
-            <label className="text-xs text-muted-foreground">
+            <label className="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-soft uppercase">
               Địa điểm
               <Input
-                className="mt-1"
+                className="mt-1.5"
                 name="city"
                 placeholder="Ví dụ: Đà Nẵng"
                 defaultValue={params.get('city') ?? ''}
                 maxLength={100}
               />
             </label>
-            <label className="text-xs text-muted-foreground">
+            <label className="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-soft uppercase">
               Từ ngày
               <Input
-                className="mt-1"
+                className="mt-1.5"
                 type="date"
                 name="from"
                 defaultValue={params.get('from') ?? ''}
               />
             </label>
-            <label className="text-xs text-muted-foreground">
+            <label className="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-soft uppercase">
               Đến ngày
-              <Input className="mt-1" type="date" name="to" defaultValue={params.get('to') ?? ''} />
+              <Input
+                className="mt-1.5"
+                type="date"
+                name="to"
+                defaultValue={params.get('to') ?? ''}
+              />
             </label>
-            <label className="text-xs text-muted-foreground">
+            <label className="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-soft uppercase">
               Giá từ (VND)
               <Input
-                className="mt-1"
+                className="mt-1.5"
                 type="number"
                 name="minPrice"
                 min={0}
@@ -120,10 +133,10 @@ export function EventCatalog({ searchable = false }: { searchable?: boolean }) {
                 defaultValue={params.get('minPrice') ?? ''}
               />
             </label>
-            <label className="text-xs text-muted-foreground">
+            <label className="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-soft uppercase">
               Giá đến (VND)
               <Input
-                className="mt-1"
+                className="mt-1.5"
                 type="number"
                 name="maxPrice"
                 min={0}
@@ -131,10 +144,10 @@ export function EventCatalog({ searchable = false }: { searchable?: boolean }) {
                 defaultValue={params.get('maxPrice') ?? ''}
               />
             </label>
-            <label className="text-xs text-muted-foreground">
+            <label className="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-soft uppercase">
               Sắp xếp
               <select
-                className={control + ' mt-1'}
+                className={control + ' mt-1.5'}
                 name="sort"
                 defaultValue={params.get('sort') ?? 'date'}
               >
@@ -145,13 +158,14 @@ export function EventCatalog({ searchable = false }: { searchable?: boolean }) {
             </label>
             <Link
               href="/events"
-              className="self-end py-3 text-center text-sm text-primary underline"
+              className="self-end py-3 text-center font-mono text-xs font-semibold text-accent uppercase underline hover:text-ink"
             >
               Xóa bộ lọc
             </Link>
           </div>
         </form>
       )}
+
       {events.isPending || events.isError ? (
         <QueryNotice
           pending={events.isPending}
@@ -169,7 +183,7 @@ export function EventCatalog({ searchable = false }: { searchable?: boolean }) {
           {searchable && (
             <nav
               aria-label="Phân trang sự kiện"
-              className="mt-8 flex flex-wrap items-center justify-center gap-4"
+              className="mt-10 flex flex-wrap items-center justify-center gap-4"
             >
               <Button
                 variant="outline"
@@ -178,7 +192,7 @@ export function EventCatalog({ searchable = false }: { searchable?: boolean }) {
               >
                 Trang trước
               </Button>
-              <p className="text-sm">
+              <p className="ds-mono text-ink-soft">
                 {events.data.pagination.page}/{Math.max(1, events.data.pagination.totalPages)} ·{' '}
                 {events.data.pagination.total} sự kiện
               </p>

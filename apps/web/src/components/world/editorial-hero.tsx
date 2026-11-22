@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Reveal } from '@/components/motion/reveal';
+import { findManifestImage } from '@/lib/images';
 import { SectionLabel, WorldLink } from './primitives';
 
 export function EditorialHero({
@@ -21,34 +22,48 @@ export function EditorialHero({
   action?: { href: string; label: string };
   children?: ReactNode;
 }) {
+  const manifestImg = findManifestImage(image);
+
   return (
     <section className="editorial-hero">
-      <div className="container editorial-hero-grid">
-        <Reveal className="editorial-hero-copy">
-          <nav aria-label="Đường dẫn" className="editorial-breadcrumb">
-            <Link href="/">Trang chủ</Link>
+      <div className="stage-container editorial-hero-grid">
+        <Reveal>
+          <nav
+            aria-label="Đường dẫn"
+            className="ds-mono mb-5 flex items-center gap-2 text-ink-soft"
+          >
+            <Link href="/" className="hover:text-accent">
+              Trang chủ
+            </Link>
             <span aria-hidden="true">/</span>
-            <span>{eyebrow}</span>
+            <span className="text-ink">{eyebrow}</span>
           </nav>
           <SectionLabel>{eyebrow}</SectionLabel>
           <h1>{title}</h1>
-          <p className="editorial-description">{description}</p>
-          {action && <WorldLink href={action.href}>{action.label}</WorldLink>}
+          <p>{description}</p>
+          {action && (
+            <div className="mt-7">
+              <WorldLink href={action.href}>{action.label}</WorldLink>
+            </div>
+          )}
           {children}
         </Reveal>
+
         <Reveal className="editorial-hero-media">
           <Image
-            src={image}
+            src={manifestImg?.src ?? image}
             alt={alt}
             fill
             priority
-            sizes="(min-width: 1024px) 40vw, 90vw"
+            fetchPriority="high"
+            placeholder={manifestImg?.blurDataURL ? 'blur' : 'empty'}
+            blurDataURL={manifestImg?.blurDataURL}
+            sizes="(min-width: 1024px) 42vw, 96vw"
             className="object-cover"
           />
-          <div className="editorial-media-shade" />
-          <span className="editorial-media-mark">TIKFLOW / LIVE EXPERIENCES</span>
-          <span className="editorial-media-cross" aria-hidden="true">
-            +
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
+          <span className="ds-mono absolute bottom-4 left-4 rounded-md bg-paper/92 px-3 py-1 text-ink">
+            TIKFLOW / DAYLIGHT STAGE
           </span>
         </Reveal>
       </div>

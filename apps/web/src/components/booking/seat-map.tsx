@@ -7,11 +7,11 @@ import { formatCurrency } from '@/lib/utils';
 import { LayoutCanvas } from '@/components/seating/layout-canvas';
 import { Button } from '@/components/ui/button';
 const styles = {
-  AVAILABLE: 'bg-success/15 text-success hover:bg-success/25',
-  HELD_BY_ME: 'bg-info/20 text-info',
-  HELD_BY_OTHERS: 'bg-warning/20 text-warning',
-  SOLD: 'bg-border text-muted-foreground',
-  UNAVAILABLE: 'bg-muted text-muted-foreground',
+  AVAILABLE: 'border border-success/40 bg-success/12 text-success hover:bg-success/22',
+  HELD_BY_ME: 'border border-info/40 bg-info/15 text-info',
+  HELD_BY_OTHERS: 'border border-warning/40 bg-warning/15 text-warning',
+  SOLD: 'bg-ink/10 text-ink-soft/70',
+  UNAVAILABLE: 'bg-paper-2 text-ink-soft/50',
 };
 const labels = {
   AVAILABLE: 'Còn trống',
