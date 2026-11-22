@@ -153,7 +153,11 @@ export function Navbar() {
   // Smooth GSAP morph between full ticket navbar and compact floating pill
   useGSAP(
     () => {
-      if (!shellRef.current || prefersReducedMotion()) return;
+      if (!shellRef.current) return;
+      if (prefersReducedMotion()) {
+        shellRef.current.style.maxWidth = compact ? '520px' : '1408px';
+        return;
+      }
       gsap.to(shellRef.current, {
         maxWidth: compact ? 520 : 1408,
         duration: dur.sm,
@@ -221,7 +225,7 @@ export function Navbar() {
               className="ds-perf-rule-v hidden h-8 md:block"
             />
 
-            <SectionIndicator className={compact ? 'lg:hidden' : undefined} />
+            <SectionIndicator />
           </div>
 
           {/* Center navigation links (hidden cleanly when collapsed to compact pill) */}

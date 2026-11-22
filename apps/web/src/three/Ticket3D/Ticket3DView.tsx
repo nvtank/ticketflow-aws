@@ -1,10 +1,12 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { View, PerspectiveCamera } from '@react-three/drei';
 import * as THREE from 'three';
 import { stageTelemetry, useStageStore } from '@/lib/lenis';
+import { hasWebGLSupport } from '@/three/Stage';
+import { ConcertTicket } from '@/components/ticket/ConcertTicket';
 import {
   generateTicketSerial,
   resolveTicketVisuals,
@@ -12,6 +14,8 @@ import {
   type ConcertTicketSeat,
   type TicketTemplateId,
 } from '@/components/ticket/ticketTemplates';
+
+const subscribeNoop = () => () => {};
 
 const foilVertexShader = /* glsl */ `
   varying vec2 vUv;
@@ -371,11 +375,19 @@ export function Ticket3DView({
   className?: string;
 }) {
   const reducedMotion = useStageStore((s) => s.reducedMotion);
+  const webglReady = useSyncExternalStore(subscribeNoop, hasWebGLSupport, () => false);
   const dragRot = useRef({ x: 0, y: 0 });
   const dragging = useRef<{ active: boolean; x: number; y: number }>({ active: false, x: 0, y: 0 });
 
-  if (reducedMotion) {
-    return null;
+  if (reducedMotion || !webglReady) {
+    return (
+      <div className="space-y-3">
+        <ConcertTicket concert={concert} seat={seat} variant={variant} interactive showActions />
+        <p className="ds-mono text-center text-ink-soft">
+          CHẾ ĐỘ VÉ TƯƠNG TÁC 3D CSS (THIẾT BỊ ĐANG TẮT WEBGL HOẶC GIẢM CHUYỂN ĐỘNG)
+        </p>
+      </div>
+    );
   }
 
   return (

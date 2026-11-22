@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { ArrowDownRight, ArrowUpRight, Sparkles } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
@@ -14,10 +14,13 @@ import { scrollToTarget, stageTelemetry, useStageStore } from '@/lib/lenis';
 import { useSectionTheme } from '@/hooks/useSectionTheme';
 import { useMagnetic } from '@/hooks/useMagnetic';
 import { StageLink } from '@/components/nav/TicketTransition';
+import { hasWebGLSupport } from '@/three/Stage';
 import {
   heroBackdropFragmentShader,
   heroBackdropVertexShader,
 } from '@/three/shaders/ribbon.glsl';
+
+const subscribeNoop = () => () => {};
 
 function HeroRipplePlane({ src, width, height }: { src: string; width: number; height: number }) {
   const texture = useLoader(THREE.TextureLoader, src);
@@ -100,6 +103,7 @@ export function Hero() {
   const bridgeTitleRef = useRef<HTMLDivElement>(null);
   const ctaRef = useMagnetic<HTMLAnchorElement>(0.34);
   const reducedMotion = useStageStore((s) => s.reducedMotion);
+  const webglReady = useSyncExternalStore(subscribeNoop, hasWebGLSupport, () => false);
 
   useSectionTheme(sectionRef, {
     code: 'SEC.01',
@@ -224,7 +228,7 @@ export function Hero() {
                 className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-paper/35 via-transparent to-highlight/15"
               />
               {/* Interactive WebGL pointer-ripple displacement view inside the single shared Canvas */}
-              {!reducedMotion && (
+              {!reducedMotion && webglReady && (
                 <div className="pointer-events-none absolute inset-0 hidden sm:block">
                   <View className="size-full">
                     <OrthographicCamera makeDefault position={[0, 0, 1]} left={-1} right={1} top={1} bottom={-1} />
@@ -233,13 +237,13 @@ export function Hero() {
                 </div>
               )}
 
-              {/* Printed edition badge inside frame */}
-              <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-ink/15 bg-paper/90 px-4 py-2.5 backdrop-blur-md">
+              {/* Printed edition badge inside frame — compact on mobile so stage light shines */}
+              <div className="absolute right-3 bottom-3 left-3 hidden items-center justify-between gap-2 rounded-xl border border-ink/15 bg-paper/90 px-4 py-2.5 backdrop-blur-md sm:flex">
                 <span className="ds-mono text-ink">
                   LIVE STAGE FEED · DI CHUỘT ĐỂ GỢN SÓNG ÁNH SÁNG
                 </span>
                 <span className="rounded bg-accent px-2 py-0.5 font-mono text-[10px] font-bold text-white">
-                  1800×1200 RAW
+                  DAYLIGHT 1800PX
                 </span>
               </div>
             </div>

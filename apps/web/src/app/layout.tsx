@@ -13,6 +13,7 @@ import './globals.css';
 import './site-ui.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://127.0.0.1:3000'),
   title: { default: 'TikFlow — Daylight Stage · Tạo & Đặt Vé Concert', template: '%s | TikFlow' },
   description:
     'Nền tảng tạo và đặt vé concert TikFlow theo phong cách Daylight Stage — sân khấu giữa ban ngày, chọn ghế trực quan và sở hữu tấm vé in ấn độc bản cho từng đêm diễn.',

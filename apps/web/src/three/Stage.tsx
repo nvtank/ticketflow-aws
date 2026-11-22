@@ -11,6 +11,30 @@ import { Canvas } from '@react-three/fiber';
 import { View } from '@react-three/drei';
 import { LightRibbonMesh } from './LightRibbon/LightRibbonMesh';
 
+let cachedWebGLSupport: boolean | null = null;
+
+/**
+ * Safely probes WebGL availability once on the client without instantiating
+ * THREE.WebGLRenderer, preventing noisy console errors on WebGL-disabled runtimes.
+ */
+export function hasWebGLSupport(): boolean {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return false;
+  if (cachedWebGLSupport !== null) return cachedWebGLSupport;
+  try {
+    const canvas = document.createElement('canvas');
+    const gl =
+      canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: false }) ||
+      canvas.getContext('webgl', { failIfMajorPerformanceCaveat: false });
+    cachedWebGLSupport = Boolean(gl);
+    if (gl && 'getExtension' in gl) {
+      (gl as WebGLRenderingContext).getExtension('WEBGL_lose_context')?.loseContext();
+    }
+  } catch {
+    cachedWebGLSupport = false;
+  }
+  return cachedWebGLSupport;
+}
+
 class WebGLErrorBoundary extends Component<
   { fallback: ReactNode; children: ReactNode },
   { hasError: boolean }
@@ -35,6 +59,8 @@ function subscribeHidden(cb: () => void) {
   document.addEventListener('visibilitychange', cb);
   return () => document.removeEventListener('visibilitychange', cb);
 }
+
+const subscribeNoop = () => () => {};
 
 export function LightRibbonSvgFallback() {
   return (
@@ -69,6 +95,7 @@ export function LightRibbonSvgFallback() {
 }
 
 export default function Stage() {
+  const webglReady = useSyncExternalStore(subscribeNoop, hasWebGLSupport, () => false);
   const isMobile = useSyncExternalStore(
     subscribeMobile,
     () => window.matchMedia('(max-width: 768px)').matches,
@@ -81,7 +108,7 @@ export default function Stage() {
   );
   const [contextLost, setContextLost] = useState(false);
 
-  if (contextLost) {
+  if (!webglReady || contextLost) {
     return <LightRibbonSvgFallback />;
   }
 
