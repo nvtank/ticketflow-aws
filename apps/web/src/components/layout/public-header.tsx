@@ -1,9 +1,7 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
-import { FlowNavigation } from '@/components/home/flow/navigation';
+import { Navbar } from '@/components/nav/Navbar';
 
 export function PublicHeader() {
-  const pathname = usePathname();
-  return <FlowNavigation interior={pathname !== '/'} />;
+  return <Navbar />;
 }
