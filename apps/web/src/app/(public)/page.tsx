@@ -1,45 +1,42 @@
 import type { Metadata } from 'next';
-import { FlowExperience } from '@/components/home/flow/motion';
-import {
-  HeroSection,
-  MarqueeSection,
-  CategoriesSection,
-  FlowInterlude,
-  ImmersiveSection,
-  OrganizerSection,
-  FinaleSection,
-} from '@/components/home/flow/sections';
-import { FeaturedEvents, TrendingEvents } from '@/components/home/flow/events';
-import { TicketShowcase, BookingExperience } from '@/components/home/flow/tickets';
-import 'lenis/dist/lenis.css';
+import { Hero } from '@/components/sections/Hero';
+import { Marquee } from '@/components/sections/Marquee';
+import { FeaturedConcerts } from '@/components/sections/FeaturedConcerts';
+import { Lineup } from '@/components/sections/Lineup';
+import { Venue } from '@/components/sections/Venue';
+import { TicketShowcase } from '@/components/sections/TicketShowcase';
+import { Schedule } from '@/components/sections/Schedule';
+import { Gallery } from '@/components/sections/Gallery';
+import { Faq } from '@/components/sections/Faq';
+import { Cta } from '@/components/sections/Cta';
+import { Footer } from '@/components/sections/Footer';
+import { PerforationDivider } from '@/components/ui/PerforationDivider';
+
 export const metadata: Metadata = {
-  title: 'TikFlow — Don’t just watch. Be part of it.',
+  title: 'TikFlow — Daylight Stage · Sân Khấu Concert Giữa Ban Ngày',
   description:
-    'Discover events and book your next experience with TikFlow. Live music, festivals, workshops and memories beyond the screen.',
+    'Trải nghiệm khám phá và đặt vé concert trên sân khấu ban ngày: chọn ghế thời gian thực, dải ánh sáng WebGL tương tác và tấm vé offset độc bản cho mỗi đêm diễn.',
 };
+
 export default function HomePage() {
   return (
-    <FlowExperience>
-      <link
-        rel="preload"
-        href="/assets/fonts/anton-regular.ttf"
-        as="font"
-        type="font/ttf"
-        crossOrigin="anonymous"
-      />
-      <HeroSection />
-      <MarqueeSection />
-      <FeaturedEvents />
-      <CategoriesSection />
-      <FlowInterlude />
-      <ImmersiveSection />
-      <div id="ticket">
-        <TicketShowcase />
-      </div>
-      <BookingExperience />
-      <TrendingEvents />
-      <OrganizerSection />
-      <FinaleSection />
-    </FlowExperience>
+    <div className="relative">
+      <Hero />
+      <Marquee />
+      <FeaturedConcerts />
+      <PerforationDivider code="CUT.02" label="ĐỘI HÌNH NGHỆ SĨ" />
+      <Lineup />
+      <Venue />
+      <PerforationDivider code="CUT.05" label="TẤM VÉ OFFSET 3D" />
+      <TicketShowcase />
+      <PerforationDivider code="CUT.06" label="BẢNG GIỜ SÂN KHẤU" />
+      <Schedule />
+      <PerforationDivider code="CUT.07" label="KHOẢNH KHẮC LIVE" />
+      <Gallery />
+      <PerforationDivider code="CUT.08" label="GIẢI ĐÁP" />
+      <Faq />
+      <Cta />
+      <Footer />
+    </div>
   );
 }

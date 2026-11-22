@@ -1,5 +1,5 @@
-import { FlowFooter } from '@/components/home/flow/footer';
+import { Footer } from '@/components/sections/Footer';
 
 export function PublicFooter() {
-  return <FlowFooter />;
+  return <Footer />;
 }
