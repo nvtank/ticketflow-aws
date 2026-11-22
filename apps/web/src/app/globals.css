@@ -1,22 +1,46 @@
 @import 'tailwindcss';
 
 :root {
-  --background: #090b13;
-  --foreground: #f8f9fb;
-  --card: #141722;
-  --primary: #c8ff5f;
-  --primary-foreground: #090b13;
-  --secondary: #b6b0ff;
-  --accent: #86dce6;
-  --muted: #1d2130;
-  --muted-foreground: #a6acbc;
-  --border: #303544;
-  --ring: #c8ff5f;
-  --radius: 0.875rem;
-  --success: #7ee2ae;
-  --warning: #f5ce7b;
-  --danger: #ff9b9b;
-  --info: #86dce6;
+  color-scheme: light;
+
+  /* ── Daylight Stage Core Palette ── */
+  --paper: #f5f1ea;
+  --paper-2: #ece6db;
+  --paper-3: #e3dbcd;
+  --ink: #121110;
+  --ink-soft: #5b5650;
+  --line: rgba(18, 17, 16, 0.12);
+  --line-strong: rgba(18, 17, 16, 0.24);
+  --accent: #ff4a1c;
+  --accent-2: #2f45ff;
+  --highlight: #e9ff5b;
+
+  /* ── Semantic Application Tokens (AA contrast on light paper) ── */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-2);
+  --primary: var(--accent);
+  --primary-foreground: #ffffff;
+  --secondary: var(--accent-2);
+  --muted: #e6dfd2;
+  --muted-foreground: var(--ink-soft);
+  --border: var(--line);
+  --ring: var(--accent);
+  --radius: 0.75rem;
+
+  --success: #147a45;
+  --warning: #a85206;
+  --danger: #c81e1e;
+  --info: #1d4ed8;
+
+  /* ── Typography ── */
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+  /* ── Grid & Spacing ── */
+  --grid-gutter: clamp(16px, 2vw, 32px);
+  --stage-max: 1440px;
 }
 
 @theme inline {
@@ -31,404 +55,388 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
-  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-highlight: var(--highlight);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-info: var(--info);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
 }
 
-* {
-  border-color: var(--border);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-color: var(--line);
 }
+
 html {
-  scroll-behavior: smooth;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
 }
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
-  background: var(--background);
-  color: var(--foreground);
+  min-height: 100dvh;
+  background-color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
+
+/* Custom cursor active state hides native cursor only on fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  body.ds-custom-cursor,
+  body.ds-custom-cursor a,
+  body.ds-custom-cursor button,
+  body.ds-custom-cursor [role='button'] {
+    cursor: none;
+  }
+}
+
+/* Subtle archival print paper grain across the entire viewport (3.8% opacity) */
+.ds-paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Selection in signature stage highlighter lime */
+::selection {
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+/* Keyboard focus indicator: perforated dashed border in --accent */
+:focus-visible {
+  outline: 2px dashed var(--accent);
+  outline-offset: 4px;
+}
+
 button,
 a,
 input,
-select {
+select,
+textarea {
   -webkit-tap-highlight-color: transparent;
 }
+
+:where(button, a) {
+  touch-action: manipulation;
+}
+
 button:not(:disabled),
 select {
   cursor: pointer;
 }
-:focus-visible {
-  outline: 3px solid var(--ring);
-  outline-offset: 4px;
-}
-::selection {
-  background: var(--primary);
-  color: var(--primary-foreground);
-}
+
+/* Accessible skip link */
 .skip-link {
   position: fixed;
-  top: -100px;
+  top: -120px;
   left: 16px;
-  z-index: 100;
-  border-radius: 8px;
-  background: var(--primary);
-  padding: 12px 20px;
-  color: var(--primary-foreground);
+  z-index: 120;
+  border: 1px dashed var(--ink);
+  border-radius: 6px;
+  background: var(--highlight);
+  padding: 10px 18px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
 }
-.skip-link:focus {
-  top: 12px;
+
+.skip-link:focus-visible {
+  top: 16px;
 }
+
+/* Visually hidden accessibility utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* 12-column Daylight Stage layout container */
+.stage-container,
 .container {
-  width: min(100% - 40px, 1240px);
+  width: min(100% - clamp(24px, 4vw, 64px), var(--stage-max));
   margin-inline: auto;
 }
-.hero-grid {
+
+.stage-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gutter);
+}
+
+/* Subtle architectural print grid backdrop */
+.ds-print-grid {
   background-image:
-    linear-gradient(#ffffff05 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff05 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%, 100% 120px;
 }
-.text-balance {
-  text-wrap: balance;
+
+/* ── Ticket Motif Primitives ── */
+
+/* True see-through semi-circular notches at top & bottom of a vertical tear line */
+.ds-ticket-notched {
+  position: relative;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
-@keyframes pulse-soft {
+
+/* True see-through perforated horizontal divider */
+.ds-perf-rule-h {
+  height: 10px;
+  width: 100%;
+  background-image: radial-gradient(circle, var(--line-strong) 1.5px, transparent 1.7px);
+  background-size: 14px 10px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* True see-through perforated vertical divider */
+.ds-perf-rule-v {
+  width: 10px;
+  align-self: stretch;
+  background-image: radial-gradient(circle, var(--line-strong) 1.5px, transparent 1.7px);
+  background-size: 10px 12px;
+  background-repeat: repeat-y;
+  background-position: center;
+}
+
+/* Ticket stub button shape with semi-circular side notches */
+.ds-stub-shape {
+  position: relative;
+  border-radius: 6px;
+  -webkit-mask-image:
+    radial-gradient(circle 6px at 0 50%, transparent 98%, #000 100%),
+    radial-gradient(circle 6px at 100% 50%, transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 6px at 0 50%, transparent 98%, #000 100%),
+    radial-gradient(circle 6px at 100% 50%, transparent 98%, #000 100%);
+  mask-composite: intersect;
+}
+
+/* Mono metadata stamp */
+.ds-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ds-display {
+  font-family: var(--font-display);
+  font-variation-settings:
+    'opsz' 144,
+    'SOFT' 40,
+    'WONK' 1;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+}
+
+/* Loading perforation animation (opts in only when motion is not reduced) */
+@keyframes ds-perf-march {
+  from {
+    background-position: 0 center;
+  }
+  to {
+    background-position: 28px center;
+  }
+}
+
+.ds-perf-loading {
+  background-image: radial-gradient(circle, currentColor 2px, transparent 2.4px);
+  background-size: 14px 10px;
+  background-repeat: repeat-x;
+  background-position: 0 center;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ds-perf-march 0.7s linear infinite;
+  }
+}
+
+@keyframes ds-pulse-paper {
   50% {
-    opacity: 0.45;
+    opacity: 0.48;
   }
 }
+
 .skeleton {
-  animation: pulse-soft 1.7s ease-in-out infinite;
-}
-@media (min-width: 768px) {
-  .container {
-    width: min(100% - 80px, 1240px);
+  background: var(--paper-3);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ds-pulse-paper 1.6s ease-in-out infinite;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  .ds-paper-grain {
+    opacity: 0.025;
   }
 }
 
 @layer components {
-  /* Shared public experience: one visual language across discovery and checkout. */
   :where(section[id]) {
-    scroll-margin-top: 100px;
+    scroll-margin-top: 108px;
   }
-  :where(button, a) {
-    touch-action: manipulation;
-  }
+
   .eyebrow {
-    color: var(--primary);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
+    color: var(--accent);
   }
+
+  .eyebrow::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
   .display-title {
-    font-size: clamp(2.4rem, 5.6vw, 4.8rem);
-    font-weight: 750;
-    line-height: 1.15;
-    letter-spacing: -0.055em;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 5.4rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: var(--ink);
     text-wrap: balance;
   }
+
   .section-title {
-    font-size: clamp(1.8rem, 3.1vw, 2.7rem);
-    line-height: 1.23;
-    font-weight: 720;
-    letter-spacing: -0.045em;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
     text-wrap: balance;
   }
+
   .text-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    color: var(--primary);
-    font-size: 0.8rem;
-    font-weight: 650;
+    gap: 0.45rem;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent);
+    padding-bottom: 2px;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
-  .text-link svg {
-    transition: transform 0.25s ease;
+
+  .text-link:hover {
+    color: var(--accent);
   }
-  .text-link:hover svg {
-    transform: translate(2px, -2px);
-  }
+
   .page-intro {
     position: relative;
     overflow: hidden;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px dashed var(--line-strong);
     padding-block: clamp(32px, 5vw, 72px);
-    background: radial-gradient(ellipse at 90% 0%, #c8ff5f0a, transparent 60%), var(--background);
+    background:
+      radial-gradient(ellipse at 92% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 58%),
+      var(--paper);
   }
-  .experience-hero {
-    position: relative;
-    overflow: hidden;
-    background: radial-gradient(ellipse at 25% 10%, #292052 0, transparent 55%), #0b1020;
-    color: white;
-  }
-  .hero-title {
-    font-size: clamp(3.7rem, 7.1vw, 6.3rem);
-    font-weight: 760;
-    line-height: 1.06;
-    letter-spacing: -0.065em;
-  }
-  .hero-search {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    max-width: 480px;
-    padding: 0.4rem 0.4rem 0.4rem 0.85rem;
-    border: 1px solid #ffffff25;
-    border-radius: 16px;
-    background: #ffffff08;
-  }
-  .hero-search:focus-within {
-    border-color: #a78bfa;
-    box-shadow: 0 0 0 3px #a78bfa22;
-  }
-  .hero-collage {
-    position: relative;
-    min-width: 0;
-    padding: 20px 8px 35px;
-  }
-  .hero-photo {
-    position: relative;
-    height: 520px;
-    overflow: hidden;
-    border-radius: 150px 24px 24px 24px;
-    border: 1px solid #ffffff20;
-    transform: rotate(2deg);
-    background: #27203b;
-  }
-  .hero-photo img {
-    height: 110%;
-    top: -5%;
-  }
-  .hero-note {
-    position: absolute;
-    bottom: 15px;
-    left: -24px;
-    right: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 18px;
-    border-radius: 18px;
-    background: #fff;
-    color: var(--foreground);
-    box-shadow: 0 15px 50px #0003;
-    transform: rotate(-3deg);
-  }
-  .hero-stamp {
-    position: absolute;
-    top: 0;
-    right: 0;
-    display: grid;
-    align-content: center;
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    background: #bef264;
-    color: #172515;
-    font-size: 13px;
-    font-weight: 800;
-    line-height: 1.4;
-    text-align: center;
-    transform: rotate(13deg);
-  }
-  .flow-cta {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-    overflow: hidden;
-    border-radius: 28px;
-    padding: clamp(28px, 5vw, 60px);
-    background: radial-gradient(ellipse at 80% 0%, #c8ff5f12 0%, transparent 65%), var(--card);
-    color: white;
-  }
-  .flow-cta:before {
-    content: '';
-    position: absolute;
-    width: 400px;
-    height: 400px;
-    right: 0;
-    top: -150px;
-    border: 1px solid #ffffff20;
-    border-radius: 50%;
-    box-shadow:
-      0 0 0 55px #ffffff06,
-      0 0 0 110px #ffffff04;
-    pointer-events: none;
-  }
+
   .experience-card {
     overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--paper-2);
     transition:
-      transform 0.3s ease,
-      box-shadow 0.3s ease,
-      border-color 0.3s ease;
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.35s ease,
+      border-color 0.25s ease;
   }
+
   .experience-card:hover {
-    border-color: #c8ff5f66;
-    box-shadow: 0 18px 40px -20px #0009;
-    transform: translateY(-4px);
-  }
-  .artist-art {
-    --art-color: #9471f0;
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: #19152b;
-    color: #ece4ff;
-  }
-  .artist-art[data-color='cyan'] {
-    --art-color: #3ad0d0;
-    background: #092c39;
-    color: #c9ffef;
-  }
-  .artist-art[data-color='rose'] {
-    --art-color: #ee7ca5;
-    background: #3a172b;
-    color: #ffdeed;
-  }
-  .artist-art[data-color='amber'] {
-    --art-color: #eebc62;
-    background: #342619;
-    color: #ffedc5;
-  }
-  .artist-orbit {
-    position: absolute;
-    width: 85%;
-    aspect-ratio: 1;
-    border: 1px solid var(--art-color);
-    border-radius: 50%;
-    right: -20%;
-    top: -10%;
-    opacity: 0.65;
-    box-shadow:
-      0 0 0 28px #ffffff06,
-      0 0 0 56px #ffffff06,
-      0 0 0 84px #ffffff04;
-    transform: rotate(-25deg) scaleX(0.75);
-  }
-  .artist-initial {
-    position: absolute;
-    bottom: -8%;
-    left: 5%;
-    font-size: clamp(5rem, 13vw, 10rem);
-    font-weight: 800;
-    letter-spacing: -0.1em;
-    line-height: 1.2;
-    opacity: 0.75;
-  }
-  .artist-art:after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(ellipse at 20% 90%, var(--art-color), transparent 65%);
-    opacity: 0.28;
-  }
-  .artist-art .artist-orbit {
-    transition: transform 0.6s ease;
-  }
-  .group:hover .artist-orbit {
-    transform: rotate(0deg) scaleX(0.9);
-  }
-  .public-footer {
-    background: #0b1020;
-    color: #d1d5e3;
-  }
-  .footer-link {
-    color: #a9b1c9;
-    font-size: 0.8rem;
-    line-height: 1.8;
-    transition: color 0.2s;
-  }
-  .footer-link:hover {
-    color: #c4b5fd;
-  }
-  .review-text {
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
-  }
-  @media (max-width: 1023px) {
-    .hero-photo {
-      height: 420px;
-      border-radius: 100px 24px 24px 24px;
-    }
-    .hero-note {
-      left: 5px;
-    }
-    .hero-collage {
-      max-width: 580px;
-      width: 100%;
-      margin-inline: auto;
-    }
-  }
-  @media (max-width: 639px) {
-    .hero-photo {
-      height: 350px;
-    }
-    .hero-title {
-      font-size: clamp(3.2rem, 13vw, 5rem);
-    }
-    .hero-note {
-      right: 5px;
-      padding: 14px;
-    }
-    .hero-stamp {
-      width: 80px;
-      height: 80px;
-      font-size: 11px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .experience-card:hover,
-    .text-link:hover svg {
-      transform: none;
-    }
-    .group:hover .artist-orbit {
-      transform: rotate(-25deg) scaleX(0.75);
+    border-color: var(--accent);
+    box-shadow: 0 20px 44px -26px rgba(18, 17, 16, 0.28);
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateY(-4px);
     }
   }
 
   .ticket-perforation {
     position: relative;
-    border-top: 1px dashed var(--border);
-    border-bottom: 1px dashed var(--border);
+    border-top: 1px dashed var(--line-strong);
+    border-bottom: 1px dashed var(--line-strong);
   }
-  .ticket-perforation:before,
-  .ticket-perforation:after {
+
+  .ticket-perforation::before,
+  .ticket-perforation::after {
     content: '';
     position: absolute;
     width: 14px;
     height: 14px;
     top: calc(50% - 7px);
     border-radius: 50%;
-    background: var(--card);
+    background: var(--paper);
+    border: 1px solid var(--line);
   }
-  .ticket-perforation:before {
-    left: -7px;
+
+  .ticket-perforation::before {
+    left: -8px;
   }
-  .ticket-perforation:after {
-    right: -7px;
+
+  .ticket-perforation::after {
+    right: -8px;
+  }
+
+  .review-text {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
   }
 }

@@ -1,44 +1,46 @@
 import type { Metadata } from 'next';
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import '@fontsource-variable/jetbrains-mono/index.css';
+import 'lenis/dist/lenis.css';
 import { Providers } from '@/components/providers';
+import { STAGE_IMAGES } from '@/lib/images';
 import './globals.css';
-import './world.css';
-import './(public)/flow-home.css';
 import './site-ui.css';
 
 export const metadata: Metadata = {
-  title: { default: 'TikFlow — Chạm vào khoảnh khắc', template: '%s | TikFlow' },
+  title: { default: 'TikFlow — Daylight Stage · Tạo & Đặt Vé Concert', template: '%s | TikFlow' },
   description:
-    'Nền tảng khám phá và đặt vé sự kiện TikFlow. Được xây dựng cho những khoảnh khắc đáng nhớ.',
+    'Nền tảng tạo và đặt vé concert TikFlow theo phong cách Daylight Stage — sân khấu giữa ban ngày, chọn ghế trực quan và sở hữu tấm vé in ấn độc bản cho từng đêm diễn.',
+  openGraph: {
+    title: 'TikFlow — Daylight Stage',
+    description:
+      'Một sân khấu concert giữa ban ngày: khám phá show diễn, chọn ghế trực tiếp và giữ trọn tấm vé kỷ niệm của riêng bạn.',
+    images: [
+      {
+        url: STAGE_IMAGES.og.src,
+        width: STAGE_IMAGES.og.width,
+        height: STAGE_IMAGES.og.height,
+        alt: STAGE_IMAGES.og.alt,
+      },
+    ],
+    locale: 'vi_VN',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){var root=document.documentElement;try{if(location.pathname!=='/'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;root.dataset.tfIntroStarted=String(performance.now());root.dataset.tfIntro='playing';setTimeout(function(){root.dataset.tfIntro='done';window.dispatchEvent(new Event('tikflow:intro-complete'));},1800);}catch(e){root.dataset.tfIntro='done';}})();`,
-          }}
-        />
-        <link
-          rel="preload"
-          href="/assets/fonts/be-vietnam-pro-regular.ttf"
-          as="font"
-          type="font/ttf"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/assets/fonts/space-grotesk-vietnamese-wght-normal.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-      </head>
+    <html lang="vi" suppressHydrationWarning>
       <body>
-        <a href="#main-content" className="skip-link" lang="en">
-          Skip to main content
+        <a href="#main-content" className="skip-link">
+          Chuyển đến nội dung chính
         </a>
+        <div className="ds-paper-grain" aria-hidden="true" />
         <Providers>{children}</Providers>
       </body>
     </html>
