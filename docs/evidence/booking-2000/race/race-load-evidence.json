@@ -1,0 +1,402 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAtUtc": "2026-12-13T03:19:56.224Z",
+  "suiteStartedAtUtc": "2026-12-13T03:19:52.869Z",
+  "suiteCompletedAtUtc": "2026-12-13T03:19:56.224Z",
+  "environment": {
+    "localOnlyTestDb": "postgresql://127.0.0.1:55432/tixflow_test",
+    "localOnlyRedis": "redis://127.0.0.1:56379",
+    "paymentProviderMode": "provider-override-mock",
+    "externalNetworkCalls": 0,
+    "providerCounters": {
+      "createPaymentCalls": 11,
+      "verifyWebhookCalls": 23,
+      "getPaymentStatusCalls": 0
+    }
+  },
+  "scenarios": {
+    "singleSeatContention100": {
+      "startedAtUtc": "2026-12-13T03:19:53.727Z",
+      "completedAtUtc": "2026-12-13T03:19:55.336Z",
+      "contenders": 100,
+      "holdStatusCounts": {
+        "201": 1,
+        "409": 99
+      },
+      "holdLatency": {
+        "count": 100,
+        "wallClockMs": 1251.82,
+        "minMs": 213.61,
+        "p50Ms": 852.81,
+        "p95Ms": 1215.41,
+        "p99Ms": 1241.94,
+        "maxMs": 1248.48
+      },
+      "winnerAccountIndex": 0,
+      "checkout": {
+        "orderCreateStatus": 201,
+        "orderCreateMs": 53.47,
+        "orderTotalVnd": 1200000,
+        "paymentCreateStatus": 201,
+        "paymentCreateMs": 40.45,
+        "paymentProvider": "mock",
+        "webhookConcurrentDeliveries": 2,
+        "webhookSequentialReplays": 1,
+        "webhookStatusCounts": {
+          "200": 3
+        },
+        "webhookConcurrentLatency": {
+          "count": 2,
+          "wallClockMs": 107.01,
+          "minMs": 89.77,
+          "p50Ms": 89.77,
+          "p95Ms": 106.7,
+          "p99Ms": 106.7,
+          "maxMs": 106.7
+        },
+        "webhookReplayMs": 22.51,
+        "winnerTicketFetchStatus": 200,
+        "nonOwnerTicketFetchStatus": 403,
+        "postSoldHoldAttemptStatus": 409
+      },
+      "dbInvariants": {
+        "seatHoldCount": 1,
+        "orderStatus": "PAID",
+        "paymentStatus": "SUCCEEDED",
+        "seatStatusAfterWebhook": "SOLD",
+        "seatHoldIdCleared": true,
+        "seatStatusAfterReconcile": "SOLD",
+        "ticketCountForEvent": 1,
+        "ticketCountForSeat": 1,
+        "validTicketCount": 1,
+        "webhookEventCount": 1,
+        "paymentSucceededAuditCount": 1
+      },
+      "assertions": [
+        {
+          "name": "100-way hold: exactly 1 winner (HTTP 201)",
+          "passed": true,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "name": "100-way hold: exactly 99 conflicts (HTTP 409)",
+          "passed": true,
+          "expected": 99,
+          "actual": 99
+        },
+        {
+          "name": "100-way hold: zero unexpected status codes",
+          "passed": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "name": "DB seatHold count after race === 1",
+          "passed": true,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "name": "DB seat status after race === HELD",
+          "passed": true,
+          "expected": "HELD",
+          "actual": "HELD"
+        },
+        {
+          "name": "DB seat holdId matches winner hold",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "Winner order creation returns HTTP 201",
+          "passed": true,
+          "expected": 201,
+          "actual": 201
+        },
+        {
+          "name": "Winner order totalVnd === 1200000",
+          "passed": true,
+          "expected": 1200000,
+          "actual": 1200000
+        },
+        {
+          "name": "Mock payment creation returns HTTP 201",
+          "passed": true,
+          "expected": 201,
+          "actual": 201
+        },
+        {
+          "name": "Payment provider is mock",
+          "passed": true,
+          "expected": "mock",
+          "actual": "mock"
+        },
+        {
+          "name": "Payment initial status is PENDING",
+          "passed": true,
+          "expected": "PENDING",
+          "actual": "PENDING"
+        },
+        {
+          "name": "All 3 duplicate webhook deliveries return HTTP 200",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "Order transitions to PAID",
+          "passed": true,
+          "expected": "PAID",
+          "actual": "PAID"
+        },
+        {
+          "name": "Payment transitions to SUCCEEDED",
+          "passed": true,
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        },
+        {
+          "name": "Seat transitions to SOLD",
+          "passed": true,
+          "expected": "SOLD",
+          "actual": "SOLD"
+        },
+        {
+          "name": "Seat holdId is cleared after sale",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "Seat remains SOLD after lifecycle reconcile",
+          "passed": true,
+          "expected": "SOLD",
+          "actual": "SOLD"
+        },
+        {
+          "name": "DB has exactly 1 ticket for event (no duplicates)",
+          "passed": true,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "name": "DB has exactly 1 ticket for seat (no duplicates)",
+          "passed": true,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "name": "Issued ticket is VALID",
+          "passed": true,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "name": "Issued ticket belongs to race winner",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "DB recorded exactly 1 WebhookEvent despite 3 deliveries",
+          "passed": true,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "name": "DB recorded exactly 1 PAYMENT_SUCCEEDED audit log",
+          "passed": true,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "name": "Winner can fetch own ticket (HTTP 200)",
+          "passed": true,
+          "expected": 200,
+          "actual": 200
+        },
+        {
+          "name": "Non-owner cannot fetch winner ticket (HTTP 403)",
+          "passed": true,
+          "expected": 403,
+          "actual": 403
+        },
+        {
+          "name": "Hold attempt on SOLD seat returns HTTP 409",
+          "passed": true,
+          "expected": 409,
+          "actual": 409
+        }
+      ]
+    },
+    "multiSeatConcurrentCheckout": {
+      "startedAtUtc": "2026-12-13T03:19:55.338Z",
+      "completedAtUtc": "2026-12-13T03:19:56.223Z",
+      "userCount": 10,
+      "seatsPerUser": 2,
+      "totalSeats": 20,
+      "holdStatusCounts": {
+        "201": 10
+      },
+      "holdLatency": {
+        "count": 10,
+        "wallClockMs": 149.11,
+        "minMs": 99.35,
+        "p50Ms": 133.34,
+        "p95Ms": 148.41,
+        "p99Ms": 148.41,
+        "maxMs": 148.41
+      },
+      "orderStatusCounts": {
+        "201": 10
+      },
+      "orderLatency": {
+        "count": 10,
+        "wallClockMs": 160.17,
+        "minMs": 115.77,
+        "p50Ms": 147.14,
+        "p95Ms": 159.71,
+        "p99Ms": 159.71,
+        "maxMs": 159.71
+      },
+      "paymentCreateStatusCounts": {
+        "201": 10
+      },
+      "paymentCreateLatency": {
+        "count": 10,
+        "wallClockMs": 167.03,
+        "minMs": 129.1,
+        "p50Ms": 152.47,
+        "p95Ms": 166.34,
+        "p99Ms": 166.34,
+        "maxMs": 166.34
+      },
+      "webhookDeliveriesTotal": 20,
+      "webhookDeliveriesPerPayment": 2,
+      "webhookStatusCounts": {
+        "200": 20
+      },
+      "webhookLatency": {
+        "count": 20,
+        "wallClockMs": 368.97,
+        "minMs": 107.38,
+        "p50Ms": 260.33,
+        "p95Ms": 354.29,
+        "p99Ms": 368.48,
+        "maxMs": 368.48
+      },
+      "dbInvariants": {
+        "seatHoldCount": 10,
+        "paidOrderCount": 10,
+        "succeededPaymentCount": 10,
+        "webhookEventCount": 10,
+        "ticketCountForEvent": 20,
+        "distinctTicketSeatCount": 20,
+        "distinctTicketOrderItemCount": 20,
+        "soldSeatCount": 20,
+        "soldSeatHoldIdClearedCount": 20,
+        "paymentSucceededAuditCount": 10
+      },
+      "assertions": [
+        {
+          "name": "All 10 multi-seat holds succeed (HTTP 201)",
+          "passed": true,
+          "expected": 10,
+          "actual": 10
+        },
+        {
+          "name": "All 10 multi-seat orders succeed (HTTP 201)",
+          "passed": true,
+          "expected": 10,
+          "actual": 10
+        },
+        {
+          "name": "All 10 multi-seat orders priced at 2400000 VND",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "All 10 mock payment creations succeed (HTTP 201)",
+          "passed": true,
+          "expected": 10,
+          "actual": 10
+        },
+        {
+          "name": "All 20 duplicate multi-seat webhook deliveries return HTTP 200",
+          "passed": true,
+          "expected": 20,
+          "actual": 20
+        },
+        {
+          "name": "Multi-seat DB seatHold count === 10",
+          "passed": true,
+          "expected": 10,
+          "actual": 10
+        },
+        {
+          "name": "Multi-seat DB PAID orders === 10",
+          "passed": true,
+          "expected": 10,
+          "actual": 10
+        },
+        {
+          "name": "Multi-seat DB SUCCEEDED payments === 10",
+          "passed": true,
+          "expected": 10,
+          "actual": 10
+        },
+        {
+          "name": "Multi-seat DB WebhookEvent rows === 10 (deduped from 20)",
+          "passed": true,
+          "expected": 10,
+          "actual": 10
+        },
+        {
+          "name": "Multi-seat DB ticket count === 20",
+          "passed": true,
+          "expected": 20,
+          "actual": 20
+        },
+        {
+          "name": "Multi-seat DB distinct ticket seatIds === 20 (zero duplicates)",
+          "passed": true,
+          "expected": 20,
+          "actual": 20
+        },
+        {
+          "name": "Multi-seat DB distinct ticket orderItemIds === 20 (zero duplicates)",
+          "passed": true,
+          "expected": 20,
+          "actual": 20
+        },
+        {
+          "name": "Multi-seat DB SOLD seats === 20",
+          "passed": true,
+          "expected": 20,
+          "actual": 20
+        },
+        {
+          "name": "Multi-seat DB SOLD seats with cleared holdId === 20",
+          "passed": true,
+          "expected": 20,
+          "actual": 20
+        },
+        {
+          "name": "Multi-seat DB PAYMENT_SUCCEEDED audit rows === 10",
+          "passed": true,
+          "expected": 10,
+          "actual": 10
+        }
+      ]
+    }
+  },
+  "summary": {
+    "allAssertionsPassed": true,
+    "totalAssertions": 41,
+    "passedAssertions": 41,
+    "failedAssertions": 0
+  }
+}

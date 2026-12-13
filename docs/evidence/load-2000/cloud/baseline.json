@@ -1,0 +1,5473 @@
+{
+  "kind": "baseline",
+  "capturedAtUtc": "2026-12-13T02:44:40Z",
+  "profile": "tixflow",
+  "region": "ap-southeast-1",
+  "accountMasked": "********4773",
+  "metricWindowUtc": {
+    "start": "2026-12-13T02:29:40Z",
+    "end": "2026-12-13T02:44:40Z"
+  },
+  "periodSeconds": 60,
+  "ecs": {
+    "clusterName": "tixflow72",
+    "services": [
+      {
+        "serviceName": "api",
+        "status": "ACTIVE",
+        "launchType": "FARGATE",
+        "taskDefinition": "tixflow72-api:3",
+        "desiredCount": 2,
+        "runningCount": 2,
+        "pendingCount": 0,
+        "healthCheckGracePeriodSeconds": 120,
+        "deployments": [
+          {
+            "id": "ecs-svc/4344003335464558186",
+            "status": "PRIMARY",
+            "taskDefinition": "tixflow72-api:3",
+            "desiredCount": 2,
+            "runningCount": 2,
+            "pendingCount": 0,
+            "rolloutState": "COMPLETED",
+            "createdAtUtc": "2026-12-13T02:06:52Z",
+            "updatedAtUtc": "2026-12-13T02:09:25Z"
+          }
+        ],
+        "recentEvents": [
+          {
+            "id": "eb2bee2b-b795-4887-a3f4-617bb5c0fe00",
+            "createdAtUtc": "2026-12-13T02:08:42Z",
+            "message": "(service api) has reached a steady state."
+          },
+          {
+            "id": "603683ee-99e2-433f-b8e5-c6f103dcd700",
+            "createdAtUtc": "2026-12-13T02:08:42Z",
+            "message": "(service api) (deployment ecs-svc/4344003335464558186) deployment completed."
+          },
+          {
+            "id": "70976b37-ce94-4bcf-93ba-6924346c9aee",
+            "createdAtUtc": "2026-12-13T02:08:23Z",
+            "message": "(service api) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-southeast-1:********4773:targetgroup/tixflow72-api/f0c07605da3e49c8)"
+          },
+          {
+            "id": "f107ac81-1b3c-4d51-886d-58a1488a946c",
+            "createdAtUtc": "2026-12-13T02:07:33Z",
+            "message": "(service api) has started 1 tasks: (task 8cd412c0805649808b1dac668d823380)."
+          },
+          {
+            "id": "cef81450-3553-4b0a-b70d-b1564e21171d",
+            "createdAtUtc": "2026-12-13T02:07:12Z",
+            "message": "(service api) has started 1 tasks: (task 868f2ba82e134740a3f7013e9ba8ca98)."
+          }
+        ]
+      },
+      {
+        "serviceName": "web",
+        "status": "ACTIVE",
+        "launchType": "FARGATE",
+        "taskDefinition": "tixflow72-web:2",
+        "desiredCount": 2,
+        "runningCount": 2,
+        "pendingCount": 0,
+        "healthCheckGracePeriodSeconds": 120,
+        "deployments": [
+          {
+            "id": "ecs-svc/6923711688823036785",
+            "status": "PRIMARY",
+            "taskDefinition": "tixflow72-web:2",
+            "desiredCount": 2,
+            "runningCount": 2,
+            "pendingCount": 0,
+            "rolloutState": "COMPLETED",
+            "createdAtUtc": "2026-12-13T02:06:52Z",
+            "updatedAtUtc": "2026-12-13T02:09:35Z"
+          }
+        ],
+        "recentEvents": [
+          {
+            "id": "fcf1ef27-9b83-42e7-9d6a-cc3cba5162a2",
+            "createdAtUtc": "2026-12-13T02:08:49Z",
+            "message": "(service web) has reached a steady state."
+          },
+          {
+            "id": "4a58587d-a221-4ac7-bb47-e70a5062009f",
+            "createdAtUtc": "2026-12-13T02:08:49Z",
+            "message": "(service web) (deployment ecs-svc/6923711688823036785) deployment completed."
+          },
+          {
+            "id": "d7e724f5-3e78-486a-a775-b580e36df3fa",
+            "createdAtUtc": "2026-12-13T02:08:19Z",
+            "message": "(service web) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-southeast-1:********4773:targetgroup/tixflow72-web/6cd083a86ffa8f51)"
+          },
+          {
+            "id": "069098bc-0d38-4f52-a0cf-9407a37d750b",
+            "createdAtUtc": "2026-12-13T02:07:30Z",
+            "message": "(service web) has started 1 tasks: (task cb53bf4a70ec47fb9178c43c88863e69)."
+          },
+          {
+            "id": "34609d3d-fc64-4fd7-969b-4627178d300d",
+            "createdAtUtc": "2026-12-13T02:07:09Z",
+            "message": "(service web) has started 1 tasks: (task c244fce2dded4b538d8bcc8b65e21f7c)."
+          }
+        ]
+      },
+      {
+        "serviceName": "worker",
+        "status": "ACTIVE",
+        "launchType": "FARGATE",
+        "taskDefinition": "tixflow72-worker:3",
+        "desiredCount": 1,
+        "runningCount": 1,
+        "pendingCount": 0,
+        "healthCheckGracePeriodSeconds": 0,
+        "deployments": [
+          {
+            "id": "ecs-svc/4026151306269814913",
+            "status": "PRIMARY",
+            "taskDefinition": "tixflow72-worker:3",
+            "desiredCount": 1,
+            "runningCount": 1,
+            "pendingCount": 0,
+            "rolloutState": "COMPLETED",
+            "createdAtUtc": "2026-12-13T02:06:52Z",
+            "updatedAtUtc": "2026-12-13T02:09:16Z"
+          }
+        ],
+        "recentEvents": [
+          {
+            "id": "da9e93f0-6dbd-4fd2-8a6e-feecdf977673",
+            "createdAtUtc": "2026-12-13T02:08:15Z",
+            "message": "(service worker) has reached a steady state."
+          },
+          {
+            "id": "ba8cd72c-d87c-4e84-8f0a-cc1173e55283",
+            "createdAtUtc": "2026-12-13T02:08:15Z",
+            "message": "(service worker) (deployment ecs-svc/4026151306269814913) deployment completed."
+          },
+          {
+            "id": "ed271d23-871e-406f-a3a2-048b98cec002",
+            "createdAtUtc": "2026-12-13T02:07:05Z",
+            "message": "(service worker) has started 1 tasks: (task 748dd9bc2f7940b19bdb53d3ad1f2e7e)."
+          }
+        ]
+      }
+    ],
+    "runningTasks": [
+      {
+        "taskId": "868f2ba82e134740a3f7013e9ba8ca98",
+        "group": "service:api",
+        "taskDefinition": "tixflow72-api:3",
+        "availabilityZone": "ap-southeast-1a",
+        "launchType": "FARGATE",
+        "cpu": "512",
+        "memory": "1024",
+        "desiredStatus": "RUNNING",
+        "lastStatus": "RUNNING",
+        "healthStatus": "UNKNOWN",
+        "connectivity": "CONNECTED",
+        "createdAtUtc": "2026-12-13T02:07:12Z",
+        "startedAtUtc": "2026-12-13T02:08:29Z",
+        "stoppedAtUtc": null,
+        "stopCode": null,
+        "stoppedReason": null,
+        "containers": [
+          {
+            "name": "api",
+            "lastStatus": "RUNNING",
+            "healthStatus": "UNKNOWN",
+            "exitCode": null,
+            "reason": null,
+            "restartCount": 0
+          }
+        ]
+      },
+      {
+        "taskId": "8cd412c0805649808b1dac668d823380",
+        "group": "service:api",
+        "taskDefinition": "tixflow72-api:3",
+        "availabilityZone": "ap-southeast-1b",
+        "launchType": "FARGATE",
+        "cpu": "512",
+        "memory": "1024",
+        "desiredStatus": "RUNNING",
+        "lastStatus": "RUNNING",
+        "healthStatus": "UNKNOWN",
+        "connectivity": "CONNECTED",
+        "createdAtUtc": "2026-12-13T02:07:33Z",
+        "startedAtUtc": "2026-12-13T02:08:39Z",
+        "stoppedAtUtc": null,
+        "stopCode": null,
+        "stoppedReason": null,
+        "containers": [
+          {
+            "name": "api",
+            "lastStatus": "RUNNING",
+            "healthStatus": "UNKNOWN",
+            "exitCode": null,
+            "reason": null,
+            "restartCount": 0
+          }
+        ]
+      },
+      {
+        "taskId": "c244fce2dded4b538d8bcc8b65e21f7c",
+        "group": "service:web",
+        "taskDefinition": "tixflow72-web:2",
+        "availabilityZone": "ap-southeast-1a",
+        "launchType": "FARGATE",
+        "cpu": "256",
+        "memory": "512",
+        "desiredStatus": "RUNNING",
+        "lastStatus": "RUNNING",
+        "healthStatus": "UNKNOWN",
+        "connectivity": "CONNECTED",
+        "createdAtUtc": "2026-12-13T02:07:09Z",
+        "startedAtUtc": "2026-12-13T02:08:24Z",
+        "stoppedAtUtc": null,
+        "stopCode": null,
+        "stoppedReason": null,
+        "containers": [
+          {
+            "name": "web",
+            "lastStatus": "RUNNING",
+            "healthStatus": "UNKNOWN",
+            "exitCode": null,
+            "reason": null,
+            "restartCount": 0
+          }
+        ]
+      },
+      {
+        "taskId": "cb53bf4a70ec47fb9178c43c88863e69",
+        "group": "service:web",
+        "taskDefinition": "tixflow72-web:2",
+        "availabilityZone": "ap-southeast-1b",
+        "launchType": "FARGATE",
+        "cpu": "256",
+        "memory": "512",
+        "desiredStatus": "RUNNING",
+        "lastStatus": "RUNNING",
+        "healthStatus": "UNKNOWN",
+        "connectivity": "CONNECTED",
+        "createdAtUtc": "2026-12-13T02:07:30Z",
+        "startedAtUtc": "2026-12-13T02:08:45Z",
+        "stoppedAtUtc": null,
+        "stopCode": null,
+        "stoppedReason": null,
+        "containers": [
+          {
+            "name": "web",
+            "lastStatus": "RUNNING",
+            "healthStatus": "UNKNOWN",
+            "exitCode": null,
+            "reason": null,
+            "restartCount": 0
+          }
+        ]
+      },
+      {
+        "taskId": "748dd9bc2f7940b19bdb53d3ad1f2e7e",
+        "group": "service:worker",
+        "taskDefinition": "tixflow72-worker:3",
+        "availabilityZone": "ap-southeast-1b",
+        "launchType": "FARGATE",
+        "cpu": "256",
+        "memory": "512",
+        "desiredStatus": "RUNNING",
+        "lastStatus": "RUNNING",
+        "healthStatus": "UNKNOWN",
+        "connectivity": "CONNECTED",
+        "createdAtUtc": "2026-12-13T02:07:05Z",
+        "startedAtUtc": "2026-12-13T02:08:08Z",
+        "stoppedAtUtc": null,
+        "stopCode": null,
+        "stoppedReason": null,
+        "containers": [
+          {
+            "name": "worker",
+            "lastStatus": "RUNNING",
+            "healthStatus": "UNKNOWN",
+            "exitCode": null,
+            "reason": null,
+            "restartCount": 0
+          }
+        ]
+      }
+    ],
+    "stoppedTasks": [
+      {
+        "taskId": "dd3280306f8f4aeca841dfc42e090a08",
+        "group": "family:tixflow72-init",
+        "taskDefinition": "tixflow72-init:2",
+        "availabilityZone": "ap-southeast-1a",
+        "launchType": "FARGATE",
+        "cpu": "512",
+        "memory": "1024",
+        "desiredStatus": "STOPPED",
+        "lastStatus": "STOPPED",
+        "healthStatus": "UNKNOWN",
+        "connectivity": "CONNECTED",
+        "createdAtUtc": "2026-12-13T02:04:18Z",
+        "startedAtUtc": "2026-12-13T02:05:18Z",
+        "stoppedAtUtc": "2026-12-13T02:05:59Z",
+        "stopCode": "EssentialContainerExited",
+        "stoppedReason": "Essential container in task exited",
+        "containers": [
+          {
+            "name": "init",
+            "lastStatus": "STOPPED",
+            "healthStatus": "UNKNOWN",
+            "exitCode": 0,
+            "reason": null,
+            "restartCount": 0
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "serviceCount": 3,
+      "runningTaskCount": 5,
+      "stoppedTaskCountTotal": 1,
+      "stoppedServiceTaskCount": 0,
+      "containerRestartCountSum": 0
+    }
+  },
+  "alb": {
+    "loadBalancerName": "tixflow72",
+    "dimension": "app/tixflow72/6e6a01019b509d91",
+    "type": "application",
+    "scheme": "internet-facing",
+    "state": "active",
+    "availabilityZones": [
+      "ap-southeast-1a",
+      "ap-southeast-1b"
+    ],
+    "targetGroups": [
+      {
+        "name": "tixflow72-api",
+        "dimension": "targetgroup/tixflow72-api/f0c07605da3e49c8",
+        "protocol": "HTTP",
+        "port": 4000,
+        "targetType": "ip",
+        "healthCheckPath": "/api/v1/health/live",
+        "healthCheckIntervalSeconds": 20,
+        "healthCheckTimeoutSeconds": 5,
+        "healthyThresholdCount": 2,
+        "unhealthyThresholdCount": 3,
+        "targetCountsByState": {
+          "healthy": 2
+        },
+        "totalTargets": 2,
+        "targets": [
+          {
+            "targetIdMasked": "ip-masked-67ba51a0",
+            "port": 4000,
+            "availabilityZone": "ap-southeast-1a",
+            "state": "healthy",
+            "reason": null,
+            "description": null
+          },
+          {
+            "targetIdMasked": "ip-masked-43a2cf15",
+            "port": 4000,
+            "availabilityZone": "ap-southeast-1b",
+            "state": "healthy",
+            "reason": null,
+            "description": null
+          }
+        ]
+      },
+      {
+        "name": "tixflow72-web",
+        "dimension": "targetgroup/tixflow72-web/6cd083a86ffa8f51",
+        "protocol": "HTTP",
+        "port": 3000,
+        "targetType": "ip",
+        "healthCheckPath": "/",
+        "healthCheckIntervalSeconds": 20,
+        "healthCheckTimeoutSeconds": 5,
+        "healthyThresholdCount": 2,
+        "unhealthyThresholdCount": 3,
+        "targetCountsByState": {
+          "healthy": 2
+        },
+        "totalTargets": 2,
+        "targets": [
+          {
+            "targetIdMasked": "ip-masked-476b6e2b",
+            "port": 3000,
+            "availabilityZone": "ap-southeast-1b",
+            "state": "healthy",
+            "reason": null,
+            "description": null
+          },
+          {
+            "targetIdMasked": "ip-masked-ffec0a79",
+            "port": 3000,
+            "availabilityZone": "ap-southeast-1a",
+            "state": "healthy",
+            "reason": null,
+            "description": null
+          }
+        ]
+      }
+    ]
+  },
+  "autoscaling": {
+    "scalableTargets": [
+      {
+        "resourceId": "service/tixflow72/api",
+        "scalableDimension": "ecs:service:DesiredCount",
+        "minCapacity": 2,
+        "maxCapacity": 4,
+        "suspendedState": {
+          "DynamicScalingInSuspended": false,
+          "DynamicScalingOutSuspended": false,
+          "ScheduledScalingSuspended": false
+        },
+        "creationTimeUtc": "2026-12-13T02:06:53Z"
+      },
+      {
+        "resourceId": "service/tixflow72/web",
+        "scalableDimension": "ecs:service:DesiredCount",
+        "minCapacity": 2,
+        "maxCapacity": 4,
+        "suspendedState": {
+          "DynamicScalingInSuspended": false,
+          "DynamicScalingOutSuspended": false,
+          "ScheduledScalingSuspended": false
+        },
+        "creationTimeUtc": "2026-12-13T02:06:53Z"
+      }
+    ],
+    "scalingPolicies": [
+      {
+        "policyName": "tixflow72-api",
+        "resourceId": "service/tixflow72/api",
+        "policyType": "TargetTrackingScaling",
+        "predefinedMetricType": "ECSServiceAverageCPUUtilization",
+        "targetValue": 55.0,
+        "scaleInCooldown": 180,
+        "scaleOutCooldown": 45,
+        "disableScaleIn": false
+      },
+      {
+        "policyName": "tixflow72-web",
+        "resourceId": "service/tixflow72/web",
+        "policyType": "TargetTrackingScaling",
+        "predefinedMetricType": "ECSServiceAverageCPUUtilization",
+        "targetValue": 55.0,
+        "scaleInCooldown": 180,
+        "scaleOutCooldown": 45,
+        "disableScaleIn": false
+      }
+    ],
+    "recentScalingActivities": [],
+    "cloudWatchAlarms": [
+      {
+        "alarmName": "TargetTracking-service/tixflow72/api-AlarmHigh-f5cb0b92-9d35-40d4-93fe-d77dee82d9c9",
+        "stateValue": "OK",
+        "stateReason": "Threshold Crossed: 1 datapoint [13.41079028447469 (13/12/26 02:08:00)] was not greater than the threshold (55.0).",
+        "stateUpdatedTimestampUtc": "2026-12-13T02:11:56Z",
+        "namespace": "AWS/ECS",
+        "metricName": "CPUUtilization",
+        "threshold": 55.0,
+        "comparisonOperator": "GreaterThanThreshold",
+        "period": 60,
+        "evaluationPeriods": 3
+      },
+      {
+        "alarmName": "TargetTracking-service/tixflow72/api-AlarmLow-0364e63f-036d-4891-a4be-6d88470506d3",
+        "stateValue": "ALARM",
+        "stateReason": "Threshold Crossed: 15 datapoints were less than the threshold (49.5). The most recent datapoints which crossed the threshold: [0.05632980668451637 (13/12/26 02:22:00), 0.05900441490424176 (13/12/26 02:21:00), 0.047204019501805305 (13/12/26 02:20:00), 0.11705280646371344 (13/12/26 02:19:00), 0.6176994784424702 (13/12/26 02:18:00)].",
+        "stateUpdatedTimestampUtc": "2026-12-13T02:25:15Z",
+        "namespace": "AWS/ECS",
+        "metricName": "CPUUtilization",
+        "threshold": 49.5,
+        "comparisonOperator": "LessThanThreshold",
+        "period": 60,
+        "evaluationPeriods": 15
+      },
+      {
+        "alarmName": "TargetTracking-service/tixflow72/web-AlarmHigh-0bb157f2-3839-43f4-97c8-f45663735016",
+        "stateValue": "OK",
+        "stateReason": "Threshold Crossed: 1 datapoint [16.06457001824553 (13/12/26 02:08:00)] was not greater than the threshold (55.0).",
+        "stateUpdatedTimestampUtc": "2026-12-13T02:11:35Z",
+        "namespace": "AWS/ECS",
+        "metricName": "CPUUtilization",
+        "threshold": 55.0,
+        "comparisonOperator": "GreaterThanThreshold",
+        "period": 60,
+        "evaluationPeriods": 3
+      },
+      {
+        "alarmName": "TargetTracking-service/tixflow72/web-AlarmLow-3fb83ba2-9578-4aaa-bfcc-8cd4d734608b",
+        "stateValue": "ALARM",
+        "stateReason": "Threshold Crossed: 15 datapoints were less than the threshold (49.5). The most recent datapoints which crossed the threshold: [0.32660238712560385 (13/12/26 02:22:00), 0.32518547773361206 (13/12/26 02:21:00), 0.34557011164724827 (13/12/26 02:20:00), 0.3422771316642562 (13/12/26 02:19:00), 10.061324383559016 (13/12/26 02:18:00)].",
+        "stateUpdatedTimestampUtc": "2026-12-13T02:25:01Z",
+        "namespace": "AWS/ECS",
+        "metricName": "CPUUtilization",
+        "threshold": 49.5,
+        "comparisonOperator": "LessThanThreshold",
+        "period": 60,
+        "evaluationPeriods": 15
+      }
+    ]
+  },
+  "rds": {
+    "dbInstanceIdentifier": "tixflow72",
+    "engine": "postgres",
+    "engineVersion": "16.13",
+    "dbInstanceClass": "db.t4g.micro",
+    "status": "available",
+    "availabilityZone": "ap-southeast-1b",
+    "multiAZ": false,
+    "storageType": "gp3",
+    "allocatedStorageGiB": 20,
+    "maxAllocatedStorageGiB": null,
+    "storageEncrypted": true,
+    "publiclyAccessible": false,
+    "performanceInsightsEnabled": false,
+    "instanceCreateTimeUtc": "2026-12-13T01:57:46Z"
+  },
+  "valkey": {
+    "replicationGroupId": "tixflow72",
+    "status": "available",
+    "automaticFailover": "enabled",
+    "multiAZ": "enabled",
+    "cacheNodeType": "cache.t4g.small",
+    "memberClusters": [
+      "tixflow72-001",
+      "tixflow72-002"
+    ],
+    "nodes": [
+      {
+        "cacheClusterId": "tixflow72-001",
+        "engine": "valkey",
+        "engineVersion": "9.1.0",
+        "cacheNodeType": "cache.t4g.small",
+        "status": "available",
+        "preferredAvailabilityZone": "ap-southeast-1a",
+        "numCacheNodes": 1,
+        "cacheClusterCreateTimeUtc": "2026-12-13T02:00:43Z",
+        "role": "primary"
+      },
+      {
+        "cacheClusterId": "tixflow72-002",
+        "engine": "valkey",
+        "engineVersion": "9.1.0",
+        "cacheNodeType": "cache.t4g.small",
+        "status": "available",
+        "preferredAvailabilityZone": "ap-southeast-1b",
+        "numCacheNodes": 1,
+        "cacheClusterCreateTimeUtc": "2026-12-13T02:00:43Z",
+        "role": "replica"
+      }
+    ]
+  },
+  "metrics60s": {
+    "ecs_api_cpu_avg": {
+      "label": "ECS api CPU Avg (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.050101,
+        "avg": 0.128554,
+        "max": 1.153016,
+        "sum": 1.928312,
+        "latest": 1.153016
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.062792
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.050101
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.051634
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.055498
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.060508
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.057052
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.055309
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.05153
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.053182
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.055363
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.058311
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.055708
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.05744
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.050868
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 1.153016
+        }
+      ]
+    },
+    "ecs_api_cpu_max": {
+      "label": "ECS api CPU Max (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.098419,
+        "avg": 0.358813,
+        "max": 3.7256,
+        "sum": 5.382199,
+        "latest": 3.7256
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.141652
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.111154
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.11712
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.099166
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.120323
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.111293
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.12278
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.098419
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.119082
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.100352
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.133869
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.142067
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.124608
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.114714
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 3.7256
+        }
+      ]
+    },
+    "ecs_api_mem_avg": {
+      "label": "ECS api Mem Avg (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 12.988281,
+        "avg": 13.037652,
+        "max": 13.167318,
+        "sum": 195.564774,
+        "latest": 13.167318
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 12.988281
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 12.988281
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 13.012695
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 13.037109
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 13.037109
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 13.037109
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 13.037109
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 13.037109
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 13.037109
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 13.037109
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 13.037109
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 13.037109
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 13.037109
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 13.037109
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 13.167318
+        }
+      ]
+    },
+    "ecs_api_mem_max": {
+      "label": "ECS api Mem Max (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 14.257812,
+        "avg": 14.277343,
+        "max": 14.550781,
+        "sum": 214.160149,
+        "latest": 14.550781
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 14.257812
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 14.257812
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 14.257812
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 14.257812
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 14.257812
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 14.257812
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 14.257812
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 14.257812
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 14.257812
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 14.257812
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 14.257812
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 14.257812
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 14.257812
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 14.257812
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 14.550781
+        }
+      ]
+    },
+    "ecs_web_cpu_avg": {
+      "label": "ECS web CPU Avg (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.301799,
+        "avg": 0.63474,
+        "max": 1.773688,
+        "sum": 9.521096,
+        "latest": 1.773688
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.304575
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.391995
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.309949
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.301799
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.406044
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.475034
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.544171
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.660918
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.602776
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.633101
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.618236
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.646642
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.665338
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 1.18683
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 1.773688
+        }
+      ]
+    },
+    "ecs_web_cpu_max": {
+      "label": "ECS web CPU Max (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.623498,
+        "avg": 1.309088,
+        "max": 5.695109,
+        "sum": 19.636317,
+        "latest": 5.695109
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.623498
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 1.032275
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.654508
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.643169
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.685194
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.71821
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.892281
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.83416
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.68029
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.810855
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.760714
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.916376
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.864428
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 3.82525
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 5.695109
+        }
+      ]
+    },
+    "ecs_web_mem_avg": {
+      "label": "ECS web Mem Avg (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 25.878906,
+        "avg": 26.099175,
+        "max": 26.269531,
+        "sum": 391.487629,
+        "latest": 26.269531
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 25.878906
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 25.911458
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 25.976562
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 25.976562
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 25.992839
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 26.074219
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 26.074219
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 26.074219
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 26.155599
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 26.171875
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 26.171875
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 26.220703
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 26.269531
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 26.269531
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 26.269531
+        }
+      ]
+    },
+    "ecs_web_mem_max": {
+      "label": "ECS web Mem Max (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 26.5625,
+        "avg": 26.744791,
+        "max": 26.757812,
+        "sum": 401.171868,
+        "latest": 26.757812
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 26.5625
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 26.757812
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 26.757812
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 26.757812
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 26.757812
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 26.757812
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 26.757812
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 26.757812
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 26.757812
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 26.757812
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 26.757812
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 26.757812
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 26.757812
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 26.757812
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 26.757812
+        }
+      ]
+    },
+    "ecs_worker_cpu_avg": {
+      "label": "ECS worker CPU Avg (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.118363,
+        "avg": 0.162586,
+        "max": 0.274878,
+        "sum": 2.438791,
+        "latest": 0.118363
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.133038
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.133012
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.155655
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.157906
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.180706
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.147434
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.152805
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.182683
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.26473
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.274878
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.151397
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.145693
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.121472
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.119019
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.118363
+        }
+      ]
+    },
+    "ecs_worker_cpu_max": {
+      "label": "ECS worker CPU Max (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.142282,
+        "avg": 0.216972,
+        "max": 0.490016,
+        "sum": 3.25458,
+        "latest": 0.142282
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.161331
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.161422
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.195533
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.201544
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.2119
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.170554
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.186613
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.283212
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.370136
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.490016
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.174329
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.21436
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.145189
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.146159
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.142282
+        }
+      ]
+    },
+    "ecs_worker_mem_avg": {
+      "label": "ECS worker Mem Avg (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 21.484375,
+        "avg": 21.5625,
+        "max": 21.679688,
+        "sum": 323.437503,
+        "latest": 21.679688
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 21.679688
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 21.679688
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 21.679688
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 21.679688
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 21.679688
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 21.679688
+        }
+      ]
+    },
+    "ecs_worker_mem_max": {
+      "label": "ECS worker Mem Max (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 21.484375,
+        "avg": 21.5625,
+        "max": 21.679688,
+        "sum": 323.437503,
+        "latest": 21.679688
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 21.484375
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 21.679688
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 21.679688
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 21.679688
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 21.679688
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 21.679688
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 21.679688
+        }
+      ]
+    },
+    "alb_requests": {
+      "label": "ALB RequestCount Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 1.0,
+        "max": 15.0,
+        "sum": 15.0,
+        "latest": 15.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 15.0
+        }
+      ]
+    },
+    "alb_elb_5xx": {
+      "label": "ALB ELB 5XX Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 0,
+        "min": null,
+        "avg": null,
+        "max": null,
+        "sum": null,
+        "latest": null
+      },
+      "points": []
+    },
+    "alb_elb_4xx": {
+      "label": "ALB ELB 4XX Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 0,
+        "min": null,
+        "avg": null,
+        "max": null,
+        "sum": null,
+        "latest": null
+      },
+      "points": []
+    },
+    "alb_target_5xx": {
+      "label": "ALB Target 5XX Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 0,
+        "min": null,
+        "avg": null,
+        "max": null,
+        "sum": null,
+        "latest": null
+      },
+      "points": []
+    },
+    "alb_target_4xx": {
+      "label": "ALB Target 4XX Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 0,
+        "min": null,
+        "avg": null,
+        "max": null,
+        "sum": null,
+        "latest": null
+      },
+      "points": []
+    },
+    "alb_target_2xx": {
+      "label": "ALB Target 2XX Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 15.0,
+        "avg": 15.0,
+        "max": 15.0,
+        "sum": 15.0,
+        "latest": 15.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 15.0
+        }
+      ]
+    },
+    "alb_rt_avg": {
+      "label": "ALB TargetResponseTime Avg (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 0.121617,
+        "avg": 0.121617,
+        "max": 0.121617,
+        "sum": 0.121617,
+        "latest": 0.121617
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.121617
+        }
+      ]
+    },
+    "alb_rt_p50": {
+      "label": "ALB TargetResponseTime p50 (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 0.021067,
+        "avg": 0.021067,
+        "max": 0.021067,
+        "sum": 0.021067,
+        "latest": 0.021067
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.021067
+        }
+      ]
+    },
+    "alb_rt_p90": {
+      "label": "ALB TargetResponseTime p90 (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 0.276184,
+        "avg": 0.276184,
+        "max": 0.276184,
+        "sum": 0.276184,
+        "latest": 0.276184
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.276184
+        }
+      ]
+    },
+    "alb_rt_p95": {
+      "label": "ALB TargetResponseTime p95 (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 1.210201,
+        "avg": 1.210201,
+        "max": 1.210201,
+        "sum": 1.210201,
+        "latest": 1.210201
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 1.210201
+        }
+      ]
+    },
+    "alb_rt_p99": {
+      "label": "ALB TargetResponseTime p99 (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 1.210683,
+        "avg": 1.210683,
+        "max": 1.210683,
+        "sum": 1.210683,
+        "latest": 1.210683
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 1.210683
+        }
+      ]
+    },
+    "alb_rt_max": {
+      "label": "ALB TargetResponseTime Max (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 1.210804,
+        "avg": 1.210804,
+        "max": 1.210804,
+        "sum": 1.210804,
+        "latest": 1.210804
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 1.210804
+        }
+      ]
+    },
+    "alb_active_conn_avg": {
+      "label": "ALB ActiveConnectionCount Avg",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 3.75,
+        "avg": 3.75,
+        "max": 3.75,
+        "sum": 3.75,
+        "latest": 3.75
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 3.75
+        }
+      ]
+    },
+    "alb_active_conn_max": {
+      "label": "ALB ActiveConnectionCount Max",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 0.0,
+        "avg": 0.0,
+        "max": 0.0,
+        "sum": 0.0,
+        "latest": 0.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.0
+        }
+      ]
+    },
+    "alb_target_conn_err": {
+      "label": "ALB TargetConnectionErrorCount Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 0,
+        "min": null,
+        "avg": null,
+        "max": null,
+        "sum": null,
+        "latest": null
+      },
+      "points": []
+    },
+    "alb_rejected_conn": {
+      "label": "ALB RejectedConnectionCount Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 0,
+        "min": null,
+        "avg": null,
+        "max": null,
+        "sum": null,
+        "latest": null
+      },
+      "points": []
+    },
+    "tg_tixflow72_api_healthy_min": {
+      "label": "TG tixflow72-api HealthyHostCount Min",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 2.0,
+        "avg": 2.0,
+        "max": 2.0,
+        "sum": 30.0,
+        "latest": 2.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 2.0
+        }
+      ]
+    },
+    "tg_tixflow72_api_healthy_avg": {
+      "label": "TG tixflow72-api HealthyHostCount Avg",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 2.0,
+        "avg": 2.0,
+        "max": 2.0,
+        "sum": 30.0,
+        "latest": 2.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 2.0
+        }
+      ]
+    },
+    "tg_tixflow72_api_healthy_max": {
+      "label": "TG tixflow72-api HealthyHostCount Max",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 2.0,
+        "avg": 2.0,
+        "max": 2.0,
+        "sum": 30.0,
+        "latest": 2.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 2.0
+        }
+      ]
+    },
+    "tg_tixflow72_api_unhealthy_max": {
+      "label": "TG tixflow72-api UnHealthyHostCount Max",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.0,
+        "max": 0.0,
+        "sum": 0.0,
+        "latest": 0.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.0
+        }
+      ]
+    },
+    "tg_tixflow72_api_requests": {
+      "label": "TG tixflow72-api RequestCount Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.6,
+        "max": 9.0,
+        "sum": 9.0,
+        "latest": 9.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 9.0
+        }
+      ]
+    },
+    "tg_tixflow72_api_5xx": {
+      "label": "TG tixflow72-api Target 5XX Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 0,
+        "min": null,
+        "avg": null,
+        "max": null,
+        "sum": null,
+        "latest": null
+      },
+      "points": []
+    },
+    "tg_tixflow72_api_4xx": {
+      "label": "TG tixflow72-api Target 4XX Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 0,
+        "min": null,
+        "avg": null,
+        "max": null,
+        "sum": null,
+        "latest": null
+      },
+      "points": []
+    },
+    "tg_tixflow72_api_2xx": {
+      "label": "TG tixflow72-api Target 2XX Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 9.0,
+        "avg": 9.0,
+        "max": 9.0,
+        "sum": 9.0,
+        "latest": 9.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 9.0
+        }
+      ]
+    },
+    "tg_tixflow72_api_rt_avg": {
+      "label": "TG tixflow72-api RT Avg (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 0.063441,
+        "avg": 0.063441,
+        "max": 0.063441,
+        "sum": 0.063441,
+        "latest": 0.063441
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.063441
+        }
+      ]
+    },
+    "tg_tixflow72_api_rt_p95": {
+      "label": "TG tixflow72-api RT p95 (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 0.271431,
+        "avg": 0.271431,
+        "max": 0.271431,
+        "sum": 0.271431,
+        "latest": 0.271431
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.271431
+        }
+      ]
+    },
+    "tg_tixflow72_api_rt_p99": {
+      "label": "TG tixflow72-api RT p99 (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 0.276867,
+        "avg": 0.276867,
+        "max": 0.276867,
+        "sum": 0.276867,
+        "latest": 0.276867
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.276867
+        }
+      ]
+    },
+    "tg_tixflow72_web_healthy_min": {
+      "label": "TG tixflow72-web HealthyHostCount Min",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 2.0,
+        "avg": 2.0,
+        "max": 2.0,
+        "sum": 30.0,
+        "latest": 2.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 2.0
+        }
+      ]
+    },
+    "tg_tixflow72_web_healthy_avg": {
+      "label": "TG tixflow72-web HealthyHostCount Avg",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 2.0,
+        "avg": 2.0,
+        "max": 2.0,
+        "sum": 30.0,
+        "latest": 2.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 2.0
+        }
+      ]
+    },
+    "tg_tixflow72_web_healthy_max": {
+      "label": "TG tixflow72-web HealthyHostCount Max",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 2.0,
+        "avg": 2.0,
+        "max": 2.0,
+        "sum": 30.0,
+        "latest": 2.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 2.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 2.0
+        }
+      ]
+    },
+    "tg_tixflow72_web_unhealthy_max": {
+      "label": "TG tixflow72-web UnHealthyHostCount Max",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.0,
+        "max": 0.0,
+        "sum": 0.0,
+        "latest": 0.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.0
+        }
+      ]
+    },
+    "tg_tixflow72_web_requests": {
+      "label": "TG tixflow72-web RequestCount Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.4,
+        "max": 6.0,
+        "sum": 6.0,
+        "latest": 6.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 6.0
+        }
+      ]
+    },
+    "tg_tixflow72_web_5xx": {
+      "label": "TG tixflow72-web Target 5XX Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 0,
+        "min": null,
+        "avg": null,
+        "max": null,
+        "sum": null,
+        "latest": null
+      },
+      "points": []
+    },
+    "tg_tixflow72_web_4xx": {
+      "label": "TG tixflow72-web Target 4XX Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 0,
+        "min": null,
+        "avg": null,
+        "max": null,
+        "sum": null,
+        "latest": null
+      },
+      "points": []
+    },
+    "tg_tixflow72_web_2xx": {
+      "label": "TG tixflow72-web Target 2XX Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 6.0,
+        "avg": 6.0,
+        "max": 6.0,
+        "sum": 6.0,
+        "latest": 6.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 6.0
+        }
+      ]
+    },
+    "tg_tixflow72_web_rt_avg": {
+      "label": "TG tixflow72-web RT Avg (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 0.20888,
+        "avg": 0.20888,
+        "max": 0.20888,
+        "sum": 0.20888,
+        "latest": 0.20888
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.20888
+        }
+      ]
+    },
+    "tg_tixflow72_web_rt_p95": {
+      "label": "TG tixflow72-web RT p95 (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 1.210563,
+        "avg": 1.210563,
+        "max": 1.210563,
+        "sum": 1.210563,
+        "latest": 1.210563
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 1.210563
+        }
+      ]
+    },
+    "tg_tixflow72_web_rt_p99": {
+      "label": "TG tixflow72-web RT p99 (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 1,
+        "min": 1.210756,
+        "avg": 1.210756,
+        "max": 1.210756,
+        "sum": 1.210756,
+        "latest": 1.210756
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 1.210756
+        }
+      ]
+    },
+    "rds_conn_avg": {
+      "label": "RDS DatabaseConnections Avg",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 1.0,
+        "avg": 1.0,
+        "max": 1.0,
+        "sum": 15.0,
+        "latest": 1.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 1.0
+        }
+      ]
+    },
+    "rds_conn_max": {
+      "label": "RDS DatabaseConnections Max",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 1.0,
+        "avg": 1.0,
+        "max": 1.0,
+        "sum": 15.0,
+        "latest": 1.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 1.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 1.0
+        }
+      ]
+    },
+    "rds_cpu_avg": {
+      "label": "RDS CPUUtilization Avg (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 4.060025,
+        "avg": 4.585115,
+        "max": 5.522239,
+        "sum": 68.776721,
+        "latest": 4.375
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 5.025965
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 4.460199
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 4.89877
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 4.802171
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 4.094943
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 4.602044
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 4.085376
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 4.491816
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 5.522239
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 4.060025
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 4.558409
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 4.606372
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 4.358333
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 4.835059
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 4.375
+        }
+      ]
+    },
+    "rds_cpu_max": {
+      "label": "RDS CPUUtilization Max (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 4.060025,
+        "avg": 4.585115,
+        "max": 5.522239,
+        "sum": 68.776721,
+        "latest": 4.375
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 5.025965
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 4.460199
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 4.89877
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 4.802171
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 4.094943
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 4.602044
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 4.085376
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 4.491816
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 5.522239
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 4.060025
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 4.558409
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 4.606372
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 4.358333
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 4.835059
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 4.375
+        }
+      ]
+    },
+    "rds_free_mem_min": {
+      "label": "RDS FreeableMemory Min (B)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 205123584.0,
+        "avg": 208725606.4,
+        "max": 214937600.0,
+        "sum": 3130884096.0,
+        "latest": 206905344.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 211775488.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 211566592.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 211533824.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 211451904.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 214937600.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 210104320.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 208994304.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 208744448.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 205451264.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 208240640.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 205541376.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 205312000.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 205201408.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 205123584.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 206905344.0
+        }
+      ]
+    },
+    "rds_free_storage_min": {
+      "label": "RDS FreeStorageSpace Min (B)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 19991019520.0,
+        "avg": 20098632089.6,
+        "max": 20192624640.0,
+        "sum": 301479481344.0,
+        "latest": 19991252992.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 20192624640.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 20192624640.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 20192624640.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 20125237248.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 20125515776.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 20125515776.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 20125515776.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 20125515776.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 20058406912.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 20058406912.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 20058406912.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 20058406912.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 20058406912.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 19991019520.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 19991252992.0
+        }
+      ]
+    },
+    "rds_read_iops_avg": {
+      "label": "RDS ReadIOPS Avg",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.162194,
+        "max": 0.816463,
+        "sum": 2.432914,
+        "latest": 0.15
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.199887
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.816463
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.016654
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.199823
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.083346
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.6001
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.200013
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.016668
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.14996
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.15
+        }
+      ]
+    },
+    "rds_write_iops_avg": {
+      "label": "RDS WriteIOPS Avg",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.183172,
+        "avg": 4.057369,
+        "max": 19.344841,
+        "sum": 60.860533,
+        "latest": 0.616667
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.316973
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.18323
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.18341
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 18.612014
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.433001
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.634189
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.183172
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.20003
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 18.852828
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.200033
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.58344
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.333356
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.183349
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 19.344841
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.616667
+        }
+      ]
+    },
+    "rds_read_lat_avg": {
+      "label": "RDS ReadLatency Avg (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.00037,
+        "max": 0.005,
+        "sum": 0.005556,
+        "latest": 0.000556
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.005
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.000556
+        }
+      ]
+    },
+    "rds_write_lat_avg": {
+      "label": "RDS WriteLatency Avg (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.000602,
+        "max": 0.003182,
+        "sum": 0.009037,
+        "latest": 0.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.000667
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.003182
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.002419
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.002769
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.0
+        }
+      ]
+    },
+    "rds_swap_max": {
+      "label": "RDS SwapUsage Max (B)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 491520.0,
+        "avg": 501896.533333,
+        "max": 507904.0,
+        "sum": 7528448.0,
+        "latest": 495616.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 507904.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 507904.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 507904.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 499712.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 495616.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 495616.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 495616.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 495616.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 491520.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 507904.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 507904.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 507904.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 507904.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 503808.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 495616.0
+        }
+      ]
+    },
+    "rds_cpu_credit_min": {
+      "label": "RDS CPUCreditBalance Min",
+      "status": "Complete",
+      "summary": {
+        "count": 3,
+        "min": 1.302859,
+        "avg": 1.845493,
+        "max": 2.381107,
+        "sum": 5.536478,
+        "latest": 2.381107
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 1.302859
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 1.852512
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 2.381107
+        }
+      ]
+    },
+    "vk_tixflow72_001_cpu_avg": {
+      "label": "Valkey tixflow72-001 CPU Avg (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 3.283333,
+        "avg": 3.611198,
+        "max": 4.00387,
+        "sum": 54.16797,
+        "latest": 3.660652
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 3.316667
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 3.490678
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 3.427171
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 3.914122
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 3.568987
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 3.283333
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 3.666667
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 3.879583
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 4.00387
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 3.9475
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 3.283333
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 3.702345
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 3.296758
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 3.726304
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 3.660652
+        }
+      ]
+    },
+    "vk_tixflow72_001_cpu_max": {
+      "label": "Valkey tixflow72-001 CPU Max (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 3.283333,
+        "avg": 3.611198,
+        "max": 4.00387,
+        "sum": 54.16797,
+        "latest": 3.660652
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 3.316667
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 3.490678
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 3.427171
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 3.914122
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 3.568987
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 3.283333
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 3.666667
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 3.879583
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 4.00387
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 3.9475
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 3.283333
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 3.702345
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 3.296758
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 3.726304
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 3.660652
+        }
+      ]
+    },
+    "vk_tixflow72_001_ecpu_avg": {
+      "label": "Valkey tixflow72-001 EngineCPU Avg (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.7,
+        "avg": 0.713385,
+        "max": 0.733333,
+        "sum": 10.700779,
+        "latest": 0.716667
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.700117
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.732357
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.701052
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.733333
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.700117
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.716547
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.700233
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.716667
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.716667
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.716786
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.7
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.733333
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.700117
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.716786
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.716667
+        }
+      ]
+    },
+    "vk_tixflow72_001_ecpu_max": {
+      "label": "Valkey tixflow72-001 EngineCPU Max (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.7,
+        "avg": 0.713385,
+        "max": 0.733333,
+        "sum": 10.700779,
+        "latest": 0.716667
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.700117
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.732357
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.701052
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.733333
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.700117
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.716547
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.700233
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.716667
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.716667
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.716786
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.7
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.733333
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.700117
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.716786
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.716667
+        }
+      ]
+    },
+    "vk_tixflow72_001_mem_pct_max": {
+      "label": "Valkey tixflow72-001 MemUsage Max (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.911543,
+        "avg": 0.913995,
+        "max": 0.915659,
+        "sum": 13.709928,
+        "latest": 0.91526
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.911728
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.911543
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.911728
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.91368
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.913587
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.913587
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.9138
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.913893
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.913588
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.915445
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.915659
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.915445
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.91554
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.915445
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.91526
+        }
+      ]
+    },
+    "vk_tixflow72_001_free_mem_min": {
+      "label": "Valkey tixflow72-001 FreeableMemory Min (B)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 1371942912.0,
+        "avg": 1376528247.466667,
+        "max": 1380950016.0,
+        "sum": 20647923712.0,
+        "latest": 1373491200.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 1378566144.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 1380950016.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 1380397056.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 1379655680.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 1377951744.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 1377087488.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 1379426304.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 1373925376.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 1372073984.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 1371942912.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 1375780864.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 1377738752.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 1372901376.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 1376034816.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 1373491200.0
+        }
+      ]
+    },
+    "vk_tixflow72_001_conn_avg": {
+      "label": "Valkey tixflow72-001 CurrConnections Avg",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 16.0,
+        "avg": 16.2,
+        "max": 17.0,
+        "sum": 243.0,
+        "latest": 16.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 17.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 17.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 17.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 16.0
+        }
+      ]
+    },
+    "vk_tixflow72_001_conn_max": {
+      "label": "Valkey tixflow72-001 CurrConnections Max",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 16.0,
+        "avg": 16.2,
+        "max": 17.0,
+        "sum": 243.0,
+        "latest": 16.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 17.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 17.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 17.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 16.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 16.0
+        }
+      ]
+    },
+    "vk_tixflow72_001_hits": {
+      "label": "Valkey tixflow72-001 CacheHits Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.0,
+        "max": 0.0,
+        "sum": 0.0,
+        "latest": 0.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.0
+        }
+      ]
+    },
+    "vk_tixflow72_001_misses": {
+      "label": "Valkey tixflow72-001 CacheMisses Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.0,
+        "max": 0.0,
+        "sum": 0.0,
+        "latest": 0.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.0
+        }
+      ]
+    },
+    "vk_tixflow72_001_evictions": {
+      "label": "Valkey tixflow72-001 Evictions Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.0,
+        "max": 0.0,
+        "sum": 0.0,
+        "latest": 0.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.0
+        }
+      ]
+    },
+    "vk_tixflow72_001_items_max": {
+      "label": "Valkey tixflow72-001 CurrItems Max",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.0,
+        "max": 0.0,
+        "sum": 0.0,
+        "latest": 0.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.0
+        }
+      ]
+    },
+    "vk_tixflow72_001_repl_lag_max": {
+      "label": "Valkey tixflow72-001 ReplicationLag Max (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.0,
+        "max": 0.0,
+        "sum": 0.0,
+        "latest": 0.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.0
+        }
+      ]
+    },
+    "vk_tixflow72_002_cpu_avg": {
+      "label": "Valkey tixflow72-002 CPU Avg (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 3.037434,
+        "avg": 3.501552,
+        "max": 4.016734,
+        "sum": 52.52328,
+        "latest": 3.741667
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 3.841859
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 3.158281
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 3.507164
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 3.037434
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 3.870807
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 3.111704
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 3.237296
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 3.354529
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 3.937795
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 4.016734
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 3.657114
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 3.091615
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 3.891796
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 3.067485
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 3.741667
+        }
+      ]
+    },
+    "vk_tixflow72_002_cpu_max": {
+      "label": "Valkey tixflow72-002 CPU Max (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 3.037434,
+        "avg": 3.501552,
+        "max": 4.016734,
+        "sum": 52.52328,
+        "latest": 3.741667
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 3.841859
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 3.158281
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 3.507164
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 3.037434
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 3.870807
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 3.111704
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 3.237296
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 3.354529
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 3.937795
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 4.016734
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 3.657114
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 3.091615
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 3.891796
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 3.067485
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 3.741667
+        }
+      ]
+    },
+    "vk_tixflow72_002_ecpu_avg": {
+      "label": "Valkey tixflow72-002 EngineCPU Avg (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.716428,
+        "avg": 0.733495,
+        "max": 0.751503,
+        "sum": 11.002418,
+        "latest": 0.74975
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.73187
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.733945
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.751503
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.732479
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.716428
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.734435
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.733578
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.733456
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.732845
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.733456
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.717025
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.730897
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.720751
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.75
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.74975
+        }
+      ]
+    },
+    "vk_tixflow72_002_ecpu_max": {
+      "label": "Valkey tixflow72-002 EngineCPU Max (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.716428,
+        "avg": 0.733495,
+        "max": 0.751503,
+        "sum": 11.002418,
+        "latest": 0.74975
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.73187
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.733945
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.751503
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.732479
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.716428
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.734435
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.733578
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.733456
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.732845
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.733456
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.717025
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.730897
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.720751
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.75
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.74975
+        }
+      ]
+    },
+    "vk_tixflow72_002_mem_pct_max": {
+      "label": "Valkey tixflow72-002 MemUsage Max (%)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.910671,
+        "avg": 0.913074,
+        "max": 0.914387,
+        "sum": 13.696103,
+        "latest": 0.914387
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.91197
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.911969
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.910671
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.912528
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.912529
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.912528
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.912529
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.912528
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.912529
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.914387
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.914387
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.914387
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.914387
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.914387
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.914387
+        }
+      ]
+    },
+    "vk_tixflow72_002_free_mem_min": {
+      "label": "Valkey tixflow72-002 FreeableMemory Min (B)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 1338400768.0,
+        "avg": 1348523622.4,
+        "max": 1353752576.0,
+        "sum": 20227854336.0,
+        "latest": 1338400768.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 1350909952.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 1353752576.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 1352146944.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 1351184384.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 1350848512.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 1349677056.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 1351729152.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 1351254016.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 1347391488.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 1345810432.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 1346072576.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 1346916352.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 1346375680.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 1345384448.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 1338400768.0
+        }
+      ]
+    },
+    "vk_tixflow72_002_conn_avg": {
+      "label": "Valkey tixflow72-002 CurrConnections Avg",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 6.0,
+        "avg": 6.0,
+        "max": 6.0,
+        "sum": 90.0,
+        "latest": 6.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 6.0
+        }
+      ]
+    },
+    "vk_tixflow72_002_conn_max": {
+      "label": "Valkey tixflow72-002 CurrConnections Max",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 6.0,
+        "avg": 6.0,
+        "max": 6.0,
+        "sum": 90.0,
+        "latest": 6.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 6.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 6.0
+        }
+      ]
+    },
+    "vk_tixflow72_002_hits": {
+      "label": "Valkey tixflow72-002 CacheHits Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.0,
+        "max": 0.0,
+        "sum": 0.0,
+        "latest": 0.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.0
+        }
+      ]
+    },
+    "vk_tixflow72_002_misses": {
+      "label": "Valkey tixflow72-002 CacheMisses Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.0,
+        "max": 0.0,
+        "sum": 0.0,
+        "latest": 0.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.0
+        }
+      ]
+    },
+    "vk_tixflow72_002_evictions": {
+      "label": "Valkey tixflow72-002 Evictions Sum",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.0,
+        "max": 0.0,
+        "sum": 0.0,
+        "latest": 0.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.0
+        }
+      ]
+    },
+    "vk_tixflow72_002_items_max": {
+      "label": "Valkey tixflow72-002 CurrItems Max",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.0,
+        "max": 0.0,
+        "sum": 0.0,
+        "latest": 0.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.0
+        }
+      ]
+    },
+    "vk_tixflow72_002_repl_lag_max": {
+      "label": "Valkey tixflow72-002 ReplicationLag Max (s)",
+      "status": "Complete",
+      "summary": {
+        "count": 15,
+        "min": 0.0,
+        "avg": 0.000733,
+        "max": 0.001,
+        "sum": 0.011,
+        "latest": 0.0
+      },
+      "points": [
+        {
+          "ts": "2026-12-13T02:29:00Z",
+          "val": 0.001
+        },
+        {
+          "ts": "2026-12-13T02:30:00Z",
+          "val": 0.001
+        },
+        {
+          "ts": "2026-12-13T02:31:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:32:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:33:00Z",
+          "val": 0.001
+        },
+        {
+          "ts": "2026-12-13T02:34:00Z",
+          "val": 0.001
+        },
+        {
+          "ts": "2026-12-13T02:35:00Z",
+          "val": 0.001
+        },
+        {
+          "ts": "2026-12-13T02:36:00Z",
+          "val": 0.001
+        },
+        {
+          "ts": "2026-12-13T02:37:00Z",
+          "val": 0.0
+        },
+        {
+          "ts": "2026-12-13T02:38:00Z",
+          "val": 0.001
+        },
+        {
+          "ts": "2026-12-13T02:39:00Z",
+          "val": 0.001
+        },
+        {
+          "ts": "2026-12-13T02:40:00Z",
+          "val": 0.001
+        },
+        {
+          "ts": "2026-12-13T02:41:00Z",
+          "val": 0.001
+        },
+        {
+          "ts": "2026-12-13T02:42:00Z",
+          "val": 0.001
+        },
+        {
+          "ts": "2026-12-13T02:43:00Z",
+          "val": 0.0
+        }
+      ]
+    }
+  }
+}

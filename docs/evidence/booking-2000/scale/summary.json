@@ -1,0 +1,55 @@
+{
+  "outcome": "success_scale_out_and_in",
+  "error": null,
+  "service_name": "tix-perf-46d29a",
+  "cluster": "tixflow72",
+  "region": "ap-southeast-1",
+  "image": "********4773.dkr.ecr.ap-southeast-1.amazonaws.com/tixflow72:a1db996e2529e682",
+  "task_size": {
+    "cpu": 256,
+    "memory_mib": 512
+  },
+  "scaling_policy": {
+    "metric": "ECSServiceAverageCPUUtilization",
+    "target_value": 55.0,
+    "min_capacity": 1,
+    "max_capacity": 2,
+    "scale_out_cooldown_s": 45,
+    "scale_in_cooldown_s": 180
+  },
+  "milestones": {
+    "script_start_utc": "2026-12-13T03:16:02Z",
+    "service_launch_utc": "2026-12-13T03:16:08Z",
+    "burn_until_utc": "2026-12-13T03:22:36Z",
+    "first_task_running_utc": "2026-12-13T03:17:50Z",
+    "scale_out_desired_utc": "2026-12-13T03:23:57Z",
+    "scale_out_running_utc": "2026-12-13T03:25:04Z",
+    "scale_in_desired_utc": "2026-12-13T03:41:03Z",
+    "scale_in_running_utc": "2026-12-13T03:41:03Z",
+    "test_end_utc": "2026-12-13T03:41:06Z"
+  },
+  "observed": {
+    "max_desired": 2,
+    "max_running": 2,
+    "max_cw_cpu_avg": 99.98,
+    "min_cw_cpu_avg": 0.0,
+    "cw_datapoints_count": 23,
+    "scaling_activities_count": 2,
+    "poll_samples_count": 46
+  },
+  "estimated_cost_usd": {
+    "fargate_compute": 0.00852,
+    "total_upper_bound": 0.0185
+  },
+  "cleanup": {
+    "scaling_policy_deleted": true,
+    "scalable_target_deregistered": true,
+    "service_deleted": true,
+    "task_definition_deregistered": true,
+    "security_group_deleted": true,
+    "log_group_deleted": true,
+    "verified_service_status": "DRAINING",
+    "verified_remaining_targets": 0,
+    "cleanup_completed_utc": "2026-12-13T03:41:58Z"
+  }
+}

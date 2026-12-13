@@ -1,0 +1,179 @@
+{
+  "mode": "smoke",
+  "target_origin": "https://d1umvs3letd44x.cloudfront.net",
+  "read_only": true,
+  "start_utc": "2026-12-13T02:45:46.318Z",
+  "end_utc": "2026-12-13T02:46:13.034Z",
+  "total_elapsed_s": 26.72,
+  "status": "completed",
+  "abort_reason": null,
+  "abort_utc": null,
+  "config": {
+    "max_rps": 200.0,
+    "think_min_s": 10.0,
+    "think_max_s": 15.0,
+    "max_connections": 400,
+    "request_timeout_s": 12.0,
+    "err_abort_pct": 1.0,
+    "err_abort_min_samples": 100,
+    "p95_abort_ms": 3000.0,
+    "p95_abort_ticks": 2,
+    "max_health_failures": 2,
+    "seed": 20261213
+  },
+  "overall": {
+    "requests": 12,
+    "ok": 12,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "avg_rps": 0.45,
+    "unique_vus_making_requests": 6,
+    "peak_in_flight": 2,
+    "p50_ms": 156.59,
+    "p95_ms": 441.32,
+    "p99_ms": 445.16,
+    "max_ms": 446.12,
+    "status_counts": {
+      "200": 12
+    },
+    "error_counts": {}
+  },
+  "plateaus": [
+    {
+      "plateau": "smoke_6",
+      "target_vus": 6,
+      "start_utc": "2026-12-13T02:45:51.619Z",
+      "end_utc": "2026-12-13T02:46:07.620Z",
+      "duration_s": 16.0,
+      "unique_vus_making_requests": 6,
+      "requests": 8,
+      "ok": 8,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "rps": 0.5,
+      "p50_ms": 171.23,
+      "p95_ms": 383.71,
+      "p99_ms": 433.63,
+      "max_ms": 446.12,
+      "peak_in_flight": 2,
+      "status_counts": {
+        "200": 8
+      },
+      "error_counts": {}
+    }
+  ],
+  "endpoints": {
+    "api_events_catalog": {
+      "requests": 2,
+      "ok": 2,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "p50_ms": 314.07,
+      "p95_ms": 425.06,
+      "p99_ms": 434.93
+    },
+    "api_artists_list": {
+      "requests": 3,
+      "ok": 3,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "p50_ms": 110.92,
+      "p95_ms": 155.17,
+      "p99_ms": 159.1
+    },
+    "api_artist_detail": {
+      "requests": 1,
+      "ok": 1,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "p50_ms": 153.08,
+      "p95_ms": 153.08,
+      "p99_ms": 153.08
+    },
+    "api_atsh_detail": {
+      "requests": 2,
+      "ok": 2,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "p50_ms": 174.73,
+      "p95_ms": 258.5,
+      "p99_ms": 265.95
+    },
+    "api_atsh_seats": {
+      "requests": 2,
+      "ok": 2,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "p50_ms": 314.25,
+      "p95_ms": 432.93,
+      "p99_ms": 443.48
+    },
+    "web_html": {
+      "requests": 2,
+      "ok": 2,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "p50_ms": 87.42,
+      "p95_ms": 103.14,
+      "p99_ms": 104.53
+    }
+  },
+  "health": {
+    "pre": {
+      "probes": 2,
+      "ok": 2,
+      "failed": 0,
+      "p95_ms": 190.53
+    },
+    "during": {
+      "probes": 4,
+      "ok": 4,
+      "failed": 0,
+      "p95_ms": 203.24
+    },
+    "recovery": {
+      "probes": 4,
+      "ok": 4,
+      "failed": 0,
+      "p95_ms": 116.48
+    }
+  },
+  "stage_boundaries": [
+    {
+      "stage": "pre_health",
+      "type": "health",
+      "target_vus": 0,
+      "start_utc": "2026-12-13T02:45:46.318Z",
+      "start_elapsed_s": 0.0,
+      "end_utc": "2026-12-13T02:45:46.614Z",
+      "end_elapsed_s": 0.3
+    },
+    {
+      "stage": "ramp_6",
+      "type": "ramp",
+      "target_vus": 6,
+      "start_utc": "2026-12-13T02:45:46.614Z",
+      "start_elapsed_s": 0.3,
+      "end_utc": "2026-12-13T02:45:51.619Z",
+      "end_elapsed_s": 5.3
+    },
+    {
+      "stage": "hold_6",
+      "type": "hold",
+      "target_vus": 6,
+      "start_utc": "2026-12-13T02:45:51.619Z",
+      "start_elapsed_s": 5.3,
+      "end_utc": "2026-12-13T02:46:07.620Z",
+      "end_elapsed_s": 21.3
+    },
+    {
+      "stage": "recovery_health",
+      "type": "recovery",
+      "target_vus": 0,
+      "start_utc": "2026-12-13T02:46:07.621Z",
+      "start_elapsed_s": 21.3,
+      "end_utc": "2026-12-13T02:46:13.034Z",
+      "end_elapsed_s": 26.72
+    }
+  ]
+}

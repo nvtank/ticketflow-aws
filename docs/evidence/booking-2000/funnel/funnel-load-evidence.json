@@ -1,0 +1,634 @@
+{
+  "schemaVersion": "1.0.0",
+  "testFile": "apps/api/test/funnel-load.integration.test.ts",
+  "generatedAtUtc": "2026-12-13T03:26:59.315Z",
+  "suiteStartedAtUtc": "2026-12-13T03:25:29.605Z",
+  "suiteCompletedAtUtc": "2026-12-13T03:26:59.315Z",
+  "totalDurationMs": 89713.53,
+  "environment": {
+    "nodeEnv": "test",
+    "localOnlyTestDb": "postgresql://127.0.0.1:55432/tixflow_test",
+    "localOnlyRedis": "redis://127.0.0.1:56379",
+    "httpOrigin": "http://127.0.0.1:33107",
+    "storageFreeMb": 113.9,
+    "paymentProviderMode": "provider-override-mock",
+    "externalNetworkCalls": 0,
+    "providerCounters": {
+      "createPaymentCalls": 2000,
+      "verifyWebhookCalls": 2000,
+      "getPaymentStatusCalls": 0
+    }
+  },
+  "throttlerOverride": {
+    "applied": true,
+    "scope": "in-process Nest ThrottlerStorage.increment override inside local NODE_ENV=test fixture only",
+    "guardedBy": [
+      "NODE_ENV === \"test\"",
+      "DATABASE_URL === 127.0.0.1|localhost:55432/tixflow_test",
+      "REDIS_URL === redis://127.0.0.1|localhost",
+      "HTTP server bound to 127.0.0.1 loopback"
+    ],
+    "interceptedCalls": 13900,
+    "restoredInAfterAll": true,
+    "productionLimitsModified": false
+  },
+  "workload": {
+    "totalUsers": 2000,
+    "admissionCapacity": 100,
+    "concurrencyCap": 10,
+    "observedPeakConcurrency": 10,
+    "totalWaves": 20,
+    "targetPurchases": 2000,
+    "completedPurchases": 2000,
+    "errorsTotal": 0
+  },
+  "stages": {
+    "join": {
+      "startedAtUtc": "2026-12-13T03:25:31.569Z",
+      "completedAtUtc": "2026-12-13T03:25:37.944Z",
+      "statusCounts": {
+        "201": 2000
+      },
+      "admittedInitial": 100,
+      "waitingInitial": 1900,
+      "maxReportedActive": 100,
+      "latency": {
+        "count": 2000,
+        "wallClockMs": 6373.54,
+        "minMs": 13.25,
+        "p50Ms": 29.75,
+        "p95Ms": 44.62,
+        "p99Ms": 52.45,
+        "maxMs": 158.47
+      }
+    },
+    "checkoutFunnel": {
+      "startedAtUtc": "2026-12-13T03:25:37.952Z",
+      "completedAtUtc": "2026-12-13T03:26:58.490Z",
+      "wallClockMs": 80538.02,
+      "promotionsLatency": {
+        "count": 1900,
+        "wallClockMs": 80538.02,
+        "minMs": 7.81,
+        "p50Ms": 20.7,
+        "p95Ms": 34.69,
+        "p99Ms": 51,
+        "maxMs": 59.64
+      },
+      "holdLatency": {
+        "count": 2000,
+        "wallClockMs": 80538.02,
+        "minMs": 34.99,
+        "p50Ms": 78.7,
+        "p95Ms": 149.14,
+        "p99Ms": 196.38,
+        "maxMs": 299.68
+      },
+      "orderLatency": {
+        "count": 2000,
+        "wallClockMs": 80538.02,
+        "minMs": 22.77,
+        "p50Ms": 69.33,
+        "p95Ms": 108.92,
+        "p99Ms": 133.44,
+        "maxMs": 183.65
+      },
+      "paymentCreateLatency": {
+        "count": 2000,
+        "wallClockMs": 80538.02,
+        "minMs": 23.39,
+        "p50Ms": 70.66,
+        "p95Ms": 109.14,
+        "p99Ms": 142.17,
+        "maxMs": 184.8
+      },
+      "webhookLatency": {
+        "count": 2000,
+        "wallClockMs": 80538.02,
+        "minMs": 20.64,
+        "p50Ms": 111.85,
+        "p95Ms": 201.13,
+        "p99Ms": 249.6,
+        "maxMs": 372.72
+      },
+      "leaveLatency": {
+        "count": 2000,
+        "wallClockMs": 80538.02,
+        "minMs": 3.48,
+        "p50Ms": 17.59,
+        "p95Ms": 30.38,
+        "p99Ms": 39.63,
+        "maxMs": 59.8
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:25:37.952Z",
+          "completedAtUtc": "2026-12-13T03:25:43.198Z",
+          "durationMs": 5246.17,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 2,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:25:43.199Z",
+          "completedAtUtc": "2026-12-13T03:25:48.216Z",
+          "durationMs": 5017.14,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 3,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:25:48.217Z",
+          "completedAtUtc": "2026-12-13T03:25:51.812Z",
+          "durationMs": 3595.42,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 4,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:25:51.812Z",
+          "completedAtUtc": "2026-12-13T03:25:55.666Z",
+          "durationMs": 3853.32,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 5,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:25:55.666Z",
+          "completedAtUtc": "2026-12-13T03:25:59.918Z",
+          "durationMs": 4251.77,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 6,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:25:59.918Z",
+          "completedAtUtc": "2026-12-13T03:26:03.919Z",
+          "durationMs": 4000.92,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 7,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:26:03.920Z",
+          "completedAtUtc": "2026-12-13T03:26:07.443Z",
+          "durationMs": 3522.56,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 8,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:26:07.443Z",
+          "completedAtUtc": "2026-12-13T03:26:11.082Z",
+          "durationMs": 3639.32,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 9,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:26:11.083Z",
+          "completedAtUtc": "2026-12-13T03:26:15.474Z",
+          "durationMs": 4391.39,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 10,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:26:15.475Z",
+          "completedAtUtc": "2026-12-13T03:26:19.371Z",
+          "durationMs": 3896.11,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 11,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:26:19.371Z",
+          "completedAtUtc": "2026-12-13T03:26:22.889Z",
+          "durationMs": 3517.73,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 12,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:26:22.889Z",
+          "completedAtUtc": "2026-12-13T03:26:26.908Z",
+          "durationMs": 4018.41,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 13,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:26:26.908Z",
+          "completedAtUtc": "2026-12-13T03:26:30.864Z",
+          "durationMs": 3955.67,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 14,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:26:30.864Z",
+          "completedAtUtc": "2026-12-13T03:26:34.649Z",
+          "durationMs": 3785.02,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 15,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:26:34.650Z",
+          "completedAtUtc": "2026-12-13T03:26:38.215Z",
+          "durationMs": 3564.66,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 16,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:26:38.215Z",
+          "completedAtUtc": "2026-12-13T03:26:41.805Z",
+          "durationMs": 3589.72,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 17,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:26:41.805Z",
+          "completedAtUtc": "2026-12-13T03:26:45.735Z",
+          "durationMs": 3929.44,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 18,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:26:45.735Z",
+          "completedAtUtc": "2026-12-13T03:26:50.828Z",
+          "durationMs": 5092.96,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 19,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:26:50.828Z",
+          "completedAtUtc": "2026-12-13T03:26:55.380Z",
+          "durationMs": 4551.51,
+          "promotedCount": 100,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 100
+        },
+        {
+          "wave": 20,
+          "batchSize": 100,
+          "startedAtUtc": "2026-12-13T03:26:55.380Z",
+          "completedAtUtc": "2026-12-13T03:26:58.489Z",
+          "durationMs": 3108.92,
+          "promotedCount": 0,
+          "holdsOk": 100,
+          "ordersOk": 100,
+          "paymentsOk": 100,
+          "webhooksOk": 100,
+          "leavesOk": 100,
+          "errors": 0,
+          "peakActiveReported": 0
+        }
+      ]
+    },
+    "reconcile": {
+      "startedAtUtc": "2026-12-13T03:26:58.493Z",
+      "completedAtUtc": "2026-12-13T03:26:58.516Z",
+      "durationMs": 23.15
+    }
+  },
+  "reconciledCounts": {
+    "waitingRoomSessionsDb": 2000,
+    "seatHoldsDb": 2000,
+    "paidOrdersDb": 2000,
+    "succeededPaymentsDb": 2000,
+    "webhookEventsDb": 2000,
+    "ticketsTotalDb": 2000,
+    "validTicketsDb": 2000,
+    "distinctTicketSeatsDb": 2000,
+    "distinctTicketOrderItemsDb": 2000,
+    "distinctTicketOwnersDb": 2000,
+    "soldSeatsDb": 2000,
+    "soldSeatsHoldIdClearedDb": 2000,
+    "nonSoldSeatsDb": 0,
+    "paymentSucceededAuditsDb": 2000,
+    "redisActiveRemaining": 0,
+    "redisQueueRemaining": 0,
+    "oversellCount": 0
+  },
+  "cleanup": {
+    "redisKeysDeleted": true,
+    "redisKeysRemaining": 0,
+    "throttlerRestored": true,
+    "fixtureClosed": true,
+    "completedAtUtc": "2026-12-13T03:26:59.315Z"
+  },
+  "assertions": [
+    {
+      "name": "Event provisioned with 2000 distinct seats",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Stage 1: all 2000 waiting-room joins return HTTP 201",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Stage 1: exactly 100 initial ADMITTED sessions",
+      "passed": true,
+      "expected": 100,
+      "actual": 100
+    },
+    {
+      "name": "Stage 1: exactly 1900 initial WAITING sessions",
+      "passed": true,
+      "expected": 1900,
+      "actual": 1900
+    },
+    {
+      "name": "Stage 1: Redis active lease count === 100",
+      "passed": true,
+      "expected": 100,
+      "actual": 100
+    },
+    {
+      "name": "Stage 1: Redis queue count === 1900",
+      "passed": true,
+      "expected": 1900,
+      "actual": 1900
+    },
+    {
+      "name": "Stage 1: DB WaitingRoomSession count === 2000",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Stage 1: max reported active never exceeded capacity 100",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "Stage 2: zero funnel errors across all 2000 users",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Stage 2: completed exactly 2000 mock purchases",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Stage 2: processed 20 waves of capacity 100",
+      "passed": true,
+      "expected": 20,
+      "actual": 20
+    },
+    {
+      "name": "Stage 2: observed peak concurrency stayed <= cap (10)",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "Reconciled DB SeatHold count === 2000",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Reconciled DB PAID Order count === 2000",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Reconciled DB SUCCEEDED Payment count === 2000",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Reconciled DB WebhookEvent count === 2000",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Reconciled DB Ticket count === 2000",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Reconciled DB VALID Ticket count === 2000",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Reconciled DB distinct ticket seatIds === 2000 (no oversell)",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Reconciled DB distinct ticket orderItemIds === 2000",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Reconciled DB distinct ticket ownerIds === 2000 (1 per independent user)",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Reconciled DB SOLD seats === 2000",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Reconciled DB SOLD seats with cleared holdId === 2000",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Reconciled DB non-SOLD seats === 0",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Reconciled DB PAYMENT_SUCCEEDED audit rows === 2000",
+      "passed": true,
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "name": "Reconciled Redis active leases remaining === 0",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Reconciled Redis queue remaining === 0",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Oversell count === 0",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    }
+  ],
+  "summary": {
+    "allAssertionsPassed": true,
+    "totalAssertions": 28,
+    "passedAssertions": 28,
+    "failedAssertions": 0
+  }
+}

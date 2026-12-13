@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0.0",
+  "testFile": "apps/api/test/queue-load.integration.test.ts",
+  "startedAtUtc": "2026-12-13T03:19:59.076Z",
+  "completedAtUtc": "2026-12-13T03:20:06.368Z",
+  "generatedAtUtc": "2026-12-13T03:20:06.846Z",
+  "totalDurationMs": 7292.29,
+  "environment": {
+    "nodeEnv": "test",
+    "postgresTarget": "127.0.0.1:55432/tixflow_test",
+    "redisTarget": "127.0.0.1:56379",
+    "httpOrigin": "http://127.0.0.1:42363"
+  },
+  "topology": {
+    "mode": "local_distributed_worker_threads",
+    "workerCount": 4,
+    "isolation": "4 independent Node.js worker_threads with separate V8 isolates and HTTP keep-alive agents",
+    "targetServer": "single local NestJS test instance via bookingFixture(2000) on 127.0.0.1",
+    "distinctUsers": 2000,
+    "distinctDbSessions": 2000,
+    "admissionCapacity": 100,
+    "ipSpoofingUsed": false,
+    "productionOrAwsCalls": false
+  },
+  "throttlerOverride": {
+    "applied": true,
+    "scope": "in-process Nest ThrottlerStorage.increment override inside local NODE_ENV=test fixture only",
+    "guardedBy": [
+      "NODE_ENV === \"test\"",
+      "DATABASE_URL === 127.0.0.1|localhost:55432/tixflow_test",
+      "REDIS_URL === redis://127.0.0.1|localhost",
+      "HTTP server bound to 127.0.0.1 loopback"
+    ],
+    "reason": "All 4 local worker threads originate from loopback 127.0.0.1; WaitingRoomController limits 240 req/60s per IP without IP spoofing.",
+    "interceptedCalls": 2061,
+    "restoredInAfterAll": true,
+    "productionLimitsModified": false
+  },
+  "overallJoin": {
+    "totalUsers": 2000,
+    "admissionCapacity": 100,
+    "durationMs": 6909.35,
+    "throughputRps": 289.46,
+    "admittedDistinct": 100,
+    "waitingDistinct": 1900,
+    "admittedWithToken": 100,
+    "waitingWithoutToken": 1900,
+    "overlapCount": 0,
+    "failedCount": 0,
+    "maxReportedActive": 100,
+    "redisActiveAfterJoin": 100,
+    "redisQueueAfterJoin": 1900,
+    "dbTotalSessionsAfterJoin": 2000,
+    "dbAdmittedSessionsAfterJoin": 100,
+    "observedPeakGlobalConcurrency": 24,
+    "maxConfiguredGlobalConcurrency": 24,
+    "latencyMs": {
+      "count": 2000,
+      "min": 9.34,
+      "p50": 59.94,
+      "p90": 84.59,
+      "p95": 94.28,
+      "p99": 110.37,
+      "max": 138.05,
+      "mean": 59.93
+    }
+  },
+  "promotion": {
+    "batchSize": 20,
+    "leavesSucceeded": 20,
+    "promotedConfirmed": 20,
+    "leaversConfirmedNotJoined": 20,
+    "nextWaitingUserState": "WAITING",
+    "nextWaitingUserPosition": 1,
+    "redisActiveAfterPromotion": 100,
+    "redisQueueAfterPromotion": 1880,
+    "redisActiveAfterVerify": 100
+  },
+  "assertions": [
+    {
+      "name": "all_2000_join_requests_succeeded_http_201",
+      "passed": true,
+      "expected": "2000 HTTP 201, 0 failed",
+      "actual": "2000 HTTP 201, 0 failed"
+    },
+    {
+      "name": "distinct_admitted_equals_capacity_100",
+      "passed": true,
+      "expected": "100 distinct ADMITTED with token",
+      "actual": "100 distinct ADMITTED (100 with token)"
+    },
+    {
+      "name": "distinct_waiting_equals_1900",
+      "passed": true,
+      "expected": "1900 distinct WAITING, 0 overlap",
+      "actual": "1900 distinct WAITING (1900 without token), 0 overlap"
+    },
+    {
+      "name": "admission_limit_never_exceeded",
+      "passed": true,
+      "expected": "active <= 100, Redis active=100, queue=1900",
+      "actual": "maxReportedActive=100, Redis active=100, queue=1900"
+    },
+    {
+      "name": "postgres_sessions_match_2000_total_and_100_admitted",
+      "passed": true,
+      "expected": "total=2000, admitted=100",
+      "actual": "total=2000, admitted=100"
+    },
+    {
+      "name": "bounded_concurrency_enforced_across_4_workers",
+      "passed": true,
+      "expected": "1..24",
+      "actual": "24"
+    },
+    {
+      "name": "fifo_queue_promotion_verified",
+      "passed": true,
+      "expected": "leaves=20, promoted=20, notJoined=20, nextPos=1, active=100, queue=1880",
+      "actual": "leaves=20, promoted=20, notJoined=20, nextPos=1, active=100/100, queue=1880"
+    },
+    {
+      "name": "redis_event_keys_cleaned_up",
+      "passed": true,
+      "expected": "0 remaining Redis keys",
+      "actual": "0 remaining Redis keys"
+    }
+  ],
+  "cleanup": {
+    "redisKeysDeleted": true,
+    "redisKeysRemaining": 0,
+    "fixtureClosed": true,
+    "completedAtUtc": "2026-12-13T03:20:06.846Z"
+  }
+}

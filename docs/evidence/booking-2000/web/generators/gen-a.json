@@ -1,0 +1,53 @@
+{
+  "type": "summary",
+  "gen_id": "gen-a",
+  "az": "ap-southeast-1a",
+  "ts_utc": "2026-12-13T03:25:47.526Z",
+  "ramp_start_utc": "2026-12-13T03:22:12.484Z",
+  "plateau_start_utc": "2026-12-13T03:23:42.484Z",
+  "plateau_end_utc": "2026-12-13T03:25:42.484Z",
+  "finished_utc": "2026-12-13T03:25:47.526Z",
+  "ramp_start_ms": 1797132132484,
+  "plateau_start_ms": 1797132222484,
+  "plateau_end_ms": 1797132342484,
+  "aborted": false,
+  "abort_reason": "",
+  "abort_detail": "",
+  "target_vus": 1000,
+  "distinct_active_vus_total": 1000,
+  "distinct_active_vus_plateau": 1000,
+  "vus_with_2plus_pages": 1000,
+  "requests_total": 2999,
+  "ok_total": 2998,
+  "errors_total": 1,
+  "error_rate_pct": 0.03,
+  "http_429_total": 0,
+  "bytes_total": 190440856,
+  "peak_in_flight": 6,
+  "peak_rps_1s": 18,
+  "p50_ms": 10,
+  "p95_ms": 30,
+  "p99_ms": 237,
+  "plateau_requests": 1799,
+  "plateau_ok": 1798,
+  "plateau_errors": 1,
+  "plateau_p50_ms": 10,
+  "plateau_p95_ms": 29,
+  "plateau_p99_ms": 260,
+  "status_counts": {
+    "200": 2998,
+    "502": 1
+  },
+  "error_counts": {
+    "http_502": 1
+  },
+  "page_counts": {
+    "/": 596,
+    "/artists": 595,
+    "/events": 604,
+    "/artists/blackpink": 601,
+    "/events/demo-anh-trai-say-hi": 603
+  },
+  "health_probes_total": 21,
+  "health_probes_ok": 21
+}

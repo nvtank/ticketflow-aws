@@ -1,0 +1,1812 @@
+{
+  "capturedAtUtc": "2026-12-13T03:29:45.991Z",
+  "grafanaHealth": {
+    "database": "ok",
+    "version": "12.2.0"
+  },
+  "window": {
+    "label": "queue",
+    "workload": "queue",
+    "fromUtc": "2026-12-13T03:19:58.000Z",
+    "toUtc": "2026-12-13T03:20:14.000Z",
+    "fromUnix": 1797131998,
+    "toUnix": 1797132014,
+    "windowSeconds": 16,
+    "step": "2s"
+  },
+  "activeTargets": [
+    {
+      "job": "booking-test-exporter",
+      "service": "booking-test-exporter",
+      "health": "up",
+      "scrapeInterval": "2s",
+      "lastScrape": "2026-12-13T03:29:30.8724681Z",
+      "lastError": ""
+    }
+  ],
+  "summary": {
+    "range": {
+      "exporter_up": {
+        "expr": "up{job=\"booking-test-exporter\"}",
+        "series": [
+          {
+            "metric": {
+              "__name__": "up",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter"
+            },
+            "samples": 9,
+            "min": 1,
+            "avg": 1,
+            "max": 1,
+            "last": 1
+          }
+        ]
+      },
+      "ingest_events_total": {
+        "expr": "booking_test_ingest_events_total",
+        "series": [
+          {
+            "metric": {
+              "__name__": "booking_test_ingest_events_total",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 5,
+            "avg": 13.285714,
+            "max": 17,
+            "last": 17
+          },
+          {
+            "metric": {
+              "__name__": "booking_test_ingest_events_total",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 21,
+            "avg": 21,
+            "max": 21,
+            "last": 21
+          }
+        ]
+      },
+      "workload_counts": {
+        "expr": "{__name__=~\"queue_.*\", __name__!~\".*(_ms|_latency.*|_timestamp_ms)\"}",
+        "series": [
+          {
+            "metric": {
+              "__name__": "queue_admission_capacity",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 100,
+            "avg": 100,
+            "max": 100,
+            "last": 100
+          },
+          {
+            "metric": {
+              "__name__": "queue_admitted_count",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 100,
+            "avg": 100,
+            "max": 100,
+            "last": 100
+          },
+          {
+            "metric": {
+              "__name__": "queue_assertions_passed",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 4.571429,
+            "max": 8,
+            "last": 8
+          },
+          {
+            "metric": {
+              "__name__": "queue_assertions_total",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 4.571429,
+            "max": 8,
+            "last": 8
+          },
+          {
+            "metric": {
+              "__name__": "queue_cleanup_redis_remaining",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": -1,
+            "avg": -0.428571,
+            "max": 0,
+            "last": 0
+          },
+          {
+            "metric": {
+              "__name__": "queue_completed_requests",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 200,
+            "avg": 1526.714286,
+            "max": 2061,
+            "last": 2061
+          },
+          {
+            "metric": {
+              "__name__": "queue_db_sessions_admitted",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 57.142857,
+            "max": 100,
+            "last": 100
+          },
+          {
+            "metric": {
+              "__name__": "queue_db_sessions_total",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 1142.857143,
+            "max": 2000,
+            "last": 2000
+          },
+          {
+            "metric": {
+              "__name__": "queue_failed_requests",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 0,
+            "max": 0,
+            "last": 0
+          },
+          {
+            "metric": {
+              "__name__": "queue_in_flight",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 3.428571,
+            "max": 24,
+            "last": 0
+          },
+          {
+            "metric": {
+              "__name__": "queue_join_rps",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 189.16,
+            "avg": 278.911429,
+            "max": 302.69,
+            "last": 289.46
+          },
+          {
+            "metric": {
+              "__name__": "queue_leavers_not_joined_count",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 11.428571,
+            "max": 20,
+            "last": 20
+          },
+          {
+            "metric": {
+              "__name__": "queue_peak_concurrency",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 8,
+            "avg": 20.571429,
+            "max": 24,
+            "last": 24
+          },
+          {
+            "metric": {
+              "__name__": "queue_promoted_count",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 11.428571,
+            "max": 20,
+            "last": 20
+          },
+          {
+            "metric": {
+              "__name__": "queue_redis_active",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 100,
+            "avg": 100,
+            "max": 100,
+            "last": 100
+          },
+          {
+            "metric": {
+              "__name__": "queue_redis_queue",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 100,
+            "avg": 1288.571429,
+            "max": 1880,
+            "last": 1880
+          },
+          {
+            "metric": {
+              "__name__": "queue_stage_index",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 2,
+            "avg": 4.571429,
+            "max": 6,
+            "last": 6
+          },
+          {
+            "metric": {
+              "__name__": "queue_stage_peak_concurrency",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 8,
+            "avg": 13.714286,
+            "max": 24,
+            "last": 12
+          },
+          {
+            "metric": {
+              "__name__": "queue_succeeded_requests",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 200,
+            "avg": 1526.714286,
+            "max": 2061,
+            "last": 2061
+          },
+          {
+            "metric": {
+              "__name__": "queue_target_users",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 2000,
+            "avg": 2000,
+            "max": 2000,
+            "last": 2000
+          },
+          {
+            "metric": {
+              "__name__": "queue_waiting_count",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 100,
+            "avg": 1391.857143,
+            "max": 1900,
+            "last": 1900
+          },
+          {
+            "metric": {
+              "__name__": "queue_worker_count",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 4,
+            "avg": 4,
+            "max": 4,
+            "last": 4
+          }
+        ]
+      },
+      "workload_latency_ms": {
+        "expr": "{__name__=~\"queue_.*(_ms|_latency.*)\", __name__!~\".*_timestamp_ms\"}",
+        "series": [
+          {
+            "metric": {
+              "__name__": "queue_join_max_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 101.83,
+            "avg": 123.478571,
+            "max": 138.05,
+            "last": 138.05
+          },
+          {
+            "metric": {
+              "__name__": "queue_join_p50_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 27.62,
+            "avg": 50.862857,
+            "max": 59.94,
+            "last": 59.94
+          },
+          {
+            "metric": {
+              "__name__": "queue_join_p95_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 46.03,
+            "avg": 77.261429,
+            "max": 94.28,
+            "last": 94.28
+          },
+          {
+            "metric": {
+              "__name__": "queue_join_p99_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 67.31,
+            "avg": 97.152857,
+            "max": 110.37,
+            "last": 110.37
+          }
+        ]
+      },
+      "all_booking_test_metrics": {
+        "expr": "{__name__=~\"(queue|room|race|funnel|booking_test)_.*\", __name__!~\"booking_test_(exporter_.*|ingest_events_total|last_ingest_timestamp_seconds)\"}",
+        "series": [
+          {
+            "metric": {
+              "__name__": "queue_admission_capacity",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 100,
+            "avg": 100,
+            "max": 100,
+            "last": 100
+          },
+          {
+            "metric": {
+              "__name__": "queue_admitted_count",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 100,
+            "avg": 100,
+            "max": 100,
+            "last": 100
+          },
+          {
+            "metric": {
+              "__name__": "queue_assertions_passed",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 4.571429,
+            "max": 8,
+            "last": 8
+          },
+          {
+            "metric": {
+              "__name__": "queue_assertions_total",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 4.571429,
+            "max": 8,
+            "last": 8
+          },
+          {
+            "metric": {
+              "__name__": "queue_cleanup_redis_remaining",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": -1,
+            "avg": -0.428571,
+            "max": 0,
+            "last": 0
+          },
+          {
+            "metric": {
+              "__name__": "queue_completed_requests",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 200,
+            "avg": 1526.714286,
+            "max": 2061,
+            "last": 2061
+          },
+          {
+            "metric": {
+              "__name__": "queue_db_sessions_admitted",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 57.142857,
+            "max": 100,
+            "last": 100
+          },
+          {
+            "metric": {
+              "__name__": "queue_db_sessions_total",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 1142.857143,
+            "max": 2000,
+            "last": 2000
+          },
+          {
+            "metric": {
+              "__name__": "queue_failed_requests",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 0,
+            "max": 0,
+            "last": 0
+          },
+          {
+            "metric": {
+              "__name__": "queue_in_flight",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 3.428571,
+            "max": 24,
+            "last": 0
+          },
+          {
+            "metric": {
+              "__name__": "queue_join_max_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 101.83,
+            "avg": 123.478571,
+            "max": 138.05,
+            "last": 138.05
+          },
+          {
+            "metric": {
+              "__name__": "queue_join_p50_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 27.62,
+            "avg": 50.862857,
+            "max": 59.94,
+            "last": 59.94
+          },
+          {
+            "metric": {
+              "__name__": "queue_join_p95_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 46.03,
+            "avg": 77.261429,
+            "max": 94.28,
+            "last": 94.28
+          },
+          {
+            "metric": {
+              "__name__": "queue_join_p99_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 67.31,
+            "avg": 97.152857,
+            "max": 110.37,
+            "last": 110.37
+          },
+          {
+            "metric": {
+              "__name__": "queue_join_rps",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 189.16,
+            "avg": 278.911429,
+            "max": 302.69,
+            "last": 289.46
+          },
+          {
+            "metric": {
+              "__name__": "queue_leavers_not_joined_count",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 11.428571,
+            "max": 20,
+            "last": 20
+          },
+          {
+            "metric": {
+              "__name__": "queue_peak_concurrency",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 8,
+            "avg": 20.571429,
+            "max": 24,
+            "last": 24
+          },
+          {
+            "metric": {
+              "__name__": "queue_promoted_count",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 0,
+            "avg": 11.428571,
+            "max": 20,
+            "last": 20
+          },
+          {
+            "metric": {
+              "__name__": "queue_redis_active",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 100,
+            "avg": 100,
+            "max": 100,
+            "last": 100
+          },
+          {
+            "metric": {
+              "__name__": "queue_redis_queue",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 100,
+            "avg": 1288.571429,
+            "max": 1880,
+            "last": 1880
+          },
+          {
+            "metric": {
+              "__name__": "queue_stage_index",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 2,
+            "avg": 4.571429,
+            "max": 6,
+            "last": 6
+          },
+          {
+            "metric": {
+              "__name__": "queue_stage_peak_concurrency",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 8,
+            "avg": 13.714286,
+            "max": 24,
+            "last": 12
+          },
+          {
+            "metric": {
+              "__name__": "queue_succeeded_requests",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 200,
+            "avg": 1526.714286,
+            "max": 2061,
+            "last": 2061
+          },
+          {
+            "metric": {
+              "__name__": "queue_target_users",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 2000,
+            "avg": 2000,
+            "max": 2000,
+            "last": 2000
+          },
+          {
+            "metric": {
+              "__name__": "queue_timestamp_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 1797132000191,
+            "avg": 1797132004566,
+            "max": 1797132006366,
+            "last": 1797132006366
+          },
+          {
+            "metric": {
+              "__name__": "queue_waiting_count",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 100,
+            "avg": 1391.857143,
+            "max": 1900,
+            "last": 1900
+          },
+          {
+            "metric": {
+              "__name__": "queue_worker_count",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "samples": 7,
+            "min": 4,
+            "avg": 4,
+            "max": 4,
+            "last": 4
+          },
+          {
+            "metric": {
+              "__name__": "race_assertions_failed",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 0,
+            "avg": 0,
+            "max": 0,
+            "last": 0
+          },
+          {
+            "metric": {
+              "__name__": "race_assertions_passed",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 41,
+            "avg": 41,
+            "max": 41,
+            "last": 41
+          },
+          {
+            "metric": {
+              "__name__": "race_assertions_total",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 41,
+            "avg": 41,
+            "max": 41,
+            "last": 41
+          },
+          {
+            "metric": {
+              "__name__": "race_contenders_total",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 100,
+            "avg": 100,
+            "max": 100,
+            "last": 100
+          },
+          {
+            "metric": {
+              "__name__": "race_done",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 1,
+            "avg": 1,
+            "max": 1,
+            "last": 1
+          },
+          {
+            "metric": {
+              "__name__": "race_elapsed_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 3356.42,
+            "avg": 3356.42,
+            "max": 3356.42,
+            "last": 3356.42
+          },
+          {
+            "metric": {
+              "__name__": "race_inflight_requests",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 0,
+            "avg": 0,
+            "max": 0,
+            "last": 0
+          },
+          {
+            "metric": {
+              "__name__": "race_multi_duplicate_tickets",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 0,
+            "avg": 0,
+            "max": 0,
+            "last": 0
+          },
+          {
+            "metric": {
+              "__name__": "race_multi_holds_ok",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 10,
+            "avg": 10,
+            "max": 10,
+            "last": 10
+          },
+          {
+            "metric": {
+              "__name__": "race_multi_orders_ok",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 10,
+            "avg": 10,
+            "max": 10,
+            "last": 10
+          },
+          {
+            "metric": {
+              "__name__": "race_multi_payments_ok",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 10,
+            "avg": 10,
+            "max": 10,
+            "last": 10
+          },
+          {
+            "metric": {
+              "__name__": "race_multi_seats_total",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 20,
+            "avg": 20,
+            "max": 20,
+            "last": 20
+          },
+          {
+            "metric": {
+              "__name__": "race_multi_tickets_issued",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 20,
+            "avg": 20,
+            "max": 20,
+            "last": 20
+          },
+          {
+            "metric": {
+              "__name__": "race_multi_users_total",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 10,
+            "avg": 10,
+            "max": 10,
+            "last": 10
+          },
+          {
+            "metric": {
+              "__name__": "race_multi_webhook_deliveries",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 20,
+            "avg": 20,
+            "max": 20,
+            "last": 20
+          },
+          {
+            "metric": {
+              "__name__": "race_multi_webhook_ok",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 20,
+            "avg": 20,
+            "max": 20,
+            "last": 20
+          },
+          {
+            "metric": {
+              "__name__": "race_peak_inflight_requests",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 100,
+            "avg": 100,
+            "max": 100,
+            "last": 100
+          },
+          {
+            "metric": {
+              "__name__": "race_single_duplicate_tickets",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 0,
+            "avg": 0,
+            "max": 0,
+            "last": 0
+          },
+          {
+            "metric": {
+              "__name__": "race_single_hold_attempts",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 100,
+            "avg": 100,
+            "max": 100,
+            "last": 100
+          },
+          {
+            "metric": {
+              "__name__": "race_single_hold_conflicts",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 99,
+            "avg": 99,
+            "max": 99,
+            "last": 99
+          },
+          {
+            "metric": {
+              "__name__": "race_single_hold_errors",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 0,
+            "avg": 0,
+            "max": 0,
+            "last": 0
+          },
+          {
+            "metric": {
+              "__name__": "race_single_hold_p95_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 1215.41,
+            "avg": 1215.41,
+            "max": 1215.41,
+            "last": 1215.41
+          },
+          {
+            "metric": {
+              "__name__": "race_single_hold_wall_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 1251.82,
+            "avg": 1251.82,
+            "max": 1251.82,
+            "last": 1251.82
+          },
+          {
+            "metric": {
+              "__name__": "race_single_hold_winners",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 1,
+            "avg": 1,
+            "max": 1,
+            "last": 1
+          },
+          {
+            "metric": {
+              "__name__": "race_single_order_created",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 1,
+            "avg": 1,
+            "max": 1,
+            "last": 1
+          },
+          {
+            "metric": {
+              "__name__": "race_single_payment_created",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 1,
+            "avg": 1,
+            "max": 1,
+            "last": 1
+          },
+          {
+            "metric": {
+              "__name__": "race_single_tickets_issued",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 1,
+            "avg": 1,
+            "max": 1,
+            "last": 1
+          },
+          {
+            "metric": {
+              "__name__": "race_single_webhook_deliveries",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 3,
+            "avg": 3,
+            "max": 3,
+            "last": 3
+          },
+          {
+            "metric": {
+              "__name__": "race_single_webhook_ok",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 3,
+            "avg": 3,
+            "max": 3,
+            "last": 3
+          },
+          {
+            "metric": {
+              "__name__": "race_stage",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 8,
+            "avg": 8,
+            "max": 8,
+            "last": 8
+          },
+          {
+            "metric": {
+              "__name__": "race_total_duplicate_tickets",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 0,
+            "avg": 0,
+            "max": 0,
+            "last": 0
+          },
+          {
+            "metric": {
+              "__name__": "race_total_holds_conflict",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 99,
+            "avg": 99,
+            "max": 99,
+            "last": 99
+          },
+          {
+            "metric": {
+              "__name__": "race_total_holds_ok",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 11,
+            "avg": 11,
+            "max": 11,
+            "last": 11
+          },
+          {
+            "metric": {
+              "__name__": "race_total_orders_paid",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 11,
+            "avg": 11,
+            "max": 11,
+            "last": 11
+          },
+          {
+            "metric": {
+              "__name__": "race_total_payments_succeeded",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 11,
+            "avg": 11,
+            "max": 11,
+            "last": 11
+          },
+          {
+            "metric": {
+              "__name__": "race_total_tickets_issued",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 21,
+            "avg": 21,
+            "max": 21,
+            "last": 21
+          },
+          {
+            "metric": {
+              "__name__": "race_total_webhook_deliveries",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 23,
+            "avg": 23,
+            "max": 23,
+            "last": 23
+          },
+          {
+            "metric": {
+              "__name__": "race_total_webhook_events_db",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "samples": 9,
+            "min": 11,
+            "avg": 11,
+            "max": 11,
+            "last": 11
+          }
+        ]
+      }
+    },
+    "instant": {
+      "exporter_up_at_end": {
+        "expr": "up{job=\"booking-test-exporter\"}",
+        "series": [
+          {
+            "metric": {
+              "__name__": "up",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter"
+            },
+            "value": 1
+          }
+        ]
+      },
+      "ingest_events_at_end": {
+        "expr": "booking_test_ingest_events_total",
+        "series": [
+          {
+            "metric": {
+              "__name__": "booking_test_ingest_events_total",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "race"
+            },
+            "value": 21
+          },
+          {
+            "metric": {
+              "__name__": "booking_test_ingest_events_total",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 17
+          }
+        ]
+      },
+      "workload_counts_at_end": {
+        "expr": "{__name__=~\"queue_.*\", __name__!~\".*(_ms|_latency.*|_timestamp_ms)\"}",
+        "series": [
+          {
+            "metric": {
+              "__name__": "queue_admission_capacity",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 100
+          },
+          {
+            "metric": {
+              "__name__": "queue_admitted_count",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 100
+          },
+          {
+            "metric": {
+              "__name__": "queue_assertions_passed",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 8
+          },
+          {
+            "metric": {
+              "__name__": "queue_assertions_total",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 8
+          },
+          {
+            "metric": {
+              "__name__": "queue_cleanup_redis_remaining",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 0
+          },
+          {
+            "metric": {
+              "__name__": "queue_completed_requests",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 2061
+          },
+          {
+            "metric": {
+              "__name__": "queue_db_sessions_admitted",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 100
+          },
+          {
+            "metric": {
+              "__name__": "queue_db_sessions_total",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 2000
+          },
+          {
+            "metric": {
+              "__name__": "queue_failed_requests",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 0
+          },
+          {
+            "metric": {
+              "__name__": "queue_in_flight",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 0
+          },
+          {
+            "metric": {
+              "__name__": "queue_join_rps",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 289.46
+          },
+          {
+            "metric": {
+              "__name__": "queue_leavers_not_joined_count",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 20
+          },
+          {
+            "metric": {
+              "__name__": "queue_peak_concurrency",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 24
+          },
+          {
+            "metric": {
+              "__name__": "queue_promoted_count",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 20
+          },
+          {
+            "metric": {
+              "__name__": "queue_redis_active",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 100
+          },
+          {
+            "metric": {
+              "__name__": "queue_redis_queue",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 1880
+          },
+          {
+            "metric": {
+              "__name__": "queue_stage_index",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 6
+          },
+          {
+            "metric": {
+              "__name__": "queue_stage_peak_concurrency",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 12
+          },
+          {
+            "metric": {
+              "__name__": "queue_succeeded_requests",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 2061
+          },
+          {
+            "metric": {
+              "__name__": "queue_target_users",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 2000
+          },
+          {
+            "metric": {
+              "__name__": "queue_waiting_count",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 1900
+          },
+          {
+            "metric": {
+              "__name__": "queue_worker_count",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 4
+          }
+        ]
+      },
+      "workload_latency_at_end": {
+        "expr": "{__name__=~\"queue_.*(_ms|_latency.*)\", __name__!~\".*_timestamp_ms\"}",
+        "series": [
+          {
+            "metric": {
+              "__name__": "queue_join_max_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 138.05
+          },
+          {
+            "metric": {
+              "__name__": "queue_join_p50_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 59.94
+          },
+          {
+            "metric": {
+              "__name__": "queue_join_p95_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 94.28
+          },
+          {
+            "metric": {
+              "__name__": "queue_join_p99_ms",
+              "env": "isolated-local",
+              "instance": "127.0.0.1:19191",
+              "job": "booking-test-exporter",
+              "service": "booking-test-exporter",
+              "workload": "queue"
+            },
+            "value": 110.37
+          }
+        ]
+      }
+    }
+  },
+  "artifacts": [
+    "queue-prometheus-range.json",
+    "queue-summary.json",
+    "queue-grafana-booking-2000.png",
+    "queue-prometheus-queue.png",
+    "queue-prometheus-targets-ingest.png"
+  ]
+}

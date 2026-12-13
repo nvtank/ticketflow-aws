@@ -1,0 +1,5 @@
+stage_name,target_sockets,hold_sec,start_utc,end_utc,new_sockets_attempted,peak_connected,peak_joined,end_connected,end_joined,stage_connect_errors,stage_join_errors,stage_unexpected_disconnects,stage_failure_rate_pct,cumulative_failure_rate_pct,connect_p50_ms,connect_p95_ms,connect_max_ms,join_ack_p50_ms,join_ack_p95_ms,join_ack_max_ms
+S1_500,500,10,2026-12-13T03:20:52.766Z,2026-12-13T03:21:18.300Z,500,500,500,500,500,0,0,0,0,0,8.84,22.86,64.61,6.38,10.22,18.79
+S2_1000,1000,10,2026-12-13T03:21:18.301Z,2026-12-13T03:21:43.823Z,500,1000,1000,1000,1000,0,0,0,0,0,7.95,13.31,27.46,6.35,10.57,16.53
+S3_1500,1500,10,2026-12-13T03:21:43.823Z,2026-12-13T03:22:09.341Z,500,1500,1500,1500,1500,0,0,0,0,0,7.97,13.7,21.08,6.05,10.5,19.99
+S4_2000,2000,60,2026-12-13T03:22:09.342Z,2026-12-13T03:23:24.870Z,500,2000,2000,2000,2000,0,0,0,0,0,7.93,14.53,30.89,6.17,10.27,19.86

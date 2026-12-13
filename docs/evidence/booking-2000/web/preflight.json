@@ -1,0 +1,78 @@
+{
+  "checked_utc": "2026-12-13T03:19:41.790Z",
+  "mode": "preflight_readonly",
+  "aws_writes_performed": false,
+  "load_sent": false,
+  "target_origin": "https://d1umvs3letd44x.cloudfront.net",
+  "pages": [
+    "/",
+    "/artists",
+    "/events",
+    "/artists/blackpink",
+    "/events/demo-anh-trai-say-hi"
+  ],
+  "health_probe_path": "/api/v1/health",
+  "health_probe_interval_s": 10.0,
+  "aws_region": "ap-southeast-1",
+  "aws_profile": "tixflow",
+  "account_suffix": "4773",
+  "cluster": "tixflow72",
+  "generators": [
+    {
+      "gen_id": "gen-a",
+      "az": "ap-southeast-1a",
+      "subnet_id": "subnet-07631d2acbf9de583"
+    },
+    {
+      "gen_id": "gen-b",
+      "az": "ap-southeast-1b",
+      "subnet_id": "subnet-0559c34ad4ebd3ddd"
+    }
+  ],
+  "security_groups": [
+    "sg-0c984a8a299afdb8a"
+  ],
+  "assign_public_ip": "DISABLED",
+  "task_role_arn": null,
+  "credentials_injected": false,
+  "ecr_image_redacted": "****4773.dkr.ecr.ap-southeast-1.amazonaws.com/tixflow72:a1db996e2529e682",
+  "execution_role_redacted": "arn:aws:iam::****4773:role/tixflow72-execution",
+  "log_group": "/tixflow72/demo",
+  "task_cpu": "256",
+  "task_memory": "512",
+  "worker_payload_b64_bytes": 6732,
+  "session_profile": {
+    "vus_per_generator": 1000,
+    "total_vus": 2000,
+    "ramp_s": 90,
+    "hold_s": 120,
+    "think_time_s": [
+      55.0,
+      75.0
+    ],
+    "strict_rps_cap_per_generator": 18.0,
+    "abort_rules": [
+      "http_429_no_retry",
+      "rolling_20s_error_gt_1pct",
+      "repeated_health_failure_ge_2",
+      "rolling_20s_p95_gt_3000ms"
+    ]
+  },
+  "quota": {
+    "fargate_ondemand_vcpu_limit": 30.0,
+    "fargate_burst_launch_rate": 100.0,
+    "currently_running_vcpus": 2.0,
+    "additional_vcpus_needed": 0.5,
+    "projected_total_vcpus": 2.5,
+    "headroom_vcpus": 27.5,
+    "quota_ok": true
+  },
+  "cost_estimate_usd": {
+    "fargate_compute": 0.0031,
+    "nat_processing": 0.0201,
+    "cloudfront_requests": 0.0078,
+    "estimated_total_usd": 0.031,
+    "budget_limit_usd": 1.0,
+    "budget_ok": true
+  }
+}

@@ -1,0 +1,10 @@
+[
+    {
+        "Key": "access_logs.s3.enabled",
+        "Value": "false"
+    },
+    {
+        "Key": "idle_timeout.timeout_seconds",
+        "Value": "120"
+    }
+]

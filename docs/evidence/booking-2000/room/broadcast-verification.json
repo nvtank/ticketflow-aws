@@ -1,0 +1,36 @@
+{
+  "mode": "isolated-local-app",
+  "noPayment": true,
+  "noAws": true,
+  "seatHeld": {
+    "holdHttpStatus": 201,
+    "holdLatencyMs": 140.78,
+    "expectedMembers": 2000,
+    "receivedSeatHeldMembers": 2000,
+    "receivedInventoryUpdatedMembers": 2000,
+    "totalSeatHeldEvents": 2000,
+    "totalInventoryUpdatedEvents": 2000,
+    "mismatchedPayloads": 0,
+    "leakedForbidden": false,
+    "deliveryP50Ms": 75,
+    "deliveryP95Ms": 89,
+    "deliveryMaxMs": 90,
+    "serverSocketConnectionsAtHold": 2000,
+    "serverValidHeldSeatsAfterHold": 1
+  },
+  "seatReleased": {
+    "releaseHttpStatus": 200,
+    "releaseLatencyMs": 124.36,
+    "expectedMembers": 2000,
+    "receivedSeatReleasedMembers": 2000,
+    "receivedInventoryUpdatedMembers": 2000,
+    "totalSeatReleasedEvents": 2000,
+    "totalInventoryUpdatedEvents": 2000,
+    "mismatchedPayloads": 0,
+    "leakedForbidden": false,
+    "deliveryP50Ms": 68,
+    "deliveryP95Ms": 79,
+    "deliveryMaxMs": 80,
+    "serverValidHeldSeatsAfterRelease": 0
+  }
+}

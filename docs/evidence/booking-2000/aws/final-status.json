@@ -1,0 +1,33 @@
+{
+  "checkedUtc": "2026-12-13T03:43:51.312148+00:00",
+  "services": [
+    {
+      "name": "web",
+      "status": "ACTIVE",
+      "desired": 2,
+      "running": 2,
+      "pending": 0
+    },
+    {
+      "name": "api",
+      "status": "ACTIVE",
+      "desired": 2,
+      "running": 2,
+      "pending": 0
+    },
+    {
+      "name": "worker",
+      "status": "ACTIVE",
+      "desired": 1,
+      "running": 1,
+      "pending": 0
+    },
+    {
+      "name": "tix-perf-46d29a",
+      "status": "INACTIVE",
+      "desired": 0,
+      "running": 0,
+      "pending": 0
+    }
+  ]
+}

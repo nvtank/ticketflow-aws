@@ -1,0 +1,10 @@
+{
+    "Label": "HTTPCode_ELB_502_Count",
+    "Datapoints": [
+        {
+            "Timestamp": "2026-12-13T10:24:00+07:00",
+            "Sum": 1.0,
+            "Unit": "Count"
+        }
+    ]
+}

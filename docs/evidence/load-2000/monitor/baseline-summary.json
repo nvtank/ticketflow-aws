@@ -1,0 +1,257 @@
+{
+  "capturedAtUtc": "2026-12-13T02:46:50.961Z",
+  "grafanaHealth": {
+    "database": "ok",
+    "version": "13.4.0"
+  },
+  "window": {
+    "label": "baseline",
+    "fromUtc": "2026-12-13T02:31:24.000Z",
+    "toUtc": "2026-12-13T02:46:24.000Z",
+    "fromUnix": 1797129084,
+    "toUnix": 1797129984,
+    "windowSeconds": 900,
+    "step": "15s"
+  },
+  "activeTargets": [
+    {
+      "job": "tixflow",
+      "service": "service:api",
+      "health": "up",
+      "scrapeInterval": "15s",
+      "lastScrape": "2026-12-13T02:46:16.180328002Z",
+      "lastError": ""
+    },
+    {
+      "job": "tixflow",
+      "service": "service:worker",
+      "health": "up",
+      "scrapeInterval": "15s",
+      "lastScrape": "2026-12-13T02:46:17.804865511Z",
+      "lastError": ""
+    },
+    {
+      "job": "tixflow",
+      "service": "service:api",
+      "health": "up",
+      "scrapeInterval": "15s",
+      "lastScrape": "2026-12-13T02:46:20.929988049Z",
+      "lastError": ""
+    }
+  ],
+  "summary": {
+    "range": {
+      "healthy_targets": {
+        "expr": "sum by(service)(up{job=\"tixflow\"})",
+        "series": [
+          {
+            "metric": {
+              "service": "service:api"
+            },
+            "samples": 61,
+            "min": 2,
+            "avg": 2,
+            "max": 2,
+            "last": 2
+          },
+          {
+            "metric": {
+              "service": "service:worker"
+            },
+            "samples": 61,
+            "min": 1,
+            "avg": 1,
+            "max": 1,
+            "last": 1
+          }
+        ]
+      },
+      "http_requests_rate_by_status": {
+        "expr": "sum by(status)(rate(tixflow_http_requests_total[2m]))",
+        "series": [
+          {
+            "metric": {
+              "status": "200"
+            },
+            "samples": 61,
+            "min": 0.190471,
+            "avg": 0.219204,
+            "max": 0.457132,
+            "last": 0.457132
+          },
+          {
+            "metric": {
+              "status": "400"
+            },
+            "samples": 61,
+            "min": 0,
+            "avg": 0,
+            "max": 0,
+            "last": 0
+          },
+          {
+            "metric": {
+              "status": "401"
+            },
+            "samples": 61,
+            "min": 0,
+            "avg": 0,
+            "max": 0,
+            "last": 0
+          }
+        ]
+      },
+      "http_requests_rate_total": {
+        "expr": "sum(rate(tixflow_http_requests_total[2m]))",
+        "series": [
+          {
+            "metric": {},
+            "samples": 61,
+            "min": 0.190471,
+            "avg": 0.219204,
+            "max": 0.457132,
+            "last": 0.457132
+          }
+        ]
+      },
+      "seat_holds_rate_by_result": {
+        "expr": "sum by(result)(rate(tixflow_holds_total[2m]))",
+        "series": [
+          {
+            "metric": {
+              "result": "failed"
+            },
+            "samples": 61,
+            "min": 0,
+            "avg": 0,
+            "max": 0,
+            "last": 0
+          },
+          {
+            "metric": {
+              "result": "success"
+            },
+            "samples": 61,
+            "min": 0,
+            "avg": 0,
+            "max": 0,
+            "last": 0
+          }
+        ]
+      },
+      "socketio_connections": {
+        "expr": "sum(tixflow_sockets)",
+        "series": [
+          {
+            "metric": {},
+            "samples": 61,
+            "min": 0,
+            "avg": 0,
+            "max": 0,
+            "last": 0
+          }
+        ]
+      },
+      "scrape_duration_seconds_max": {
+        "expr": "max by(service)(scrape_duration_seconds{job=\"tixflow\"})",
+        "series": [
+          {
+            "metric": {
+              "service": "service:api"
+            },
+            "samples": 61,
+            "min": 0.002248,
+            "avg": 0.002775,
+            "max": 0.013875,
+            "last": 0.002749
+          },
+          {
+            "metric": {
+              "service": "service:worker"
+            },
+            "samples": 61,
+            "min": 0.002387,
+            "avg": 0.002755,
+            "max": 0.00532,
+            "last": 0.002696
+          }
+        ]
+      }
+    },
+    "instant": {
+      "http_requests_increase_window": {
+        "expr": "sum by(status)(increase(tixflow_http_requests_total[900s]))",
+        "series": [
+          {
+            "metric": {
+              "status": "200"
+            },
+            "value": 216.61029
+          },
+          {
+            "metric": {
+              "status": "400"
+            },
+            "value": 0
+          },
+          {
+            "metric": {
+              "status": "401"
+            },
+            "value": 0
+          }
+        ]
+      },
+      "seat_holds_increase_window": {
+        "expr": "sum by(result)(increase(tixflow_holds_total[900s]))",
+        "series": [
+          {
+            "metric": {
+              "result": "success"
+            },
+            "value": 0
+          },
+          {
+            "metric": {
+              "result": "failed"
+            },
+            "value": 0
+          }
+        ]
+      },
+      "healthy_targets_at_end": {
+        "expr": "sum by(service)(up{job=\"tixflow\"})",
+        "series": [
+          {
+            "metric": {
+              "service": "service:api"
+            },
+            "value": 2
+          },
+          {
+            "metric": {
+              "service": "service:worker"
+            },
+            "value": 1
+          }
+        ]
+      },
+      "socketio_connections_at_end": {
+        "expr": "sum(tixflow_sockets)",
+        "series": [
+          {
+            "metric": {},
+            "value": 0
+          }
+        ]
+      }
+    }
+  },
+  "artifacts": [
+    "baseline-prometheus-range.json",
+    "baseline-summary.json",
+    "baseline-grafana-tixflow.png",
+    "baseline-prometheus-http-holds.png",
+    "baseline-prometheus-targets-sockets.png"
+  ]
+}

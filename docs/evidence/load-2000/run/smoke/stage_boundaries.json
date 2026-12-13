@@ -1,0 +1,38 @@
+[
+  {
+    "stage": "pre_health",
+    "type": "health",
+    "target_vus": 0,
+    "start_utc": "2026-12-13T02:45:46.318Z",
+    "start_elapsed_s": 0.0,
+    "end_utc": "2026-12-13T02:45:46.614Z",
+    "end_elapsed_s": 0.3
+  },
+  {
+    "stage": "ramp_6",
+    "type": "ramp",
+    "target_vus": 6,
+    "start_utc": "2026-12-13T02:45:46.614Z",
+    "start_elapsed_s": 0.3,
+    "end_utc": "2026-12-13T02:45:51.619Z",
+    "end_elapsed_s": 5.3
+  },
+  {
+    "stage": "hold_6",
+    "type": "hold",
+    "target_vus": 6,
+    "start_utc": "2026-12-13T02:45:51.619Z",
+    "start_elapsed_s": 5.3,
+    "end_utc": "2026-12-13T02:46:07.620Z",
+    "end_elapsed_s": 21.3
+  },
+  {
+    "stage": "recovery_health",
+    "type": "recovery",
+    "target_vus": 0,
+    "start_utc": "2026-12-13T02:46:07.621Z",
+    "start_elapsed_s": 21.3,
+    "end_utc": "2026-12-13T02:46:13.034Z",
+    "end_elapsed_s": 26.72
+  }
+]
