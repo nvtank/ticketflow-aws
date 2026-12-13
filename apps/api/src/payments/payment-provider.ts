@@ -22,6 +22,7 @@ export interface VerifiedPaymentEvent {
   amountVnd: number;
   currency: string;
   transactionReferences?: string[];
+  amountMode?: 'TOTAL' | 'TRANSFER';
   status: VerifiedPaymentStatus;
 }
 export abstract class PaymentProvider {

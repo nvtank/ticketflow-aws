@@ -276,6 +276,9 @@ export function ConcertTicket({
   };
 
   const isExternal = /^https?:\/\//.test(artworkSrc);
+  const isCatalogCover = artworkSrc.startsWith('/catalog/');
+  const useFallbackBlur =
+    !isExternal && !concert.coverUrl && Boolean(fallbackPoster.blurDataURL);
 
   return (
     <div className={cn('w-full', className)}>
@@ -336,8 +339,8 @@ export function ConcertTicket({
                     alt=""
                     fill
                     unoptimized={isExternal}
-                    placeholder={!isExternal && fallbackPoster.blurDataURL ? 'blur' : 'empty'}
-                    blurDataURL={!isExternal ? fallbackPoster.blurDataURL : undefined}
+                    placeholder={useFallbackBlur ? 'blur' : 'empty'}
+                    blurDataURL={useFallbackBlur ? fallbackPoster.blurDataURL : undefined}
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover object-[50%_25%]"
                   />
@@ -377,11 +380,11 @@ export function ConcertTicket({
                       alt={`Poster ${concert.title}`}
                       fill
                       unoptimized={isExternal}
-                      placeholder={!isExternal && fallbackPoster.blurDataURL ? 'blur' : 'empty'}
-                      blurDataURL={!isExternal ? fallbackPoster.blurDataURL : undefined}
+                      placeholder={useFallbackBlur ? 'blur' : 'empty'}
+                      blurDataURL={useFallbackBlur ? fallbackPoster.blurDataURL : undefined}
                       sizes="180px"
                       className={cn(
-                        'object-cover object-[50%_22%]',
+                        isCatalogCover ? 'object-contain bg-ink' : 'object-cover object-[50%_22%]',
                         preset.duotoneArtwork && 'contrast-110 saturate-90',
                       )}
                     />
@@ -408,7 +411,7 @@ export function ConcertTicket({
                         className="font-mono text-[10px] font-bold tracking-[0.16em] uppercase"
                         style={{ color: preset.fullBleedArtwork ? '#E9FF5B' : accent }}
                       >
-                        TIKFLOW / ADMIT ONE
+                        TICKFLOW / ADMIT ONE
                       </span>
                       <span
                         className="rounded-full border px-2 py-0.5 font-mono text-[9px] font-semibold tracking-[0.12em] uppercase"
@@ -668,7 +671,7 @@ export function ConcertTicket({
             <div className="flex items-center justify-between border-t border-dashed border-ink/20 pt-2.5 font-mono text-[10px] text-ink-soft">
               <span>{concert.address || concert.venueName}</span>
               <span className="inline-flex items-center gap-1 text-success">
-                <Check className="size-3.5" /> ĐÃ XÁC THỰC TIKFLOW
+                <Check className="size-3.5" /> ĐÃ XÁC THỰC TICKFLOW
               </span>
             </div>
           </div>

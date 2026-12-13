@@ -10,6 +10,8 @@ export default defineConfig({
     hookTimeout: 30_000,
     env: {
       NODE_ENV: 'test',
+      NOTIFICATION_INTERVAL_MS: '0',
+      EMAIL_PROVIDER: 'disabled',
       GOOGLE_CLIENT_ID: '',
       DATABASE_URL: 'postgresql://test:test@127.0.0.1:1/unavailable',
       REDIS_URL: 'redis://127.0.0.1:2',

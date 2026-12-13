@@ -11,6 +11,8 @@ export default defineConfig({
     hookTimeout: 30_000,
     env: {
       NODE_ENV: 'test',
+      NOTIFICATION_INTERVAL_MS: '0',
+      EMAIL_PROVIDER: 'disabled',
       GOOGLE_CLIENT_ID: '',
       PAYMENT_PROVIDER: 'mock',
       TICKET_SIGNING_KEY: 'test-only-persistent-ticket-signing-key-for-isolated-database-2026',

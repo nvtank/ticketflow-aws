@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowLeft, ArrowUpRight, AudioLines, Search } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams, useRouter } from 'next/navigation';
@@ -17,9 +18,22 @@ export function ArtistArtwork({
   artist,
   className,
 }: {
-  artist: Pick<Artist, 'name' | 'color' | 'genre'>;
+  artist: Pick<Artist, 'name' | 'color' | 'genre' | 'imageUrl'>;
   className?: string;
 }) {
+  if (artist.imageUrl) {
+    return (
+      <div className={cn('artist-art aspect-square', className)}>
+        <Image
+          fill
+          src={artist.imageUrl}
+          alt={artist.name}
+          sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 90vw"
+          className="object-cover object-[50%_25%] transition-transform duration-500 motion-safe:group-hover:scale-105"
+        />
+      </div>
+    );
+  }
   const initials = artist.name
     .split(' ')
     .slice(0, 2)
@@ -33,7 +47,7 @@ export function ArtistArtwork({
     >
       <div className="artist-orbit" />
       <span className="absolute top-6 left-6 text-[9px] tracking-[.22em] uppercase">
-        TikFlow / {artist.genre}
+        TickFlow / {artist.genre}
       </span>
       <AudioLines className="absolute top-6 right-6 size-5 opacity-70" />
       <span className="artist-initial">{initials}</span>
@@ -216,8 +230,8 @@ export function ArtistDirectory() {
         </>
       )}
       <p className="mt-8 text-xs leading-6 text-muted-foreground">
-        Các hồ sơ có nhãn “Demo” là nghệ sĩ hư cấu phục vụ trải nghiệm bản local. Hình đồ họa đại
-        diện cho phong cách âm nhạc.
+        Các hồ sơ demo dùng để trải nghiệm đặt vé. Lịch diễn, địa điểm và giá vé minh họa không phải
+        thông báo từ nghệ sĩ.
       </p>
     </div>
   );
@@ -253,10 +267,22 @@ export function ArtistProfile({ slug }: { slug: string }) {
               </p>
               {query.data.isDemo && (
                 <p className="mt-5 inline-block rounded-full bg-primary/10 px-3 py-1.5 text-xs text-primary">
-                  Nghệ sĩ demo · Hồ sơ hư cấu
+                  {query.data.imageUrl
+                    ? 'Hồ sơ demo · Lịch diễn minh họa'
+                    : 'Nghệ sĩ demo · Hồ sơ hư cấu'}
                 </p>
               )}
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                {query.data.imageSourceUrl && (
+                  <a
+                    className="text-sm underline"
+                    href={query.data.imageSourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Nguồn ảnh
+                  </a>
+                )}
                 <Button asChild>
                   <a href="#artist-events">
                     Xem lịch sự kiện

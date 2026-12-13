@@ -57,6 +57,8 @@ export function DashboardShell({
             ? [
                 { href: '/organizer/events', label: 'Quản lý sự kiện', icon: Ticket },
                 { href: '/organizer/analytics', label: 'Phân tích bán vé', icon: Activity },
+                { href: '/organizer/operations', label: 'Vận hành & check-in', icon: ShieldCheck },
+                { href: '/organizer/refunds', label: 'Yêu cầu hoàn tiền', icon: Ticket },
               ]
             : role === 'ADMIN'
               ? [
@@ -64,6 +66,9 @@ export function DashboardShell({
                   { href: '/admin/users', label: 'Người dùng', icon: Users },
                   { href: '/admin/organizations', label: 'Tổ chức', icon: ShieldCheck },
                   { href: '/admin/monitoring', label: 'Giám sát', icon: Activity },
+                  { href: '/admin/operations', label: 'Vận hành & check-in', icon: ShieldCheck },
+                  { href: '/admin/refunds', label: 'Xử lý hoàn tiền', icon: Ticket },
+                  { href: '/admin/email-deliveries', label: 'Theo dõi email', icon: Activity },
                 ]
               : []),
           { href: '/profile', label: 'Hồ sơ của tôi', icon: Users },
@@ -92,7 +97,7 @@ export function DashboardShell({
         <div className="mb-3">
           <LogoutButton />
         </div>
-        <p className="text-xs font-semibold">TikFlow Workspace</p>
+        <p className="text-xs font-semibold">TickFlow Workspace</p>
         <p className="mt-2 text-xs leading-5 text-muted-foreground">
           Tài khoản đã được xác thực. Quyền thao tác được kiểm tra tại máy chủ.
         </p>
@@ -116,7 +121,7 @@ export function DashboardShell({
             </button>
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
               <Link href="/" className="hidden text-muted-foreground hover:text-primary sm:block">
-                TikFlow
+                TickFlow
               </Link>
               <ChevronRight className="hidden size-4 text-muted-foreground sm:block" />
               <span className="font-medium">{details.title}</span>

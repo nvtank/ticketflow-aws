@@ -26,6 +26,7 @@ import { DatabaseService } from '../database/database.service';
 import { ENVIRONMENT } from '../config/configuration.module';
 import type { Environment } from '../config/environment';
 import { InventoryPublisher } from '../booking/inventory-publisher';
+import { manageEvent } from '../operations/operations-access';
 import { RealtimeRedisAdapter } from './realtime-redis.adapter';
 interface SocketData {
   userId: string;
@@ -151,9 +152,30 @@ export class RealtimeGateway
       return { ok: false, message: 'Không thể xác minh quyền truy cập.' };
     }
   }
+  @SubscribeMessage('organizer:event:join')
+  async joinOrganizer(
+    @ConnectedSocket() socket: EventSocket,
+    @MessageBody() raw: unknown,
+  ): Promise<EventRoomAck> {
+    const parsed = z.object({ eventId: z.uuid() }).strict().safeParse(raw);
+    if (!parsed.success) return { ok: false, message: 'Mã sự kiện không hợp lệ.' };
+    try {
+      const principal = await this.auth.authenticate(String(socket.handshake.auth.token ?? ''));
+      const event = await manageEvent(this.db, parsed.data.eventId, principal.user.id);
+      for (const room of socket.rooms)
+        if (room.startsWith('organizer-event:')) await socket.leave(room);
+      await socket.join(`organizer-event:${parsed.data.eventId}`);
+      return { ok: true, eventId: parsed.data.eventId, revision: event.checkInRevision };
+    } catch {
+      return { ok: false, message: 'Không thể xác minh quyền truy cập.' };
+    }
+  }
   override checkinChanged(update: CheckInUpdate) {
     try {
-      this.server?.to(`staff-event:${update.eventId}`).emit('checkin:updated', update);
+      this.server
+        ?.to(`staff-event:${update.eventId}`)
+        .to(`organizer-event:${update.eventId}`)
+        .emit('checkin:updated', update);
     } catch {
       this.logger.warn('Check-in committed; realtime resync required.');
     }

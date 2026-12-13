@@ -6,11 +6,19 @@ import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { gsap } from '@/lib/gsap';
 import { prefersReducedMotion } from '@/lib/motion';
 import { repositoryUrl } from '@/lib/site';
+import { usePublicNavigation } from '@/components/nav/usePublicNavigation';
 import { StageLink } from '@/components/nav/TicketTransition';
 
-const WORDMARK = 'TIKFLOW'.split('');
+const WORDMARK = 'TICKFLOW'.split('');
 
 export function Footer() {
+  const { user, account, tickets, workspaceAction } = usePublicNavigation();
+  const accountLinks = [
+    account,
+    ...(tickets ? [tickets] : []),
+    ...(workspaceAction ? [workspaceAction] : []),
+    ...(!user ? [{ href: '/register', label: 'Đăng ký' }] : [{ href: '/notifications', label: 'Thông báo' }]),
+  ];
   const [visitInfo, setVisitInfo] = useState({ date: '22.11.2026', time: '20:00', serial: 'DS-GUEST-0842' });
 
   useEffect(() => {
@@ -78,26 +86,13 @@ export function Footer() {
             <div>
               <p className="ds-mono text-accent">TÀI KHOẢN & VÉ</p>
               <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <StageLink href="/my-tickets" className="hover:text-accent">
-                    Vé của tôi
-                  </StageLink>
-                </li>
-                <li>
-                  <StageLink href="/organizer/events/new" className="hover:text-accent">
-                    Tạo concert mới
-                  </StageLink>
-                </li>
-                <li>
-                  <StageLink href="/organizer" className="hover:text-accent">
-                    Không gian tổ chức
-                  </StageLink>
-                </li>
-                <li>
-                  <StageLink href="/profile" className="hover:text-accent">
-                    Hồ sơ & Đơn hàng
-                  </StageLink>
-                </li>
+                {accountLinks.map(({ href, label }) => (
+                  <li key={href}>
+                    <StageLink href={href} className="hover:text-accent">
+                      {label}
+                    </StageLink>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -106,7 +101,7 @@ export function Footer() {
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
                   <StageLink href="/about" className="hover:text-accent">
-                    Về TikFlow
+                    Về TickFlow
                   </StageLink>
                 </li>
                 <li>
@@ -172,8 +167,8 @@ export function Footer() {
         <div className="mt-14 border-t border-dashed border-ink/20 pt-8">
           <div className="flex items-baseline justify-between gap-2 select-none">
             <div
-              aria-label="TikFlow"
-              className="flex flex-1 items-baseline justify-between font-display text-[clamp(3.4rem,16.5vw,16rem)] font-bold leading-[0.86] tracking-[-0.045em] text-ink"
+              aria-label="TickFlow"
+              className="flex flex-1 items-baseline justify-between font-display text-[clamp(3.4rem,14.5vw,16rem)] font-bold leading-[0.86] tracking-[-0.045em] text-ink"
             >
               {WORDMARK.map((char, idx) => (
                 <span
@@ -195,7 +190,7 @@ export function Footer() {
 
         {/* Bottom legal strip */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-5 font-mono text-[11px] text-ink-soft">
-          <span>© {new Date().getFullYear()} TIKFLOW · DAYLIGHT STAGE EDITION</span>
+          <span>© {new Date().getFullYear()} TICKFLOW · DAYLIGHT STAGE EDITION</span>
           <div className="flex flex-wrap gap-5">
             <Link href="/guide#faq" className="hover:text-ink">
               Trợ giúp & FAQ

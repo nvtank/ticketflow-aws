@@ -90,7 +90,7 @@ export function Venue() {
             />
           </div>
           <p className="text-sm leading-relaxed text-paper/75 lg:col-span-4">
-            Mỗi địa điểm hòa nhạc là một bản giao hưởng ánh sáng và âm thanh. TikFlow đưa không khí
+            Mỗi địa điểm hòa nhạc là một bản giao hưởng ánh sáng và âm thanh. TickFlow đưa không khí
             đêm diễn đến gần ngay từ lúc bạn chọn vị trí trên sơ đồ ghế.
           </p>
         </div>

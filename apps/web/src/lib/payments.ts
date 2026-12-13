@@ -33,6 +33,12 @@ export const ticketSchema = z.object({
     address: z.string(),
   }),
   qrCredential: z.string().nullable(),
+  isOriginalBuyer: z.boolean().default(true),
+  dynamicQr: z.boolean().default(false),
+  serverTime: z.string().optional(),
+  qrExpiresAt: z.string().nullable().default(null),
+  eventStatus: z.string().optional(),
+  manualCodeAllowed: z.boolean().default(true),
 });
 export const ticketStatusLabel = { VALID: 'Vé hợp lệ', USED: 'Đã sử dụng', CANCELLED: 'Đã hủy' };
 export function verifiedCheckoutUrl(value: string, provider: 'payos' | 'mock') {

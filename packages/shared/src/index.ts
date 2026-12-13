@@ -86,7 +86,7 @@ export interface InventoryUpdate {
 export const EVENT_CATEGORIES = ['MUSIC', 'CONFERENCE', 'WORKSHOP', 'SPORTS', 'OTHER'] as const;
 export type EventCategory = (typeof EVENT_CATEGORIES)[number];
 export type EventStatus =
-  'DRAFT' | 'PENDING_APPROVAL' | 'PUBLISHED' | 'REJECTED' | 'CANCELLED' | 'COMPLETED';
+  'DRAFT' | 'PENDING_APPROVAL' | 'PUBLISHED' | 'REJECTED' | 'CANCELLED' | 'COMPLETED' | 'POSTPONED';
 export interface EventSectionSummary {
   id: string;
   name: string;
@@ -184,6 +184,10 @@ export interface RealtimeClientEvents {
     input: { eventId: string },
     acknowledge: (result: EventRoomAck) => void,
   ) => void;
+  'organizer:event:join': (
+    input: { eventId: string },
+    acknowledge: (result: EventRoomAck) => void,
+  ) => void;
   'event:join': (input: { eventId: string }, acknowledge: (result: EventRoomAck) => void) => void;
 }
 
@@ -211,6 +215,12 @@ export interface TicketView {
   createdAt: string;
   event: { title: string; slug: string; startsAt: string; venueName: string; address: string };
   qrCredential: string | null;
+  isOriginalBuyer?: boolean;
+  dynamicQr?: boolean;
+  serverTime?: string;
+  qrExpiresAt?: string | null;
+  eventStatus?: EventStatus;
+  manualCodeAllowed?: boolean;
 }
 
 export interface CheckInUpdate {
@@ -225,6 +235,10 @@ export type AdmissionOutcome =
   | 'CANCELLED'
   | 'INVALID'
   | 'EVENT_UNAVAILABLE'
+  | 'GATE_UNAVAILABLE'
+  | 'QR_EXPIRED'
+  | 'MANUAL_DISABLED'
+  | 'REFUND_PENDING'
   | 'CHECKED_IN';
 export interface AdmissionResult {
   outcome: AdmissionOutcome;

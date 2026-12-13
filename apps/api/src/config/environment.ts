@@ -2,6 +2,10 @@ import { z } from 'zod';
 
 const environmentSchema = z
   .object({
+    EMAIL_PROVIDER: z.enum(['disabled', 'resend']).default('disabled'),
+    EMAIL_API_KEY: z.string().optional(),
+    EMAIL_FROM: z.string().max(254).optional(),
+    NOTIFICATION_INTERVAL_MS: z.coerce.number().int().min(0).max(60000).default(5000),
     WAITING_ROOM_ADMISSION_SECONDS: z.coerce.number().int().min(30).max(1800).default(600),
     WAITING_ROOM_QUEUE_SECONDS: z.coerce.number().int().min(60).max(7200).default(1800),
     GOOGLE_CLIENT_ID: z.preprocess(
@@ -60,6 +64,11 @@ const environmentSchema = z
       .pipe(z.array(z.url()).min(1)),
   })
   .superRefine((value, context) => {
+    if (value.EMAIL_PROVIDER === 'resend') {
+      for (const key of ['EMAIL_API_KEY', 'EMAIL_FROM'] as const)
+        if (!value[key])
+          context.addIssue({ code: 'custom', path: [key], message: 'Required for email delivery' });
+    }
     if (value.PAYMENT_PROVIDER === 'payos') {
       for (const key of ['PAYOS_CLIENT_ID', 'PAYOS_API_KEY', 'PAYOS_CHECKSUM_KEY'] as const)
         if (!value[key])

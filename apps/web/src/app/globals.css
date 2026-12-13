@@ -440,3 +440,20 @@ select {
     white-space: pre-wrap;
   }
 }
+
+.tick-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .17em;
+  font: 700 1.6rem/1 var(--font-sans);
+  letter-spacing: -.08em;
+  white-space: nowrap;
+}
+.tick-wordmark svg { width: 1.57em; transition: transform .3s; }
+.tick-wordmark span { transform: skewX(-9deg); -webkit-text-stroke: .025em; }
+@media (prefers-reduced-motion: no-preference) {
+  a:hover .tick-wordmark svg { transform: rotate(12deg) translateY(-2px); }
+}
+@media (max-width: 520px) {
+  .tick-wordmark { font-size: 1.25rem; }
+}

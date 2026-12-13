@@ -31,8 +31,7 @@ export function Cta() {
             alt={banner.alt}
             fill
             loading="lazy"
-            placeholder="blur"
-            blurDataURL={banner.blurDataURL}
+            unoptimized
             sizes="100vw"
             className="object-cover opacity-45"
           />

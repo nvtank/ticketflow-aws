@@ -1,0 +1,26 @@
+# Ảnh concert của TickFlow
+
+Ảnh minh họa từ [Unsplash](https://unsplash.com/s/photos/concert) theo [giấy phép Unsplash](https://unsplash.com/license). Ảnh không đại diện cho góc nhìn thực tế tại một sự kiện cụ thể.
+
+- [acoustic.webp](https://images.unsplash.com/photo-1524650359799-842906ca1c06?fit=crop&w=720&q=83&fm=webp)
+- [balcony.webp](https://images.unsplash.com/photo-1505236858219-8359eb29e329?fit=crop&w=1250&q=83&fm=webp)
+- [band.webp](https://images.unsplash.com/photo-1501612780327-45045538702b?fit=crop&w=1920&q=83&fm=webp)
+- [confetti.webp](https://images.unsplash.com/photo-1509824227185-9c5a01ceba0d?fit=crop&w=1080&q=83&fm=webp)
+- [encore.webp](https://images.unsplash.com/photo-1504680177321-2e6a879aac86?fit=crop&w=1700&q=83&fm=webp)
+- [fans.webp](https://images.unsplash.com/photo-1501386761578-eac5c94b800a?fit=crop&w=900&q=83&fm=webp)
+- [floor.webp](https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?fit=crop&w=1250&q=83&fm=webp)
+- [front.webp](https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?fit=crop&w=1250&q=83&fm=webp)
+- [guitar.webp](https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?fit=crop&w=1280&q=83&fm=webp)
+- [headliner.webp](https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?fit=crop&w=2000&q=83&fm=webp)
+- [keys.webp](https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?fit=crop&w=720&q=83&fm=webp)
+- [laser.webp](https://images.unsplash.com/photo-1514525253161-7a46d19cd819?fit=crop&w=900&q=83&fm=webp)
+- [lights.webp](https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?fit=crop&w=1920&q=83&fm=webp)
+- [microphone.webp](https://images.unsplash.com/photo-1516280440614-37939bbacd81?fit=crop&w=900&q=83&fm=webp)
+- [mixer.webp](https://images.unsplash.com/photo-1518972559570-7cc1309f3229?fit=crop&w=720&q=83&fm=webp)
+- [neon.webp](https://images.unsplash.com/photo-1504704911898-68304a7d2807?fit=crop&w=900&q=83&fm=webp)
+- [record.webp](https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?fit=crop&w=900&q=83&fm=webp)
+- [song.webp](https://images.unsplash.com/photo-1521337581100-8ca9a73a5f79?fit=crop&w=900&q=83&fm=webp)
+- [sound.webp](https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?fit=crop&w=900&q=83&fm=webp)
+- [spotlight.webp](https://images.unsplash.com/photo-1522158637959-30385a09e0da?fit=crop&w=900&q=83&fm=webp)
+- [synth.webp](https://images.unsplash.com/photo-1477233534935-f5e6fe7c1159?fit=crop&w=720&q=83&fm=webp)
+- [violet.webp](https://images.unsplash.com/photo-1506157786151-b8491531f063?fit=crop&w=900&q=83&fm=webp)

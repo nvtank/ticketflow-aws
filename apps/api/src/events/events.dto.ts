@@ -37,7 +37,15 @@ export class EventQueryDto extends PageDto {
 }
 export class OrganizerQueryDto extends PageDto {
   @IsOptional()
-  @IsIn(['DRAFT', 'PENDING_APPROVAL', 'PUBLISHED', 'REJECTED', 'CANCELLED', 'COMPLETED'])
+  @IsIn([
+    'DRAFT',
+    'PENDING_APPROVAL',
+    'PUBLISHED',
+    'REJECTED',
+    'CANCELLED',
+    'COMPLETED',
+    'POSTPONED',
+  ])
   status?: string;
 }
 export class VenueDto {

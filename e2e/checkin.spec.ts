@@ -1,6 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { expect, test, type Page } from '@playwright/test';
 const password = 'TixFlowDemo!2026';
+const webOrigin = process.env.TIXFLOW_E2E_WEB_ORIGIN ?? 'http://127.0.0.1:3000';
+const apiOrigin = process.env.TIXFLOW_E2E_API_ORIGIN ?? 'http://127.0.0.1:4000';
 test.beforeAll(() => {
   const url =
       process.env.TEST_DATABASE_URL ??
@@ -46,7 +48,7 @@ test('customer buys a ticket, assigned staff admits once and organizer sees the 
   await page.getByLabel('Mật khẩu', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Tạo tài khoản', exact: true }).click();
   await expect(page).toHaveURL(/\/profile$/);
-  const response = await page.request.get('http://127.0.0.1:4000/api/v1/events?q=TixFlow%20Music');
+  const response = await page.request.get(`${apiOrigin}/api/v1/events?q=TixFlow%20Music`);
   const events = (await response.json()) as { items: { id: string; slug: string }[] };
   const event = events.items[0]!;
   await page.goto(`/events/${event.slug}/booking`);
@@ -63,7 +65,7 @@ test('customer buys a ticket, assigned staff admits once and organizer sees the 
   const code = (await page.getByText(/^TF-[A-F0-9]{32}$/).innerText()).trim();
   await expect(page.getByRole('img', { name: /^Mã QR vé/ })).toBeVisible();
   const context = await browser.newContext({
-    baseURL: 'http://127.0.0.1:3000',
+    baseURL: webOrigin,
     viewport: page.viewportSize() ?? undefined,
   });
   const staff = await context.newPage();
@@ -72,11 +74,19 @@ test('customer buys a ticket, assigned staff admits once and organizer sees the 
   await expect(staff.getByRole('heading', { name: 'Quét vé vào cổng', exact: true })).toBeVisible();
   const before = await metric(staff, 'Đã check-in');
   const orgContext = await browser.newContext({
-    baseURL: 'http://127.0.0.1:3000',
+    baseURL: webOrigin,
     viewport: page.viewportSize() ?? undefined,
   });
   const org = await orgContext.newPage();
   await loginAs(org, 'organizer@tixflow.local');
+  await org.goto(`/organizer/events/${event.id}/operations`);
+  await org
+    .getByLabel('Mở cổng', { exact: true })
+    .fill(new Date(Date.now() + 7 * 3600000 - 3600000).toISOString().slice(0, 16));
+  await org.getByRole('button', { name: 'Lưu cấu hình vào cổng', exact: true }).click();
+  await expect(
+    org.getByText('Đã lưu giờ cổng và chính sách mã vé.', { exact: true }),
+  ).toBeVisible();
   await org.goto('/organizer/analytics');
   await expect(org.getByText('Tổng check-in', { exact: true })).toBeVisible();
   const prior = await metric(org, 'Tổng check-in');

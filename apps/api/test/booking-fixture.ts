@@ -81,6 +81,8 @@ export async function bookingFixture(
         description: 'Real database reservation test',
         category: 'MUSIC',
         status: 'PUBLISHED',
+        admissionOpensAt: new Date(Date.now() - 3600000),
+        admissionClosesAt: new Date(Date.now() + 86400000),
         startsAt: new Date(Date.now() + 86400000 * 2),
         endsAt: new Date(Date.now() + 86400000 * 3),
         salesStartAt: new Date(Date.now() - 86400000),
@@ -139,8 +141,10 @@ export async function bookingFixture(
     ];
     await db.webhookEvent.deleteMany({ where: { paymentId: { in: payments.map((p) => p.id) } } });
     await db.checkIn.deleteMany({ where: { ticket: { eventId: { in: events } } } });
+    await db.refundRequest.deleteMany({ where: { orderId: { in: orders.map((o) => o.id) } } });
     await db.ticket.deleteMany({ where: { eventId: { in: events } } });
     await db.payment.deleteMany({ where: { id: { in: payments.map((p) => p.id) } } });
+    await db.emailDelivery.deleteMany({ where: { userId: { in: ids } } });
     await db.notification.deleteMany({ where: { userId: { in: ids } } });
     await db.auditLog.deleteMany({
       where: { OR: [{ actorId: { in: ids } }, { entityId: { in: entityIds } }] },
@@ -157,6 +161,8 @@ export async function bookingFixture(
     await db.ticketType.deleteMany({ where: { eventId: { in: events } } });
     await db.eventStaffAssignment.deleteMany({ where: { eventId: { in: events } } });
     await db.waitingRoomSession.deleteMany({ where: { eventId: { in: events } } });
+    await db.eventGate.deleteMany({ where: { eventId: { in: events } } });
+    await db.organizationMember.deleteMany({ where: { organizationId: org.id } });
     await db.event.deleteMany({ where: { id: { in: events } } });
     await db.venue.deleteMany({ where: { id: { in: venues } } });
     await db.organization.delete({ where: { id: org.id } });

@@ -1,4 +1,5 @@
 import { NotificationsModule } from './notifications/notifications.module';
+import { OperationsModule } from './operations/operations.module';
 import { DiscoveryModule } from './discovery/discovery.module';
 import { WaitingRoomModule } from './waiting-room/waiting-room.module';
 import { AnalyticsModule } from './analytics/analytics.module';
@@ -26,6 +27,7 @@ import { OrganizationsModule } from './organizations/organizations.module';
     ConfigurationModule,
     WaitingRoomModule,
     NotificationsModule,
+    OperationsModule,
     MetricsModule,
     HealthModule,
     DatabaseModule,

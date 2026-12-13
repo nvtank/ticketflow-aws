@@ -66,6 +66,7 @@ export class MockPaymentProvider extends PaymentProvider {
       reference: `mock:${p.id}`,
       orderCode,
       amountVnd: p.amountVnd,
+      amountMode: 'TOTAL',
       currency: 'VND',
       status,
     };

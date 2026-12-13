@@ -1,6 +1,7 @@
 node_modules/
 .pnpm-store/
 .next
+.next-*
 dist/
 coverage/
 playwright-report/
@@ -16,3 +17,14 @@ test-results/
 uploads/
 .local/
 apps/api/src/generated/
+
+.terraform/
+*.tfstate*
+*.tfvars
+*.tfplan
+crash.log
+
+*.tfvars.json
+
+__pycache__/
+*.py[cod]

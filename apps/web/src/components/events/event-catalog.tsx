@@ -73,7 +73,7 @@ export function EventCatalog({ searchable = false }: { searchable?: boolean }) {
             <Input
               id="event-search"
               name="q"
-              placeholder="Bạn muốn trải nghiệm đêm diễn nào?"
+              placeholder="Tìm tên concert hoặc nghệ sĩ…"
               defaultValue={query}
               maxLength={120}
             />

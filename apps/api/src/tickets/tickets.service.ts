@@ -6,11 +6,20 @@ import { ENVIRONMENT } from '../config/configuration.module';
 import type { Environment } from '../config/environment';
 import type { PageDto } from '../events/events.dto';
 import { pagination } from '../events/event-record';
-import { credentialHash, ticketCredential, ticketKey } from './ticket-credential';
+import {
+  credentialHash,
+  ticketCredential,
+  ticketCredentialV2,
+  ticketKey,
+  QR_PERIOD_MS,
+} from './ticket-credential';
+import { ownedTicket, ticketOwnerId } from './ticket-owner';
 const include = {
   orderItem: {
     include: {
-      order: { include: { event: { include: { venue: true } } } },
+      order: {
+        include: { event: { include: { venue: true } }, refunds: { where: { kind: 'ORDER' } } },
+      },
       seat: { include: { section: true } },
     },
   },
@@ -25,7 +34,23 @@ export class TicketsService {
   private project(t: Record): TicketView {
     const order = t.orderItem.order,
       event = order.event;
-    const credential = t.qrVersion === 1 ? ticketCredential(t.id, ticketKey(this.env)) : null;
+    const key = ticketKey(this.env),
+      now = new Date();
+    const dynamic = event.dynamicQrEnabled;
+    const base =
+      t.qrVersion === 2
+        ? ticketCredentialV2(t.id, t.credentialRevision, key)
+        : t.qrVersion === 1
+          ? ticketCredential(t.id, key)
+          : null;
+    const credential = dynamic
+      ? ticketCredentialV2(
+          t.id,
+          t.credentialRevision,
+          key,
+          Math.floor(now.getTime() / QR_PERIOD_MS),
+        )
+      : base;
     return {
       id: t.id,
       code: t.code,
@@ -36,6 +61,14 @@ export class TicketsService {
       section: t.orderItem.seat.section.name,
       priceVnd: t.orderItem.priceVnd,
       createdAt: t.createdAt.toISOString(),
+      isOriginalBuyer: ticketOwnerId(t) === order.userId,
+      dynamicQr: dynamic,
+      serverTime: now.toISOString(),
+      qrExpiresAt: dynamic
+        ? new Date((Math.floor(now.getTime() / QR_PERIOD_MS) + 1) * QR_PERIOD_MS).toISOString()
+        : null,
+      eventStatus: event.status,
+      manualCodeAllowed: event.manualCodeAllowed,
       event: {
         title: event.title,
         slug: event.slug,
@@ -44,7 +77,12 @@ export class TicketsService {
         address: event.venue.address,
       },
       qrCredential:
-        t.status === 'VALID' && credential && credentialHash(credential) === t.qrTokenHash
+        t.status === 'VALID' &&
+        !order.refunds.some((r) => ['REQUESTED', 'APPROVED', 'COMPLETED'].includes(r.status)) &&
+        !['CANCELLED', 'COMPLETED'].includes(event.status) &&
+        credential &&
+        base &&
+        credentialHash(base) === t.qrTokenHash
           ? credential
           : null,
     };
@@ -52,13 +90,12 @@ export class TicketsService {
   async get(id: string, userId: string) {
     const ticket = await this.db.ticket.findUnique({ where: { id }, include });
     if (!ticket) throw new NotFoundException('Không tìm thấy vé.');
-    if (ticket.orderItem.order.userId !== userId)
-      throw new ForbiddenException('Bạn không sở hữu vé này.');
+    if (ticketOwnerId(ticket) !== userId) throw new ForbiddenException('Bạn không sở hữu vé này.');
     return this.project(ticket);
   }
   async list(userId: string, q: PageDto) {
     return this.db.$transaction(async (tx) => {
-      const where = { orderItem: { order: { userId } } };
+      const where = ownedTicket(userId);
       const items = await tx.ticket.findMany({
         where,
         include,

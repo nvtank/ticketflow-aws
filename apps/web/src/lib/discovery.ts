@@ -8,6 +8,11 @@ export const artistSchema = z.object({
   genre: z.string(),
   tagline: z.string(),
   biography: z.string(),
+  imageUrl: z
+    .string()
+    .regex(/^\/catalog\/artists\/[a-z0-9-]+\.(jpg|png)$/)
+    .nullish(),
+  imageSourceUrl: z.url({ protocol: /^https$/ }).nullish(),
   color: z.string(),
   isDemo: z.boolean(),
 });

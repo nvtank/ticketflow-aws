@@ -1,5 +1,7 @@
 'use client';
 
+import { Wordmark } from '@/components/layout/brand';
+
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,15 +11,7 @@ import { useGSAP } from '@gsap/react';
 import { gsap, registerGsapPlugins } from '@/lib/gsap';
 import { dur, ease, prefersReducedMotion, stagger } from '@/lib/motion';
 import { STAGE_IMAGES } from '@/lib/images';
-import { useAuthState } from '@/stores/auth';
-import { roleHome } from '@/lib/auth-session';
-
-interface MenuItem {
-  href: string;
-  serial: string;
-  label: string;
-  subtitle: string;
-}
+import { usePublicNavigation } from './usePublicNavigation';
 
 export function MenuOverlay({
   open,
@@ -27,31 +21,34 @@ export function MenuOverlay({
   onClose: () => void;
 }) {
   const pathname = usePathname();
-  const user = useAuthState((s) => s.user);
+  const { account, menu } = usePublicNavigation();
   const rootRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const [hoveredHref, setHoveredHref] = useState<string>('/events');
-
-  const items: MenuItem[] = [
-    { href: '/events', serial: 'TK-01', label: 'Khám phá Concert', subtitle: 'Lịch diễn & săn vé trực tuyến' },
-    { href: '/artists', serial: 'TK-02', label: 'Đội hình Nghệ sĩ', subtitle: 'Âm sắc và câu chuyện sân khấu' },
-    { href: '/my-tickets', serial: 'TK-03', label: 'Vé của tôi', subtitle: 'Bộ sưu tập vé 3D & mã QR check-in' },
-    { href: '/organizer/events/new', serial: 'TK-04', label: 'Tạo Concert Mới', subtitle: 'Thiết kế sơ đồ ghế & in vé riêng' },
-    { href: '/community', serial: 'TK-05', label: 'Cộng đồng', subtitle: 'Khoảnh khắc & cảm nhận khán giả' },
-    { href: '/guide', serial: 'TK-06', label: 'Hướng dẫn & FAQ', subtitle: 'Quy trình đặt ghế & hoàn chuyển vé' },
-    { href: '/about', serial: 'TK-07', label: 'Về TikFlow', subtitle: 'Kiến trúc sân khấu ban ngày' },
-  ];
 
   const previewImg = STAGE_IMAGES.menuPreviews[hoveredHref] ?? STAGE_IMAGES.hero;
 
   useEffect(() => {
     if (!open) return;
+    const trigger = document.activeElement;
     closeBtnRef.current?.focus();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.key !== 'Tab') return;
+      const controls = rootRef.current?.querySelectorAll<HTMLElement>('a[href], button');
+      if (!controls?.length) return;
+      const first = controls[0]!;
+      const last = controls[controls.length - 1]!;
+      if (document.activeElement === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
+    };
   }, [open, onClose]);
 
   useGSAP(
@@ -87,37 +84,32 @@ export function MenuOverlay({
   return (
     <div
       ref={rootRef}
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
-      aria-label="Sổ vé điều hướng TikFlow"
+      aria-label="Sổ vé điều hướng TickFlow"
       className="fixed inset-0 z-[90] flex flex-col overflow-y-auto bg-paper/98 backdrop-blur-md"
     >
       {/* Top ticket-book header */}
       <div className="stage-container flex items-center justify-between border-b border-dashed border-ink/25 py-5">
         <div className="flex items-center gap-3">
-          <span className="inline-flex size-8 items-center justify-center rounded-md bg-accent font-mono text-xs font-bold text-white">
-            TF
-          </span>
-          <div>
-            <p className="ds-mono text-ink">SỔ VÉ ĐIỀU HƯỚNG</p>
-            <p className="text-xs text-ink-soft">DAYLIGHT STAGE · SERIES 2026</p>
-          </div>
+          <Wordmark />
         </div>
 
         <div className="flex items-center gap-3">
           <Link
-            href={user ? roleHome(user.role) : '/login'}
+            href={account.href}
             onClick={onClose}
-            className="rounded-lg border border-ink/25 bg-paper-2 px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.1em] text-ink uppercase transition-colors hover:bg-highlight"
+            className="rounded-lg border border-ink/25 bg-paper-2 px-2 py-2 text-center font-mono text-[10px] sm:px-4 sm:text-[11px] font-semibold tracking-[0.1em] text-ink uppercase transition-colors hover:bg-highlight"
           >
-            {user ? `Tài khoản (${user.name})` : 'Đăng nhập'}
+            {account.label}
           </Link>
           <button
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label="Đóng sổ vé điều hướng"
-            className="inline-flex size-11 items-center justify-center rounded-lg border border-ink bg-ink text-paper transition-colors hover:bg-accent hover:border-accent"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-ink bg-ink text-paper transition-colors hover:bg-accent hover:border-accent"
           >
             <X className="size-5" />
           </button>
@@ -127,7 +119,7 @@ export function MenuOverlay({
       {/* Main ticket booklet sheets + live destination image preview */}
       <div className="stage-container grid flex-1 items-center gap-10 py-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
         <nav aria-label="Điều hướng toàn trang" className="space-y-2.5">
-          {items.map((item) => {
+          {menu.map((item, index) => {
             const isCurrent = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
@@ -144,7 +136,7 @@ export function MenuOverlay({
               >
                 <div className="flex items-baseline gap-4 min-w-0">
                   <span className="ds-mono shrink-0 text-accent group-hover:text-ink">
-                    {item.serial}
+                    TK-{String(index + 1).padStart(2, '0')}
                   </span>
                   <div className="min-w-0">
                     <span className="block font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
@@ -198,7 +190,7 @@ export function MenuOverlay({
           </div>
 
           <div className="rounded-xl border border-dashed border-ink/25 bg-paper-2/60 p-4 font-mono text-[11px] leading-relaxed text-ink-soft">
-            MỌI CONCERT TRÊN TIKFLOW ĐỀU TỰ SINH MỘT TẤM VÉ OFFSET ĐỘC BẢN — CÓ HOLOGRAM, MÃ QR BẢO MẬT & BẢN LƯU NIỆM PNG.
+            MỌI CONCERT TRÊN TICKFLOW ĐỀU TỰ SINH MỘT TẤM VÉ OFFSET ĐỘC BẢN — CÓ HOLOGRAM, MÃ QR BẢO MẬT & BẢN LƯU NIỆM PNG.
           </div>
         </div>
       </div>

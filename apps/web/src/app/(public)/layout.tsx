@@ -7,6 +7,9 @@ import { PublicHeader } from '@/components/layout/public-header';
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  if (pathname === '/login' || pathname === '/register') {
+    return <main id="main-content">{children}</main>;
+  }
   const isHome = pathname === '/';
 
   return (

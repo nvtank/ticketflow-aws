@@ -1,12 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { useState } from 'react';
 import { GoogleAuthButton } from './google-auth-button';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
-import { ArrowRight, LockKeyhole } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react';
 import { toast } from 'sonner';
 import { z } from 'zod';
 import { useAuthState } from '@/stores/auth';
@@ -17,6 +18,7 @@ import { Input } from '@/components/ui/input';
 
 export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   const router = useRouter();
+  const [visible, setVisible] = useState(false);
   const params = useSearchParams();
   const user = useAuthState((state) => state.user);
   const status = useAuthState((state) => state.status);
@@ -91,6 +93,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
           </label>
           <Input
             id="name"
+            placeholder="Nguyễn Minh Anh"
             autoComplete="name"
             maxLength={100}
             {...form.register('name')}
@@ -124,14 +127,26 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
         <label htmlFor="password" className="mb-2 block text-sm font-medium">
           Mật khẩu
         </label>
-        <Input
-          id="password"
-          type="password"
-          autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
-          {...form.register('password')}
-          aria-invalid={!!form.formState.errors.password}
-          aria-describedby="password-error password-help"
-        />
+        <div className="relative">
+          <Input
+            id="password"
+            className="pr-12"
+            placeholder="Nhập mật khẩu"
+            type={visible ? 'text' : 'password'}
+            autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+            {...form.register('password')}
+            aria-invalid={!!form.formState.errors.password}
+            aria-describedby="password-error password-help"
+          />
+          <button
+            type="button"
+            onClick={() => setVisible(!visible)}
+            aria-label={visible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+            className="absolute right-0 top-0 grid size-12 place-items-center text-ink-soft"
+          >
+            {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+          </button>
+        </div>
         <p id="password-help" className="mt-2 text-xs leading-5 text-muted-foreground">
           Ít nhất 12 ký tự, tối đa 72 byte UTF-8.
         </p>

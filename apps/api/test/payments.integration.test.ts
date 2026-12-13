@@ -138,6 +138,25 @@ describe('Verified PayOS callbacks with real PostgreSQL and Redis', () => {
     );
     expect((await f.db.order.findUniqueOrThrow({ where: { id: x.orderId } })).status).toBe('PAID');
     expect(await f.db.ticket.count({ where: { eventId: x.event.id, status: 'VALID' } })).toBe(2);
+    const refunds = await f.db.refundRequest.findMany({ where: { orderId: x.orderId } });
+    expect(refunds).toHaveLength(1);
+    expect(refunds[0]).toMatchObject({
+      kind: 'PAYMENT_EXCEPTION',
+      status: 'REQUESTED',
+      amountVnd: x.p.amountVnd,
+    });
+    await f.db.user.update({ where: { id: f.ids[3]! }, data: { role: 'ADMIN' } });
+    try {
+      await f
+        .http()
+        .post(`/api/v1/operations/refunds/${refunds[0]!.id}/review`)
+        .set(f.headers(3))
+        .send({ action: 'APPROVE', note: 'Duyệt hoàn riêng khoản chuyển dư đã xác minh' })
+        .expect(201);
+      expect(await f.db.ticket.count({ where: { eventId: x.event.id, status: 'VALID' } })).toBe(2);
+    } finally {
+      await f.db.user.update({ where: { id: f.ids[3]! }, data: { role: 'CUSTOMER' } });
+    }
     expect(
       await f.db.auditLog.count({
         where: { entityId: x.p.id, action: 'PAYMENT_EXTRA_TRANSFER_REVIEW' },

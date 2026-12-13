@@ -54,6 +54,14 @@ import { SHOWCASE_CONCERTS } from '@/data/stage-catalog';
 
 const ZONE_COLORS = ['#FF4A1C', '#2F45FF', '#0E7C66', '#B84A00', '#9A1D8E', '#C81E4B'];
 
+function formatSectionLabel(section?: EventData['sections'][number]) {
+  if (!section) return 'CHỌN KHU · VÉ CHUẨN';
+  if (section.name.trim().toLowerCase() === section.ticketType.name.trim().toLowerCase()) {
+    return section.name;
+  }
+  return `${section.name} · ${section.ticketType.name}`;
+}
+
 export function EventInformation({ event }: { event: EventData }) {
   const heroPosterRef = useRef<HTMLDivElement>(null);
   const totalDisplayRef = useRef<HTMLSpanElement>(null);
@@ -219,6 +227,8 @@ export function EventInformation({ event }: { event: EventData }) {
   );
   const posterSrc = event.coverUrl || portraitFallback.src;
   const isExternalCover = /^https?:\/\//.test(posterSrc);
+  const isDemoEvent = event.slug.startsWith('demo-') || posterSrc.startsWith('/catalog/');
+  const usePosterBlur = !isExternalCover && !event.coverUrl && Boolean(portraitFallback.blurDataURL);
 
   return (
     <div className="space-y-12 pb-28">
@@ -246,11 +256,11 @@ export function EventInformation({ event }: { event: EventData }) {
             fetchPriority="high"
             fill
             sizes="(max-width: 1024px) 100vw, 420px"
-            placeholder={!isExternalCover ? 'blur' : 'empty'}
-            blurDataURL={!isExternalCover ? portraitFallback.blurDataURL : undefined}
+            placeholder={usePosterBlur ? 'blur' : 'empty'}
+            blurDataURL={usePosterBlur ? portraitFallback.blurDataURL : undefined}
             src={posterSrc}
             alt={`Poster sự kiện ${event.title}`}
-            className="object-cover object-[50%_22%]"
+            className={posterSrc.startsWith('/catalog/') ? 'object-contain bg-ink' : 'object-cover object-[50%_22%]'}
           />
           <div className="absolute top-4 left-4 flex items-center gap-2">
             <span
@@ -259,6 +269,11 @@ export function EventInformation({ event }: { event: EventData }) {
             >
               {categoryLabel[event.category] ?? event.category}
             </span>
+            {isDemoEvent && (
+              <span className="rounded-md bg-paper/92 px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.12em] text-ink uppercase">
+                VÉ DEMO
+              </span>
+            )}
           </div>
         </div>
 
@@ -441,7 +456,7 @@ export function EventInformation({ event }: { event: EventData }) {
                       fontFamily="monospace"
                       fontWeight="700"
                     >
-                      {section.name} · {section.ticketType.name}
+                      {formatSectionLabel(section)}
                     </text>
                     <text
                       x={inset + w - 16}
@@ -595,7 +610,7 @@ export function EventInformation({ event }: { event: EventData }) {
         <section>
           <p className="eyebrow mb-2">LINEUP</p>
           <h2 className="mb-5 font-display text-3xl font-semibold">Âm sắc của sự kiện</h2>
-          <ArtistCollection query={`eventId=${event.id}`} limit={3} />
+          <ArtistCollection query={`eventId=${event.id}`} limit={12} />
         </section>
       )}
 
@@ -625,7 +640,7 @@ export function EventInformation({ event }: { event: EventData }) {
           <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 rounded-[14px] border border-ink bg-paper/95 px-4 py-3 shadow-[0_20px_50px_-14px_rgba(18,17,16,0.38)] backdrop-blur-md sm:px-6">
             <div className="min-w-0">
               <span className="ds-mono block text-accent">
-                {activeSection?.name ?? 'CHỌN KHU'} · {activeSection?.ticketType.name ?? 'VÉ CHUẨN'}
+                {formatSectionLabel(activeSection)}
               </span>
               <span className="block font-mono text-lg font-extrabold text-ink sm:text-xl">
                 <span ref={totalDisplayRef}>{formatCurrency(totalVnd)}</span>

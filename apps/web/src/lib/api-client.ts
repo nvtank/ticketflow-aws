@@ -100,7 +100,9 @@ export const eventListSchema = z.object({
       city: z.string(),
       venueName: z.string(),
       startsAt: z.iso.datetime(),
-      coverUrl: z.url().nullable(),
+      coverUrl: z
+        .union([z.url(), z.string().regex(/^\/catalog\/concerts\/[a-z0-9-]+\.jpg$/)])
+        .nullable(),
       minPriceVnd: z.number().int().nonnegative(),
       availableSeats: z.number().int().nonnegative(),
     }),

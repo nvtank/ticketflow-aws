@@ -8,10 +8,16 @@ import { AdmissionDto } from './check-in.dto';
 import { CheckInService } from './check-in.service';
 @ApiTags('Staff check-in')
 @ApiBearerAuth()
-@Roles(UserRole.STAFF)
+@Roles(UserRole.STAFF, UserRole.ORGANIZER, UserRole.ADMIN)
 @Controller('check-in')
 export class CheckInController {
   constructor(@Inject(CheckInService) private readonly service: CheckInService) {}
+  @Get('events/:id/config') config(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentPrincipal() p: Principal,
+  ) {
+    return this.service.config(id, p.user.id);
+  }
   @Get('events') events(@CurrentPrincipal() p: Principal) {
     return this.service.events(p.user.id);
   }

@@ -9,6 +9,7 @@ import { HoldLifecycleService } from '../booking/hold-lifecycle.service';
 import { credentialHash, ticketCredential, ticketKey } from '../tickets/ticket-credential';
 import { lockPaymentOrder } from './payment-record';
 import type { VerifiedPaymentEvent } from './payment-provider';
+import { notify } from '../notifications/notification-delivery';
 @Injectable()
 export class PaymentFinalizationService {
   private readonly logger = new Logger(PaymentFinalizationService.name);
@@ -166,6 +167,7 @@ export class PaymentFinalizationService {
                   data: {
                     id,
                     orderItemId: item.id,
+                    ownerId: order.userId,
                     seatId: item.seatId,
                     eventId: item.eventId,
                     code: 'TF-' + randomUUID().replaceAll('-', '').toUpperCase(),
@@ -202,13 +204,13 @@ export class PaymentFinalizationService {
                   metadata: { orderId: order.id, totalVnd: order.totalVnd },
                 },
               });
-              await tx.notification.create({
-                data: {
-                  userId: order.userId,
-                  title: 'Vé đã được phát hành',
-                  message: `Thanh toán thành công. ${order.items.length} vé đã có trong Vé của tôi.`,
-                },
-              });
+              await notify(
+                tx,
+                order.userId,
+                'Vé đã được phát hành',
+                `Thanh toán thành công. ${order.items.length} vé cho ${event.title} đã có trong Vé của tôi.`,
+                `receipt:${order.id}`,
+              );
               status = 'PAID';
               outcome = 'PAID';
               changed = true;
@@ -223,6 +225,59 @@ export class PaymentFinalizationService {
             }
             outcome = input.status;
           }
+        }
+        if (
+          input.status === 'SUCCEEDED' &&
+          input.currency === 'VND' &&
+          ['REFUND_REQUIRED', 'EXTRA_TRANSFER_REVIEW', 'ALREADY_TERMINAL'].includes(outcome)
+        ) {
+          const previous = await tx.refundRequest.aggregate({
+            where: { orderId: order.id, kind: 'PAYMENT_EXCEPTION' },
+            _sum: { amountVnd: true },
+          });
+          const knownTotal =
+            (order.status === 'PAID' ? order.totalVnd : 0) + (previous._sum.amountVnd ?? 0);
+          const newReference = input.transactionReferences?.some(
+            (ref) => !payment.settledReferences.includes(ref),
+          );
+          const transferAmount = input.amountMode === 'TRANSFER' && newReference;
+          const amount = transferAmount
+            ? input.amountVnd
+            : Math.max(0, input.amountVnd - knownTotal);
+          if (amount > 0 && Number.isSafeInteger(amount) && amount <= 2147483647) {
+            const dedupeKey = `exception:${payment.id}:${createHash('sha256').update(input.eventId).digest('hex').slice(0, 32)}`;
+            const refund = await tx.refundRequest.upsert({
+              where: { dedupeKey },
+              update: {},
+              create: {
+                dedupeKey,
+                kind: 'PAYMENT_EXCEPTION',
+                orderId: order.id,
+                amountVnd: amount,
+                reason:
+                  order.status === 'PAID'
+                    ? 'Đã nhận khoản chuyển tiền bổ sung. Hoàn phần tiền nhận thêm, giữ nguyên vé đã phát hành.'
+                    : 'Thanh toán được xác minh nhưng không thể phát hành vé do thời hạn, số tiền hoặc trạng thái sự kiện.',
+              },
+            });
+            await notify(
+              tx,
+              order.userId,
+              'Khoản thanh toán cần xử lý hoàn tiền',
+              `Đã tạo yêu cầu xử lý ${amount.toLocaleString('vi-VN')} ₫ từ thanh toán đã xác minh. Tiền chưa được chuyển hoàn.`,
+              `refund-exception:${refund.id}`,
+              `/checkout/${order.id}`,
+            );
+          }
+          if (input.transactionReferences?.length)
+            await tx.payment.update({
+              where: { id: payment.id },
+              data: {
+                settledReferences: [
+                  ...new Set([...payment.settledReferences, ...input.transactionReferences]),
+                ],
+              },
+            });
         }
         await tx.webhookEvent.create({
           data: {

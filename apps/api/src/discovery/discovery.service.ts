@@ -1,3 +1,4 @@
+import { ownedTicket } from '../tickets/ticket-owner';
 import { ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service';
 import type { Prisma } from '../generated/prisma/client';
@@ -126,7 +127,8 @@ export class DiscoveryService {
       where: {
         eventId,
         status: { in: ['VALID', 'USED'] },
-        orderItem: { order: { userId, status: 'PAID', event: reviewEvent } },
+        ...ownedTicket(userId),
+        orderItem: { order: { status: 'PAID', event: reviewEvent } },
       },
       select: { id: true },
     });
@@ -144,7 +146,7 @@ export class DiscoveryService {
         SELECT t."id" FROM "Ticket" t JOIN "OrderItem" i ON i."id"=t."orderItemId"
         JOIN "Order" o ON o."id"=i."orderId" JOIN "Event" e ON e."id"=t."eventId"
         JOIN "Organization" org ON org."id"=e."organizationId"
-        WHERE t."eventId"=${eventId}::uuid AND o."userId"=${userId}::uuid AND o."status"='PAID'
+        WHERE t."eventId"=${eventId}::uuid AND COALESCE(t."ownerId",o."userId")=${userId}::uuid AND o."status"='PAID'
           AND t."status" IN ('VALID','USED') AND e."status" IN ('PUBLISHED','COMPLETED') AND org."status"='APPROVED'
         ORDER BY t."id" LIMIT 1 FOR SHARE OF t,o,e,org`;
       if (!tickets[0])

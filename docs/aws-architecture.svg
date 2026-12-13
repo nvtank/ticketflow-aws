@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1170" viewBox="0 0 1720 1170" role="img" aria-labelledby="title desc">
+<title id="title">TixFlow · Kiến trúc AWS đề xuất cho đợt mở bán vé</title>
+<desc id="desc">CloudFront gửi ảnh tới S3, yêu cầu động qua ALB tới Next.js và NestJS chạy trên ECS Fargate. API và tác vụ nền dùng chung Valkey và PostgreSQL trên hai vùng sẵn sàng ở Singapore. Prometheus thu thập số liệu nội bộ để hiển thị trên Grafana.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#476982"/></marker></defs>
+<rect width="1720" height="1170" fill="#f8fafc"/>
+<g font-family="Noto Sans,Arial,sans-serif"><rect x="0" y="0" width="1720" height="130" rx="0" fill="#102d44" stroke="none" stroke-width="1.6"/>
+<text x="38" y="40" fill="#a6ded9" font-size="17" font-weight="700" text-anchor="start">TIXFLOW   /   AWS SINGAPORE    •    ap-southeast-1    /    2 AVAILABILITY ZONES</text>
+<text x="36" y="96" fill="white" font-size="39" font-weight="700" text-anchor="start">Mở bán vé với Auto Scaling và giám sát tải</text>
+<text x="1680" y="57" fill="#a5f3de" font-size="32" font-weight="700" text-anchor="end">72–82 USD / 3 ngày</text>
+<text x="1680" y="93" fill="#d7e8f4" font-size="18" font-weight="400" text-anchor="end">68 giờ thường + 4 giờ cao điểm  •  Trước thuế</text>
+<rect x="356" y="155" width="1332" height="874" rx="24" fill="#edf2f7" stroke="#c5d5e5" stroke-width="1.6"/>
+<text x="380" y="193" fill="#102d44" font-size="19" font-weight="700" text-anchor="start">VPC   /   10.0.0.0/16</text>
+<text x="1660" y="193" fill="#426074" font-size="18" font-weight="500" text-anchor="end">Mỗi lớp có 2 subnet, chia đều giữa AZ A và AZ B</text>
+<text x="33" y="193" fill="#6644a7" font-size="18" font-weight="700" text-anchor="start">NGOÀI VPC</text>
+<rect x="378" y="218" width="337" height="529" rx="16" fill="#fff3e3" stroke="#e7c79b" stroke-width="1.6"/>
+<rect x="756" y="218" width="457" height="529" rx="16" fill="#e1edff" stroke="#afc6e8" stroke-width="1.6"/>
+<rect x="1264" y="218" width="402" height="529" rx="16" fill="#def4ec" stroke="#a5d7c6" stroke-width="1.6"/>
+<text x="399" y="253" fill="#9d4709" font-size="20" font-weight="700" text-anchor="start">PUBLIC  /  Internet</text>
+<text x="399" y="282" fill="#426074" font-size="17" font-weight="500" text-anchor="start">Route qua Internet Gateway</text>
+<text x="780" y="253" fill="#2456a6" font-size="20" font-weight="700" text-anchor="start">PRIVATE  /  ECS Fargate</text>
+<text x="780" y="282" fill="#426074" font-size="17" font-weight="500" text-anchor="start">Không có IP public  •  Ra ngoài qua NAT</text>
+<text x="1286" y="253" fill="#006960" font-size="20" font-weight="700" text-anchor="start">PRIVATE  /  Dữ liệu</text>
+<text x="1286" y="282" fill="#426074" font-size="17" font-weight="500" text-anchor="start">Không có route mặc định ra Internet</text>
+<rect x="32" y="224" width="286" height="100" rx="16" fill="#fff" stroke="#6644a7" stroke-width="1.6"/>
+<path transform="translate(52 243) scale(1.12)" fill="none" stroke="#6644a7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M7 21v-2a5 5 0 0 1 10 0v2M3 20v-2q0-4 4-5M21 20v-2q0-4-4-5M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/>
+<text x="91" y="265" fill="#6644a7" font-size="23" font-weight="700" text-anchor="start">Khách mua vé</text>
+<text x="53" y="300" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Trình duyệt hoặc k6</text>
+<path d="M174 324V386" fill="none" stroke="#476982" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="191" y="361" fill="#426074" font-size="17" font-weight="600" text-anchor="start">HTTPS / WSS</text>
+<rect x="32" y="389" width="286" height="125" rx="16" fill="#fff" stroke="#6644a7" stroke-width="1.6"/>
+<path transform="translate(52 408) scale(1.12)" fill="none" stroke="#6644a7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M2 12h20M12 2Q2 12 12 22Q22 12 12 2"/>
+<text x="91" y="430" fill="#6644a7" font-size="21" font-weight="700" text-anchor="start">CloudFront + WAF</text>
+<text x="53" y="465" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Route 53 và TLS</text>
+<text x="53" y="493" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Lọc yêu cầu đến ứng dụng</text>
+<path d="M174 514V580" fill="none" stroke="#476982" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="191" y="553" fill="#426074" font-size="16" font-weight="600" text-anchor="start">Ảnh và tệp tĩnh</text>
+<rect x="32" y="583" width="286" height="113" rx="16" fill="#fff" stroke="#6644a7" stroke-width="1.6"/>
+<path transform="translate(52 602) scale(1.12)" fill="none" stroke="#6644a7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M3 5h18l-3 16H6zM7 9a5 5 0 0 0 10 0"/>
+<text x="91" y="624" fill="#6644a7" font-size="23" font-weight="700" text-anchor="start">Amazon S3</text>
+<text x="53" y="659" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Bucket riêng tư qua OAC</text>
+<path d="M318 450H396" fill="none" stroke="#476982" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="399" y="389" width="295" height="125" rx="16" fill="#fff" stroke="#9d4709" stroke-width="1.6"/>
+<path transform="translate(419 408) scale(1.12)" fill="none" stroke="#9d4709" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M2 12h6q4 0 4-4t4-4h6M12 8v8q0 4 4 4h6M19 1l3 3-3 3M19 17l3 3-3 3"/>
+<text x="458" y="430" fill="#9d4709" font-size="23" font-weight="700" text-anchor="start">ALB công khai</text>
+<text x="420" y="465" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Chỉ nhận từ CloudFront</text>
+<text x="420" y="493" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">HTTPS 443  •  2 AZ</text>
+<rect x="399" y="583" width="295" height="130" rx="16" fill="#fff" stroke="#9d4709" stroke-width="1.6"/>
+<path transform="translate(419 602) scale(1.12)" fill="none" stroke="#9d4709" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M2 12h20M12 2Q2 12 12 22Q22 12 12 2"/>
+<text x="458" y="624" fill="#9d4709" font-size="23" font-weight="700" text-anchor="start">2 NAT Gateway</text>
+<text x="420" y="659" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Mỗi AZ có 1 NAT</text>
+<text x="420" y="687" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Ra PayOS, Resend và AWS</text>
+<path d="M549 389V353H774" fill="none" stroke="#476982" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="561" y="340" fill="#2456a6" font-size="17" font-weight="600" text-anchor="start">Trang web</text>
+<path d="M694 472H774" fill="none" stroke="#476982" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="405" y="548" fill="#2456a6" font-size="17" font-weight="600" text-anchor="start">/api/v1/*  và  /socket.io/*</text>
+<rect x="777" y="304" width="415" height="100" rx="16" fill="#fff" stroke="#2456a6" stroke-width="1.6"/>
+<path transform="translate(797 323) scale(1.12)" fill="none" stroke="#2456a6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M2 4h20v16H2zM2 9h20M6 6.5h1M10 6.5h1"/>
+<text x="836" y="345" fill="#2456a6" font-size="23" font-weight="700" text-anchor="start">Next.js   /   2–4 task</text>
+<text x="798" y="380" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Giao diện web  •  Cổng 3000</text>
+<rect x="777" y="430" width="415" height="125" rx="16" fill="#fff" stroke="#2456a6" stroke-width="1.6"/>
+<path transform="translate(797 449) scale(1.12)" fill="none" stroke="#2456a6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/>
+<text x="836" y="471" fill="#2456a6" font-size="23" font-weight="700" text-anchor="start">NestJS   /   2–8 task</text>
+<text x="798" y="506" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">API và Socket.IO  •  Cổng 4000</text>
+<text x="798" y="534" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Kiểm tra lượt, giữ ghế và phát vé</text>
+<rect x="777" y="583" width="415" height="130" rx="16" fill="#fff" stroke="#2456a6" stroke-width="1.6"/>
+<path transform="translate(797 602) scale(1.12)" fill="none" stroke="#2456a6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 2a10 10 0 1 0 10 10M12 6v6l4 3M16 4h5v5M21 4l-5 5"/>
+<text x="836" y="624" fill="#2456a6" font-size="23" font-weight="700" text-anchor="start">Worker   /   1 task</text>
+<text x="798" y="659" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Giải phóng ghế, đối soát và gửi mail</text>
+<text x="798" y="687" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Không nhận yêu cầu từ ALB</text>
+<path d="M756 650H696" fill="none" stroke="#476982" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="1285" y="322" width="360" height="157" rx="16" fill="#fff" stroke="#006960" stroke-width="1.6"/>
+<path transform="translate(1305 341) scale(1.12)" fill="none" stroke="#006960" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+<text x="1344" y="363" fill="#006960" font-size="23" font-weight="700" text-anchor="start">ElastiCache Valkey</text>
+<text x="1306" y="398" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">1 primary + 1 replica  •  6379</text>
+<text x="1306" y="426" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Hàng chờ FIFO và Pub/Sub</text>
+<text x="1306" y="454" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Thử 50 lượt chọn ghế cùng lúc</text>
+<rect x="1285" y="526" width="360" height="169" rx="16" fill="#fff" stroke="#006960" stroke-width="1.6"/>
+<path transform="translate(1305 545) scale(1.12)" fill="none" stroke="#006960" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M3 6a9 4 0 1 0 18 0a9 4 0 1 0-18 0M3 6v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0"/>
+<text x="1344" y="567" fill="#006960" font-size="23" font-weight="700" text-anchor="start">RDS PostgreSQL</text>
+<text x="1306" y="602" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Multi-AZ  •  40 GB gp3  •  5432</text>
+<text x="1306" y="630" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Khóa ghế trong giao dịch</text>
+<text x="1306" y="658" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Giữ tối đa 5 phút, lưu đơn và vé</text>
+<path d="M1192 490H1237M1192 650H1237V400" fill="none" stroke="#476982" stroke-width="2.6"/><circle cx="1237" cy="490" r="5" fill="#476982"/><circle cx="1237" cy="611" r="5" fill="#476982"/><path d="M1237 400H1282" fill="none" stroke="#476982" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M1237 611H1282" fill="none" stroke="#476982" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="378" y="771" width="1288" height="234" rx="16" fill="#eee9fa" stroke="#c6b6e2" stroke-width="1.6"/>
+<text x="400" y="810" fill="#6644a7" font-size="20" font-weight="700" text-anchor="start">PRIVATE  /  Giám sát</text>
+<text x="400" y="839" fill="#426074" font-size="17" font-weight="500" text-anchor="start">1 EC2 t3.medium ở AZ A  •  Grafana và Prometheus dùng chung ổ gp3 30 GB</text>
+<rect x="32" y="866" width="286" height="115" rx="16" fill="#fff" stroke="#6644a7" stroke-width="1.6"/>
+<path transform="translate(52 885) scale(1.12)" fill="none" stroke="#6644a7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M7 21v-2a5 5 0 0 1 10 0v2M3 20v-2q0-4 4-5M21 20v-2q0-4-4-5M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/>
+<text x="91" y="907" fill="#6644a7" font-size="22" font-weight="700" text-anchor="start">Quản trị viên</text>
+<text x="53" y="942" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">SSM port forwarding</text>
+<path d="M318 923H396" fill="none" stroke="#476982" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="399" y="866" width="284" height="115" rx="16" fill="#fff" stroke="#6644a7" stroke-width="1.6"/>
+<path transform="translate(419 885) scale(1.12)" fill="none" stroke="#6644a7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M2 4h20v16H2zM2 9h20M6 6.5h1M10 6.5h1"/>
+<text x="458" y="907" fill="#6644a7" font-size="23" font-weight="700" text-anchor="start">Grafana</text>
+<text x="420" y="942" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Dashboard qua localhost</text>
+<rect x="776" y="866" width="355" height="115" rx="16" fill="#fff" stroke="#6644a7" stroke-width="1.6"/>
+<path transform="translate(796 885) scale(1.12)" fill="none" stroke="#6644a7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 2a10 10 0 1 0 10 10M12 6v6l4 3M16 4h5v5M21 4l-5 5"/>
+<text x="835" y="907" fill="#6644a7" font-size="23" font-weight="700" text-anchor="start">Prometheus</text>
+<text x="797" y="942" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">Thu thập từng task mỗi 15 giây</text>
+<path d="M683 923H773" fill="none" stroke="#476982" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="728" y="911" fill="#6644a7" font-size="16" font-weight="600" text-anchor="middle">PromQL</text>
+<rect x="1232" y="866" width="411" height="115" rx="16" fill="#fff" stroke="#6644a7" stroke-width="1.6"/>
+<path transform="translate(1252 885) scale(1.12)" fill="none" stroke="#6644a7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/>
+<text x="1291" y="907" fill="#6644a7" font-size="23" font-weight="700" text-anchor="start">Metrics nội bộ</text>
+<text x="1253" y="942" fill="#102d44" font-size="18" font-weight="400" text-anchor="start">API và worker  •  Cổng 9101/metrics</text>
+<path d="M1131 923H1229" fill="none" stroke="#476982" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="1180" y="911" fill="#6644a7" font-size="16" font-weight="600" text-anchor="middle">GET</text>
+<path d="M1162 555V583M1162 713V793H1438V864" fill="none" stroke="#7044a9" stroke-width="2.5" stroke-dasharray="7 6"/><rect x="32" y="742" width="286" height="81" rx="16" fill="white" stroke="#b8a3da" stroke-width="1.6"/>
+<text x="51" y="775" fill="#6644a7" font-size="21" font-weight="700" text-anchor="start">Amazon CloudWatch</text>
+<text x="51" y="804" fill="#426074" font-size="17" font-weight="400" text-anchor="start">ALB, ECS, RDS và Valkey</text>
+<path d="M399 879H339V783H320" fill="none" stroke="#476982" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="32" y="1050" width="1656" height="91" rx="16" fill="#102d44" stroke="none" stroke-width="1.6"/>
+<text x="56" y="1087" fill="#a5f3de" font-size="21" font-weight="700" text-anchor="start">T−15 phút</text>
+<text x="56" y="1117" fill="white" font-size="18" font-weight="400" text-anchor="start">Tăng sẵn lên 4 web và 6 API</text>
+<text x="470" y="1087" fill="#a5f3de" font-size="21" font-weight="700" text-anchor="start">Trong đợt bán</text>
+<text x="470" y="1117" fill="white" font-size="18" font-weight="400" text-anchor="start">ECS điều chỉnh theo CPU mục tiêu 55%</text>
+<text x="975" y="1087" fill="#a5f3de" font-size="21" font-weight="700" text-anchor="start">Theo dõi trên Grafana</text>
+<text x="975" y="1117" fill="white" font-size="18" font-weight="400" text-anchor="start">Độ trễ p95, lỗi 5xx, số task, hàng chờ và kết quả giữ ghế</text>
+</g></svg>

@@ -21,8 +21,13 @@ export class PublicEventsService {
       Prisma.sql`e."startsAt">${new Date()}`,
       Prisma.sql`o."status"='APPROVED'`,
     ];
-    if (query.q)
-      terms.push(Prisma.sql`e."title" ILIKE ${'%' + query.q.replace(/[\\%_]/g, '\\$&') + '%'}`);
+    if (query.q) {
+      const pattern = '%' + query.q.replace(/[\\%_]/g, '\\$&') + '%';
+      terms.push(Prisma.sql`(e."title" ILIKE ${pattern} OR EXISTS (
+        SELECT 1 FROM "EventArtist" ea JOIN "Artist" a ON a.id = ea."artistId"
+        WHERE ea."eventId" = e.id AND a."isPublished" AND a.name ILIKE ${pattern}
+      ))`);
+    }
     if (query.category) terms.push(Prisma.sql`e."category"=${query.category}`);
     if (query.city) terms.push(Prisma.sql`v."city"=${query.city}`);
     if (query.from) terms.push(Prisma.sql`e."startsAt">=${new Date(query.from)}`);
@@ -58,7 +63,7 @@ export class PublicEventsService {
   async resolve(key: string) {
     const event = await this.db.event.findFirst({
       where: {
-        status: { in: ['PUBLISHED', 'COMPLETED'] },
+        status: { in: ['PUBLISHED', 'COMPLETED', 'POSTPONED', 'CANCELLED'] },
         organization: { status: 'APPROVED' },
         ...(/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(key)
           ? { id: key }

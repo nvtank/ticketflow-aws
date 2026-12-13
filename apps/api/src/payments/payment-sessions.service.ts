@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import { randomInt } from 'node:crypto';
 import { DatabaseService } from '../database/database.service';
+import { isDemoCatalogEvent } from '../discovery/concert-catalog';
 import { Prisma } from '../generated/prisma/client';
 import { PaymentProvider } from './payment-provider';
 import { lockPaymentOrder, paymentView } from './payment-record';
@@ -52,6 +53,8 @@ export class PaymentSessionsService {
             throw new ConflictException('Đơn không còn đủ điều kiện thanh toán.');
           if (event.status !== 'PUBLISHED' || event.organization.status !== 'APPROVED')
             throw new ConflictException('Sự kiện không còn mở bán.');
+          if (this.provider.name === 'payos' && isDemoCatalogEvent(event))
+            throw new ForbiddenException('Sự kiện mô phỏng không hỗ trợ thanh toán thật qua PayOS.');
           const payment =
             existing ??
             (await tx.payment.create({

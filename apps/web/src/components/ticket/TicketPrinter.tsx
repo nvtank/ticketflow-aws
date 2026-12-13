@@ -107,7 +107,7 @@ export function TicketPrinter(props: ConcertTicketProps) {
               className="size-2 rounded-full"
               style={{ backgroundColor: printed ? '#4ADE80' : '#E9FF5B' }}
             />
-            {printed ? 'MÁY IN VÉ TIKFLOW · HOÀN TẤT' : 'ĐANG IN TẤM VÉ ĐỘC BẢN…'}
+            {printed ? 'MÁY IN VÉ TICKFLOW · HOÀN TẤT' : 'ĐANG IN TẤM VÉ ĐỘC BẢN…'}
           </span>
           <span className="opacity-70">OFFSET 300 DPI</span>
         </div>
@@ -137,7 +137,7 @@ export function TicketPrinter(props: ConcertTicketProps) {
             }}
           >
             <span className="text-sm sm:text-base">PAID</span>
-            <span className="text-[8px] opacity-80">TIKFLOW</span>
+            <span className="text-[8px] opacity-80">TICKFLOW</span>
           </div>
         </div>
 

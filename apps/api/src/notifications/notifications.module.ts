@@ -15,6 +15,7 @@ import { IsInt, Min, Max } from 'class-validator';
 import { CurrentPrincipal } from '../auth/auth.decorators';
 import type { Principal } from '../auth/auth.types';
 import { DatabaseService } from '../database/database.service';
+import { EmailDeliveryService } from './email-delivery.service';
 class InboxQueryDto {
   @ApiPropertyOptional({ default: 1, minimum: 1 })
   @Type(() => Number)
@@ -47,7 +48,14 @@ export class NotificationsController {
           orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
           skip: (q.page - 1) * q.pageSize,
           take: q.pageSize,
-          select: { id: true, title: true, message: true, readAt: true, createdAt: true },
+          select: {
+            id: true,
+            title: true,
+            message: true,
+            href: true,
+            readAt: true,
+            createdAt: true,
+          },
         });
         return {
           items,
@@ -76,5 +84,5 @@ export class NotificationsController {
     return { read: true };
   }
 }
-@Module({ controllers: [NotificationsController] })
+@Module({ controllers: [NotificationsController], providers: [EmailDeliveryService] })
 export class NotificationsModule {}

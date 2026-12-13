@@ -44,12 +44,12 @@ export function PerforationDivider({
     <div
       ref={wrapRef}
       aria-hidden={!label}
-      className={cn('relative mx-auto w-full select-none py-4', className)}
+      className={cn('relative mx-auto w-full overflow-hidden select-none py-4', className)}
     >
-      <div className="stage-container relative flex items-center gap-4">
+      <div className="stage-container relative flex min-w-0 items-center gap-2 sm:gap-4">
         <span className="size-3 shrink-0 rounded-full border border-ink/25 bg-paper" />
         {code && <span className="ds-mono shrink-0 text-accent">{code}</span>}
-        <div className="relative h-3 flex-1 overflow-hidden">
+        <div className="relative h-3 min-w-3 flex-1 overflow-hidden">
           <div className="ds-perf-rule-h opacity-55" />
           <div
             ref={progressRef}
@@ -63,7 +63,9 @@ export function PerforationDivider({
             }}
           />
         </div>
-        {label && <span className="ds-mono shrink-0 text-ink-soft">{label}</span>}
+        {label && (
+          <span className="ds-mono min-w-0 truncate text-ink-soft sm:shrink-0">{label}</span>
+        )}
         <span className="size-3 shrink-0 rounded-full border border-ink/25 bg-paper" />
       </div>
     </div>

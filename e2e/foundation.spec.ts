@@ -95,7 +95,7 @@ test('navigation adapts to viewport and mobile dialog manages focus', async ({
     ).toBeVisible();
     return;
   }
-  const trigger = page.getByRole('button', { name: 'Mở menu', exact: true });
+  const trigger = page.getByRole('button', { name: 'Mở sổ vé điều hướng', exact: true });
   await trigger.click();
   await expect(page.getByRole('dialog')).toBeVisible();
   for (let i = 0; i < 8; i += 1) {
@@ -110,3 +110,50 @@ test('navigation adapts to viewport and mobile dialog manages focus', async ({
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(trigger).toBeFocused();
 });
+
+for (const [role, permitted] of [
+  [null, ['/login']],
+  ['CUSTOMER', ['/profile', '/my-tickets']],
+  ['ORGANIZER', ['/organizer', '/organizer/events/new']],
+  ['ADMIN', ['/admin', '/admin/events']],
+  ['STAFF', ['/staff']],
+] as const) {
+  test(`public navigation respects the current role: ${role ?? 'guest'}`, async ({ page }) => {
+    await page.route('**/api/v1/auth/refresh', (route) =>
+      role
+        ? route.fulfill({
+            json: {
+              user: {
+                id: '11111111-1111-4111-8111-111111111111',
+                name: 'Menu QA',
+                email: 'menu@example.test',
+                phone: null,
+                role,
+              },
+              accessToken: 'browser-fixture',
+              expiresIn: 3600,
+            },
+          })
+        : route.fulfill({ status: 401, json: {} }),
+    );
+    await page.route('**/api/v1/tickets/me?*', (route) =>
+      route.fulfill({ json: { pagination: { total: 2 } } }),
+    );
+    await page.goto('/');
+    const header = page.locator('header').filter({ has: page.locator('#ds-nav-logo') });
+    const menu = page.getByRole('dialog', { name: 'Sổ vé điều hướng TickFlow' });
+    const restrictedLinks = (root: typeof header) =>
+      root.locator('a[href]').evaluateAll((anchors) =>
+        anchors
+          .map((a) => a.getAttribute('href')!)
+          .filter((href) => /^\/(admin|organizer|staff|my-tickets|profile|login)(\/|$)/.test(href))
+          .sort(),
+      );
+    await expect.poll(() => restrictedLinks(header)).toEqual([...permitted].sort());
+    await expect(header.locator('a[href="/notifications"]')).toHaveCount(role ? 1 : 0);
+    await page.getByRole('button', { name: 'Mở sổ vé điều hướng' }).click();
+    await expect(menu).toBeVisible();
+    expect(await restrictedLinks(menu)).toEqual([...permitted].sort());
+    for (const href of permitted) await expect(menu.locator(`a[href="${href}"]`)).toBeVisible();
+  });
+}

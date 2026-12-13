@@ -46,7 +46,16 @@ export class AdminService {
         });
         const tickets = await tx.ticket.count({ where: { status: { in: ['VALID', 'USED'] } } }),
           checkIns = await tx.checkIn.count(),
-          refundRequired = await tx.payment.count({ where: { status: 'REFUND_REQUIRED' } });
+          pendingRefunds = await tx.refundRequest.count({
+            where: { status: { in: ['REQUESTED', 'APPROVED'] } },
+          }),
+          legacyRefunds = await tx.payment.count({
+            where: {
+              status: 'REFUND_REQUIRED',
+              order: { refunds: { none: { kind: 'PAYMENT_EXCEPTION' } } },
+            },
+          });
+        const refundRequired = pendingRefunds + legacyRefunds;
         return {
           users,
           organizations,

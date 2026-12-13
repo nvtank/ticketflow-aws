@@ -110,9 +110,9 @@ export function Gallery() {
               <div
                 className={cn(
                   'relative w-full overflow-hidden rounded-[10px] bg-paper-3',
-                  img.orientation === 'portrait'
+                  idx % 4 === 1
                     ? 'aspect-[3/4]'
-                    : img.orientation === 'square'
+                    : idx % 4 === 2
                       ? 'aspect-square'
                       : 'aspect-[3/2]',
                 )}
@@ -122,8 +122,7 @@ export function Gallery() {
                   alt={img.alt}
                   fill
                   loading="lazy"
-                  placeholder="blur"
-                  blurDataURL={img.blurDataURL}
+                  unoptimized
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
                 />
@@ -135,7 +134,7 @@ export function Gallery() {
               {/* Polaroid / ticket stub caption strip */}
               <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
                 <span className="ds-mono text-ink-soft">
-                  ROLL #{String(idx + 1).padStart(2, '0')} · {img.orientation.toUpperCase()}
+                  ROLL #{String(idx + 1).padStart(2, '0')} · LIVE
                 </span>
                 <span
                   className="size-2.5 rounded-full"
@@ -172,7 +171,7 @@ export function Gallery() {
 
             <div className="relative max-h-[75dvh] w-full overflow-hidden rounded-xl bg-ink">
               <Image
-                src={active.entry.src}
+                unoptimized src={active.entry.src}
                 alt={active.entry.alt}
                 width={active.entry.width}
                 height={active.entry.height}

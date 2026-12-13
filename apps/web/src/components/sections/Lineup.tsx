@@ -8,7 +8,7 @@ import { gsap } from '@/lib/gsap';
 import { prefersReducedMotion } from '@/lib/motion';
 import { apiGet } from '@/lib/api-client';
 import { artistListSchema } from '@/lib/discovery';
-import { SHOWCASE_ARTISTS, type ShowcaseArtist } from '@/data/stage-catalog';
+import { SHOWCASE_ARTISTS } from '@/data/stage-catalog';
 import { STAGE_IMAGES } from '@/lib/images';
 import { useSectionTheme } from '@/hooks/useSectionTheme';
 import { SplitReveal } from '@/components/ui/SplitReveal';
@@ -36,7 +36,7 @@ export function Lineup() {
     staleTime: 60_000,
   });
 
-  const lineup = useMemo<ShowcaseArtist[]>(() => {
+  const lineup = useMemo(() => {
     const live = artistsQuery.data?.items ?? [];
     if (!live.length) return SHOWCASE_ARTISTS;
     return live.slice(0, 6).map((ar, i) => ({
@@ -48,7 +48,9 @@ export function Lineup() {
       dateLabel: `${ar.upcomingEvents} SHOW SẮP TỚI`,
       city: 'TOÀN QUỐC',
       tagline: ar.tagline,
-      portrait: STAGE_IMAGES.lineupPortraits[i % STAGE_IMAGES.lineupPortraits.length]!,
+      portrait: ar.imageUrl
+        ? { src: ar.imageUrl, blurDataURL: '' }
+        : STAGE_IMAGES.lineupPortraits[i % STAGE_IMAGES.lineupPortraits.length]!,
     }));
   }, [artistsQuery.data?.items]);
 
@@ -138,8 +140,15 @@ export function Lineup() {
                   <span className="ds-mono col-span-2 text-accent sm:col-span-1">
                     {artist.index}
                   </span>
-                  <span className="col-span-10 font-display text-3xl font-semibold tracking-tight sm:col-span-5 sm:text-5xl lg:text-[3.4rem]">
-                    {artist.name}
+                  <span className="col-span-10 flex min-w-0 items-center gap-3 font-display text-2xl leading-tight font-semibold tracking-tight sm:col-span-5 sm:text-3xl lg:text-[clamp(1.9rem,3vw,3.4rem)]">
+                    <Image
+                      src={artist.portrait.src}
+                      alt=""
+                      width={56}
+                      height={56}
+                      className="size-11 shrink-0 rounded-full object-cover object-[50%_20%] sm:size-14"
+                    />
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{artist.name}</span>
                   </span>
                   <span className="ds-mono col-span-6 text-ink-soft sm:col-span-3">
                     {artist.genre}
@@ -174,8 +183,8 @@ export function Lineup() {
               alt=""
               fill
               loading="lazy"
-              placeholder="blur"
-              blurDataURL={activeArtist.portrait.blurDataURL}
+              placeholder={activeArtist.portrait.blurDataURL ? 'blur' : 'empty'}
+              blurDataURL={activeArtist.portrait.blurDataURL || undefined}
               sizes="240px"
               className="object-cover object-[50%_20%]"
             />
@@ -183,9 +192,7 @@ export function Lineup() {
               <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-accent uppercase">
                 {activeArtist.genre}
               </p>
-              <p className="mt-0.5 truncate text-xs font-medium text-ink">
-                {activeArtist.tagline}
-              </p>
+              <p className="mt-0.5 truncate text-xs font-medium text-ink">{activeArtist.tagline}</p>
             </div>
           </div>
         )}

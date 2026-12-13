@@ -164,7 +164,7 @@ function drawTicketCanvasTexture(
   const isDarkBody = variant === 'poster-cut';
   ctx.fillStyle = isDarkBody ? '#E9FF5B' : accent;
   ctx.font = '700 20px monospace';
-  ctx.fillText('TIKFLOW / DAYLIGHT STAGE · ADMIT ONE', textStartX, 86);
+  ctx.fillText('TICKFLOW / DAYLIGHT STAGE · ADMIT ONE', textStartX, 86);
 
   ctx.fillStyle = isDarkBody ? '#FAF7F0' : '#121110';
   ctx.font = '700 58px Georgia, serif';

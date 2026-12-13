@@ -1,4 +1,6 @@
 import type * as PayOSModule from '../src/payments/providers/payos.provider';
+import type * as PaymentSessionsModule from '../src/payments/payment-sessions.service';
+import type * as ConcertCatalogModule from '../src/discovery/concert-catalog';
 import type * as EnvironmentModule from '../src/config/environment';
 import type * as CredentialModule from '../src/tickets/ticket-credential';
 import { createRequire } from 'node:module';
@@ -7,6 +9,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 const require = createRequire(import.meta.url);
 const { PayOSPaymentProvider } =
   require('../dist/payments/providers/payos.provider.js') as typeof PayOSModule;
+const { PaymentSessionsService } =
+  require('../dist/payments/payment-sessions.service.js') as typeof PaymentSessionsModule;
+const { DEMO_CONCERT_POLICY, isDemoCatalogEvent, shows } =
+  require('../dist/discovery/concert-catalog.js') as typeof ConcertCatalogModule;
 const { parseEnvironment } = require('../dist/config/environment.js') as typeof EnvironmentModule;
 const { ticketCredential, verifyTicketCredential, credentialHash } =
   require('../dist/tickets/ticket-credential.js') as typeof CredentialModule;
@@ -198,5 +204,163 @@ describe('Signed opaque ticket credentials', () => {
     'tf1.00000000-0000-4000-8000-000000000001.short',
   ])('rejects malformed credential %j', (value) => {
     expect(verifyTicketCredential(value, key)).toBeNull();
+  });
+});
+
+describe('Demo concert catalog PayOS payment guard', () => {
+  it('identifies all 32 demo concert catalog events while allowing real and base events', () => {
+    expect(shows).toHaveLength(32);
+    for (const show of shows) {
+      expect(isDemoCatalogEvent({ slug: show.slug })).toBe(true);
+      expect(isDemoCatalogEvent({ slug: 'renamed-slug', coverUrl: show.coverUrl })).toBe(true);
+    }
+    expect(isDemoCatalogEvent({ slug: 'custom-slug', ticketPolicy: DEMO_CONCERT_POLICY })).toBe(
+      true,
+    );
+    expect(
+      isDemoCatalogEvent({
+        slug: 'tixflow-music-festival',
+        coverUrl: null,
+        ticketPolicy: 'Dữ liệu demo local. Chưa hỗ trợ thanh toán hoặc hoàn tiền thật.',
+      }),
+    ).toBe(false);
+    expect(
+      isDemoCatalogEvent({
+        slug: 'hanoi-symphony-2026',
+        coverUrl: 'https://cdn.example.com/poster.jpg',
+        ticketPolicy: 'Vé phát hành chính thức, không hoàn hủy sau khi mua.',
+      }),
+    ).toBe(false);
+  });
+
+  function makePaymentSessionFixture(
+    providerName: 'payos' | 'mock',
+    eventOverrides: { slug: string; coverUrl: string | null; ticketPolicy: string },
+  ) {
+    const now = new Date('2026-12-13T02:00:00Z');
+    const expiresAt = new Date('2026-12-13T02:15:00Z');
+    const orderId = randomUUID();
+    const userId = randomUUID();
+    const eventId = randomUUID();
+    const holdId = randomUUID();
+    const seatId = randomUUID();
+    const paymentId = randomUUID();
+    const order = {
+      id: orderId,
+      userId,
+      eventId,
+      holdId,
+      status: 'PENDING_PAYMENT' as const,
+      totalVnd: 1_200_000,
+      expiresAt,
+      items: [{ seatId, priceVnd: 1_200_000 }],
+    };
+    const createdPayment = {
+      id: paymentId,
+      orderId,
+      provider: providerName,
+      providerReference: `pending:${orderId}`,
+      providerOrderCode: BigInt(123456789012),
+      status: 'PENDING' as const,
+      amountVnd: 1_200_000,
+      checkoutUrl: null as string | null,
+      expiresAt,
+    };
+    const paymentCreate = vi.fn().mockResolvedValue(createdPayment);
+    const paymentUpdateMany = vi.fn().mockImplementation(async ({ data }) => {
+      createdPayment.providerReference = data.providerReference;
+      createdPayment.checkoutUrl = data.checkoutUrl;
+      return { count: 1 };
+    });
+    const tx = {
+      order: {
+        findUnique: vi.fn().mockResolvedValue(order),
+        findUniqueOrThrow: vi.fn().mockResolvedValue(order),
+      },
+      event: {
+        findUniqueOrThrow: vi.fn().mockResolvedValue({
+          id: eventId,
+          status: 'PUBLISHED',
+          organization: { status: 'APPROVED' },
+          ...eventOverrides,
+        }),
+      },
+      seatHold: {
+        findUniqueOrThrow: vi.fn().mockResolvedValue({
+          id: holdId,
+          releasedAt: null,
+          expiresAt,
+          order: { id: orderId },
+        }),
+      },
+      payment: {
+        findUnique: vi.fn().mockResolvedValue(null),
+        findFirst: vi.fn().mockResolvedValue(null),
+        create: paymentCreate,
+      },
+      $queryRaw: vi.fn().mockResolvedValue([{ id: eventId, now }]),
+    };
+    const db = {
+      $transaction: vi.fn().mockImplementation(async (fn: (client: typeof tx) => unknown) => fn(tx)),
+      payment: {
+        updateMany: paymentUpdateMany,
+        findUnique: vi.fn().mockImplementation(async () => ({ ...createdPayment, order })),
+      },
+    };
+    const createPayment = vi.fn().mockImplementation(async (input) => ({
+      reference: 'link-ref-1',
+      orderCode: input.orderCode,
+      amountVnd: input.amountVnd,
+      checkoutUrl:
+        providerName === 'payos'
+          ? 'https://pay.payos.vn/web/link-ref-1'
+          : 'http://localhost:3000/mock-pay/link-ref-1',
+    }));
+    const provider = {
+      name: providerName,
+      createPayment,
+      verifyWebhook: vi.fn(),
+      getPaymentStatus: vi.fn(),
+    };
+    const service = new PaymentSessionsService(db as never, provider as never);
+    return { service, orderId, userId, paymentCreate, createPayment };
+  }
+
+  it('blocks real PayOS session creation for demo concert catalog events', async () => {
+    const fx = makePaymentSessionFixture('payos', {
+      slug: 'demo-anh-trai-say-hi',
+      coverUrl: '/catalog/concerts/anh-trai-say-hi.jpg',
+      ticketPolicy: DEMO_CONCERT_POLICY,
+    });
+    await expect(fx.service.create(fx.orderId, randomUUID(), fx.userId)).rejects.toThrow(
+      'Sự kiện mô phỏng không hỗ trợ thanh toán thật qua PayOS.',
+    );
+    expect(fx.paymentCreate).not.toHaveBeenCalled();
+    expect(fx.createPayment).not.toHaveBeenCalled();
+  });
+
+  it('keeps PayOS session creation enabled for real events', async () => {
+    const fx = makePaymentSessionFixture('payos', {
+      slug: 'tixflow-music-festival',
+      coverUrl: null,
+      ticketPolicy: 'Vé phát hành chính thức.',
+    });
+    const view = await fx.service.create(fx.orderId, randomUUID(), fx.userId);
+    expect(fx.paymentCreate).toHaveBeenCalledTimes(1);
+    expect(fx.createPayment).toHaveBeenCalledTimes(1);
+    expect(view.provider).toBe('payos');
+    expect(view.checkoutUrl).toBe('https://pay.payos.vn/web/link-ref-1');
+  });
+
+  it('still allows mock payment sessions for demo concert catalog events locally', async () => {
+    const fx = makePaymentSessionFixture('mock', {
+      slug: 'demo-blackpink-born-pink',
+      coverUrl: '/catalog/concerts/blackpink-born-pink.jpg',
+      ticketPolicy: DEMO_CONCERT_POLICY,
+    });
+    const view = await fx.service.create(fx.orderId, randomUUID(), fx.userId);
+    expect(fx.paymentCreate).toHaveBeenCalledTimes(1);
+    expect(fx.createPayment).toHaveBeenCalledTimes(1);
+    expect(view.provider).toBe('mock');
   });
 });

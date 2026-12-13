@@ -150,7 +150,7 @@ export function TicketTransition() {
         className="relative flex h-full w-[72%] flex-col justify-between border-r border-dashed border-ink/35 bg-paper-2 p-8 sm:p-14"
       >
         <div className="flex items-center justify-between">
-          <span className="ds-mono text-ink-soft">TIKFLOW / DAYLIGHT STAGE</span>
+          <span className="ds-mono text-ink-soft">TICKFLOW / DAYLIGHT STAGE</span>
           <span className="ds-mono text-accent">ADMIT ONE</span>
         </div>
         <div>

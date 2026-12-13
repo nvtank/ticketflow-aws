@@ -4,14 +4,19 @@ import { useMemo, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { gsap, Flip, registerGsapPlugins } from '@/lib/gsap';
 import { prefersReducedMotion } from '@/lib/motion';
-import { SCHEDULE_SHOWS } from '@/data/stage-catalog';
+import { useQuery } from '@tanstack/react-query';
+import { apiGet, eventListSchema } from '@/lib/api-client';
 import { useSectionTheme } from '@/hooks/useSectionTheme';
 import { SplitReveal } from '@/components/ui/SplitReveal';
 import { StageLink } from '@/components/nav/TicketTransition';
 import { formatCurrency, cn } from '@/lib/utils';
 
-const MONTHS = ['Tất cả', 'Tháng 12', 'Tháng 01', 'Tháng 02'];
-const CITIES = ['Tất cả', 'Hà Nội', 'TP. Hồ Chí Minh', 'Đà Nẵng', 'Đà Lạt'];
+const showDate = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Ho_Chi_Minh',
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+});
 
 export function Schedule() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -26,17 +31,50 @@ export function Schedule() {
     navTheme: 'light',
   });
 
-  const filtered = useMemo(
+  const [limit, setLimit] = useState(8);
+  const concerts = useQuery({
+    queryKey: ['events', 'concert-schedule'],
+    queryFn: ({ signal }) =>
+      apiGet('/events?category=MUSIC&pageSize=50&sort=date', eventListSchema, {
+        signal,
+        anonymous: true,
+      }),
+    staleTime: 60000,
+  });
+  const rows = useMemo(
     () =>
-      SCHEDULE_SHOWS.filter(
-        (row) =>
-          (selectedMonth === 'Tất cả' || row.month === selectedMonth) &&
-          (selectedCity === 'Tất cả' || row.city === selectedCity),
-      ),
-    [selectedMonth, selectedCity],
+      (concerts.data?.items ?? []).map((event) => {
+        const [day, month, year] = showDate.format(new Date(event.startsAt)).split('/');
+        return {
+          id: event.id,
+          slug: event.slug,
+          date: `${day}.${month}`,
+          month: `Tháng ${month}/${year}`,
+          title: event.title,
+          city: event.city,
+          venue: event.venueName,
+          priceVnd: event.minPriceVnd,
+          status: event.slug.startsWith('demo-')
+            ? 'VÉ DEMO'
+            : event.availableSeats === 0
+              ? 'HẾT VÉ'
+              : event.availableSeats <= 30
+                ? 'SẮP CHÁY VÉ'
+                : 'MỞ BÁN',
+        };
+      }),
+    [concerts.data],
+  );
+  const months = ['Tất cả', ...new Set(rows.map((row) => row.month))];
+  const cities = ['Tất cả', ...new Set(rows.map((row) => row.city))];
+  const filtered = rows.filter(
+    (row) =>
+      (selectedMonth === 'Tất cả' || row.month === selectedMonth) &&
+      (selectedCity === 'Tất cả' || row.city === selectedCity),
   );
 
   const animateFilter = (applyChange: () => void) => {
+    setLimit(8);
     registerGsapPlugins();
     if (!boardRef.current || prefersReducedMotion()) {
       applyChange();
@@ -68,7 +106,7 @@ export function Schedule() {
       <div className="stage-container">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow">SEC.06 · BẢNG GIỜ SÂN KHẤU</p>
+            <p className="eyebrow">SEC.06 · LỊCH CONCERT</p>
             <SplitReveal
               as="h2"
               text="Lịch Diễn Toàn Quốc"
@@ -78,8 +116,12 @@ export function Schedule() {
 
           {/* Month & City Filters animated via GSAP Flip */}
           <div className="flex flex-wrap gap-4">
-            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc theo tháng">
-              {MONTHS.map((m) => (
+            <div
+              className="flex flex-wrap items-center gap-1.5"
+              role="group"
+              aria-label="Lọc theo tháng"
+            >
+              {months.map((m) => (
                 <button
                   key={m}
                   type="button"
@@ -96,8 +138,12 @@ export function Schedule() {
                 </button>
               ))}
             </div>
-            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc theo thành phố">
-              {CITIES.map((c) => (
+            <div
+              className="flex flex-wrap items-center gap-1.5"
+              role="group"
+              aria-label="Lọc theo thành phố"
+            >
+              {cities.map((c) => (
                 <button
                   key={c}
                   type="button"
@@ -131,15 +177,23 @@ export function Schedule() {
           <div ref={boardRef} className="divide-y divide-paper/10">
             {filtered.length === 0 ? (
               <div className="px-6 py-12 text-center font-mono text-sm text-paper/70">
-                CHƯA CÓ LỊCH DIỄN PHÙ HỢP BỘ LỌC NÀY — CHỌN &ldquo;TẤT CẢ&rdquo; ĐỂ XEM TOÀN BỘ.
+                {concerts.isPending ? (
+                  'Đang tải lịch diễn…'
+                ) : concerts.isError ? (
+                  <button type="button" onClick={() => concerts.refetch()}>
+                    Tải lại lịch diễn
+                  </button>
+                ) : (
+                  'Không có lịch diễn phù hợp với bộ lọc.'
+                )}
               </div>
             ) : (
-              filtered.map((row) => {
+              filtered.slice(0, limit).map((row) => {
                 const flipped = hoveredRow === row.id;
                 return (
                   <StageLink
                     key={row.id}
-                    href="/events"
+                    href={`/events/${row.slug}`}
                     data-flap-row
                     data-flip-id={row.id}
                     data-cursor="buy"
@@ -201,6 +255,11 @@ export function Schedule() {
             )}
           </div>
         </div>
+        {filtered.length > limit && (
+          <button type="button" className="mt-6 text-link" onClick={() => setLimit(limit + 8)}>
+            Xem thêm lịch diễn ({filtered.length - limit})
+          </button>
+        )}
       </div>
     </section>
   );

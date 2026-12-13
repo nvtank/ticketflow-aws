@@ -8,7 +8,9 @@ import { useAuthState } from '@/stores/auth';
 import { refreshSession } from '@/lib/auth-session';
 export function useAttendance(eventId: string) {
   const cache = useQueryClient();
+  const role = useAuthState((state) => state.user?.role);
   useEffect(() => {
+    if (role !== 'STAFF') return;
     let disposed = false,
       refreshing = false;
     const socket: Socket<RealtimeServerEvents, RealtimeClientEvents> = io(
@@ -53,5 +55,5 @@ export function useAttendance(eventId: string) {
       socket.removeAllListeners();
       socket.disconnect();
     };
-  }, [eventId, cache]);
+  }, [eventId, cache, role]);
 }

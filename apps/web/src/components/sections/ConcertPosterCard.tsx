@@ -45,7 +45,10 @@ export function ConcertPosterCard({
     ? date.toLocaleDateString('vi-VN', { month: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' })
     : '12';
 
+  const album = item.coverSrc.startsWith('/catalog/concerts/');
+  const isDemo = album || item.slug.startsWith('demo-');
   const isExternal = /^https?:\/\//.test(item.coverSrc);
+  const useBlur = !album && !isExternal && Boolean(item.blurDataURL);
   const targetHref = item.href ?? `/events/${item.slug}`;
 
   const captureFlipSource = () => {
@@ -92,17 +95,23 @@ export function ConcertPosterCard({
           data-cursor-image
           className="relative aspect-[3/4] w-full overflow-hidden bg-paper-3"
         >
-          <div ref={mediaRef} className="size-full scale-[1.06] transition-transform duration-700">
+          <div
+            ref={mediaRef}
+            className="relative size-full scale-[1.06] transition-transform duration-700"
+          >
             <Image
               src={item.coverSrc}
               alt={`Poster concert ${item.title}`}
               fill
               unoptimized={isExternal}
               loading="lazy"
-              placeholder={!isExternal && item.blurDataURL ? 'blur' : 'empty'}
-              blurDataURL={!isExternal ? item.blurDataURL : undefined}
+              placeholder={useBlur ? 'blur' : 'empty'}
+              blurDataURL={useBlur ? item.blurDataURL : undefined}
               sizes="(max-width: 768px) 82vw, (max-width: 1200px) 42vw, 340px"
-              className="object-cover object-[50%_22%] transition-transform duration-700 motion-safe:group-hover:scale-105"
+              className={cn(
+                'transition-transform duration-700 motion-safe:group-hover:scale-105',
+                album ? 'object-contain bg-ink' : 'object-cover object-[50%_22%]',
+              )}
             />
           </div>
 
@@ -121,7 +130,7 @@ export function ConcertPosterCard({
                 color: '#121110',
               }}
             >
-              {item.statusTag || (item.availableSeats ? 'CÒN VÉ' : 'HẾT VÉ')}
+              {isDemo ? 'VÉ DEMO' : item.statusTag || (item.availableSeats ? 'CÒN VÉ' : 'HẾT VÉ')}
             </span>
           </div>
 

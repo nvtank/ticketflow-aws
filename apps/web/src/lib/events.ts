@@ -9,6 +9,7 @@ export const eventStatusSchema = z.enum([
   'REJECTED',
   'CANCELLED',
   'COMPLETED',
+  'POSTPONED',
 ]);
 export const eventDetailSchema = eventListSchema.shape.items.element.extend({
   status: eventStatusSchema,
@@ -139,6 +140,7 @@ export const statusLabel: Record<z.infer<typeof eventStatusSchema>, string> = {
   REJECTED: 'Bị từ chối',
   CANCELLED: 'Đã hủy',
   COMPLETED: 'Đã kết thúc',
+  POSTPONED: 'Tạm hoãn',
 };
 export const categoryLabel: Record<string, string> = {
   MUSIC: 'Âm nhạc',

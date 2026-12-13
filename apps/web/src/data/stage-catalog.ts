@@ -286,9 +286,9 @@ export const STAGE_FAQS = [
   {
     id: 'faq-01',
     code: 'Q.01',
-    question: 'Mỗi concert trên TikFlow có tự tạo thiết kế vé riêng không?',
+    question: 'Mỗi concert trên TickFlow có tự tạo thiết kế vé riêng không?',
     answer:
-      'Có. Ngay khi ban tổ chức khởi tạo concert, TikFlow tự động trích xuất màu ánh sáng chủ đạo từ poster, kết hợp cùng 4 mẫu vé nghệ thuật (Classic Offset, Festival Holo, Swiss Minimal, Poster Cut) để sinh ra tấm vé mang số serial, mã vạch Code-128 và QR định danh riêng cho từng ghế.',
+      'Có. Ngay khi ban tổ chức khởi tạo concert, TickFlow tự động trích xuất màu ánh sáng chủ đạo từ poster, kết hợp cùng 4 mẫu vé nghệ thuật (Classic Offset, Festival Holo, Swiss Minimal, Poster Cut) để sinh ra tấm vé mang số serial, mã vạch Code-128 và QR định danh riêng cho từng ghế.',
   },
   {
     id: 'faq-02',
@@ -302,7 +302,7 @@ export const STAGE_FAQS = [
     code: 'Q.03',
     question: 'Tôi có thể tải tấm vé làm kỷ niệm hoặc thêm vào lịch điện thoại?',
     answer:
-      'Ngay sau khi thanh toán xác nhận, máy in vé số của TikFlow sẽ phát hành vé với con dấu PAID. Bạn có thể tải ảnh vé PNG độ phân giải 2x, xuất file lịch (.ics) hoặc mở bản 3D bất cứ lúc nào trong mục "Vé của tôi".',
+      'Ngay sau khi thanh toán xác nhận, máy in vé số của TickFlow sẽ phát hành vé với con dấu PAID. Bạn có thể tải ảnh vé PNG độ phân giải 2x, xuất file lịch (.ics) hoặc mở bản 3D bất cứ lúc nào trong mục "Vé của tôi".',
   },
   {
     id: 'faq-04',

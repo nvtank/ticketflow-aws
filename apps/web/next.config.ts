@@ -2,6 +2,9 @@ import type { NextConfig } from 'next';
 
 const apiUrl = process.env.API_INTERNAL_URL ?? 'http://localhost:4000';
 const parsedApiUrl = new URL(apiUrl);
+const buildDirectory = process.env.NEXT_BUILD_DIR ?? '.next';
+if (!/^\.next(?:-[a-z0-9-]+)?$/.test(buildDirectory))
+  throw new Error('NEXT_BUILD_DIR must be a local .next directory.');
 if (
   !['http:', 'https:'].includes(parsedApiUrl.protocol) ||
   parsedApiUrl.username ||
@@ -11,7 +14,9 @@ if (
 }
 
 const nextConfig: NextConfig = {
+  distDir: buildDirectory,
   poweredByHeader: false,
+  experimental: { agentUpgrade: 'security' },
   transpilePackages: ['@tixflow/shared'],
   async headers() {
     return ['/login', '/register', '/profile'].map((source) => ({

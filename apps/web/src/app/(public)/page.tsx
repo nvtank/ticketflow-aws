@@ -1,3 +1,4 @@
+import { BoxOffice, SeatViews } from '@/components/sections/BoxOffice';
 import type { Metadata } from 'next';
 import { Hero } from '@/components/sections/Hero';
 import { Marquee } from '@/components/sections/Marquee';
@@ -13,9 +14,9 @@ import { Footer } from '@/components/sections/Footer';
 import { PerforationDivider } from '@/components/ui/PerforationDivider';
 
 export const metadata: Metadata = {
-  title: 'TikFlow — Daylight Stage · Sân Khấu Concert Giữa Ban Ngày',
+  title: 'Khám phá concert và đặt vé',
   description:
-    'Trải nghiệm khám phá và đặt vé concert trên sân khấu ban ngày: chọn ghế thời gian thực, dải ánh sáng WebGL tương tác và tấm vé offset độc bản cho mỗi đêm diễn.',
+    'Khám phá concert, xem góc nhìn từ ghế và đặt vé điện tử cho đêm diễn bạn yêu thích.',
 };
 
 export default function HomePage() {
@@ -23,9 +24,11 @@ export default function HomePage() {
     <div className="relative">
       <Hero />
       <Marquee />
+      <BoxOffice />
       <FeaturedConcerts />
       <PerforationDivider code="CUT.02" label="ĐỘI HÌNH NGHỆ SĨ" />
       <Lineup />
+      <SeatViews />
       <Venue />
       <PerforationDivider code="CUT.05" label="TẤM VÉ OFFSET 3D" />
       <TicketShowcase />

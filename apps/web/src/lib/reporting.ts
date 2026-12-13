@@ -34,6 +34,10 @@ export const admissionSchema = z.object({
     'INVALID',
     'EVENT_UNAVAILABLE',
     'CHECKED_IN',
+    'GATE_UNAVAILABLE',
+    'QR_EXPIRED',
+    'MANUAL_DISABLED',
+    'REFUND_PENDING',
   ]),
   message: z.string(),
   ticket: z

@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Wordmark } from '@/components/layout/brand';
+
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
@@ -10,8 +12,7 @@ import { useGSAP } from '@gsap/react';
 import { gsap, registerGsapPlugins } from '@/lib/gsap';
 import { dur, ease, prefersReducedMotion } from '@/lib/motion';
 import { scrollToTarget, stageTelemetry, useStageStore } from '@/lib/lenis';
-import { useAuthState } from '@/stores/auth';
-import { roleHome } from '@/lib/auth-session';
+import { usePublicNavigation } from './usePublicNavigation';
 import { apiGet } from '@/lib/api-client';
 import { RollText } from '@/components/ui/RollText';
 import { SectionIndicator } from './SectionIndicator';
@@ -26,13 +27,6 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
-
-const NAV_LINKS = [
-  { href: '/events', label: 'Concert', homeHash: '#featured-concerts' },
-  { href: '/artists', label: 'Nghệ sĩ', homeHash: '#lineup' },
-  { href: '/organizer/events/new', label: 'Tạo vé', homeHash: '#ticket-showcase' },
-  { href: '/guide', label: 'Hướng dẫn', homeHash: '#schedule' },
-];
 
 const ticketCountSchema = z.object({
   pagination: z.object({ total: z.number().int().nonnegative() }),
@@ -94,12 +88,13 @@ export function flyMiniTicketToNav(sourceEl: HTMLElement | null) {
 
 export function Navbar() {
   const pathname = usePathname();
-  const user = useAuthState((s) => s.user);
+  const { user, account, tickets, links } = usePublicNavigation();
   const navTheme = useStageStore((s) => s.navTheme);
   const ticketCount = useStageStore((s) => s.ticketCount);
   const menuOpen = useStageStore((s) => s.menuOpen);
   const setMenuOpen = useStageStore((s) => s.setMenuOpen);
 
+  const closeMenu = useCallback(() => setMenuOpen(false), [setMenuOpen]);
   const [compact, setCompact] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -113,15 +108,13 @@ export function Navbar() {
   const myTicketsQuery = useQuery({
     queryKey: ['tickets', 'nav-count', user?.id],
     queryFn: () => apiGet('/tickets/me?page=1&pageSize=1', ticketCountSchema),
-    enabled: user?.role === 'CUSTOMER',
+    enabled: !!tickets,
     staleTime: 60_000,
     retry: false,
   });
 
   useEffect(() => {
-    if (typeof myTicketsQuery.data?.pagination.total === 'number') {
-      useStageStore.getState().setTicketCount(myTicketsQuery.data.pagination.total);
-    }
+    useStageStore.getState().setTicketCount(myTicketsQuery.data?.pagination.total ?? 0);
   }, [myTicketsQuery.data?.pagination.total]);
 
   // Continuous perforation tear progress & scroll-direction pill collapse
@@ -203,38 +196,28 @@ export function Navbar() {
               href="/"
               id="ds-nav-logo"
               data-cursor="magnet"
-              aria-label="TikFlow — Trang chủ"
+              aria-label="TickFlow — Trang chủ"
               className="group inline-flex shrink-0 items-center gap-2.5 text-current no-underline"
             >
-              <span className="inline-flex size-8 items-center justify-center rounded-[7px] bg-accent font-mono text-[11px] font-bold tracking-wider text-white transition-transform duration-300 group-hover:-rotate-6">
-                TF
-              </span>
-              <span className="flex flex-col leading-none">
-                <span className="font-display text-[21px] font-bold tracking-[-0.04em]">
-                  TikFlow<sup className="ml-0.5 font-mono text-[9px] font-semibold">®</sup>
-                </span>
-                <span className="hidden font-mono text-[8px] tracking-[0.18em] opacity-65 sm:block">
-                  DAYLIGHT STAGE
-                </span>
-              </span>
+              <Wordmark />
             </StageLink>
 
             {/* Vertical perforation separating brand from navigation */}
             <span
               aria-hidden="true"
-              className="ds-perf-rule-v hidden h-8 md:block"
+              className="ds-perf-rule-v hidden h-8 min-[1431px]:block"
             />
 
-            <SectionIndicator />
+            <SectionIndicator className="max-[1430px]:!hidden" />
           </div>
 
           {/* Center navigation links (hidden cleanly when collapsed to compact pill) */}
           {!compact && (
             <nav
               aria-label="Điều hướng chính"
-              className="hidden items-center gap-1 md:flex"
+              className="hidden items-center gap-1 xl:flex"
             >
-              {NAV_LINKS.map((link) => {
+              {links.map((link) => {
                 const active = isActive(link.href);
                 const handleHashClick = (e: React.MouseEvent) => {
                   if (pathname === '/' && link.homeHash && e.metaKey === false && e.ctrlKey === false) {
@@ -356,31 +339,33 @@ export function Navbar() {
                 </Dialog>
 
                 {/* Ticket-stub button: "Vé của tôi" with live badge */}
-                <StageLink
-                  id="ds-nav-my-tickets"
-                  href="/my-tickets"
-                  data-cursor="buy"
-                  data-cursor-label="VÉ"
-                  className="ds-stub-shape hidden h-10 items-center gap-2 bg-accent px-4 font-mono text-[11px] font-bold tracking-[0.1em] text-white uppercase no-underline transition-colors hover:bg-ink hover:text-paper sm:inline-flex"
-                >
-                  <Ticket className="size-3.5" />
-                  <span>Vé của tôi</span>
-                  <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-highlight px-1.5 py-0.5 text-[10px] font-extrabold text-ink">
-                    {ticketCount}
-                  </span>
-                </StageLink>
+                {tickets && (
+                  <StageLink
+                    id="ds-nav-my-tickets"
+                    href={tickets.href}
+                    data-cursor="buy"
+                    data-cursor-label="VÉ"
+                    className="ds-stub-shape hidden h-10 items-center gap-2 bg-accent px-4 font-mono text-[11px] font-bold tracking-[0.1em] text-white uppercase no-underline transition-colors hover:bg-ink hover:text-paper sm:inline-flex"
+                  >
+                    <Ticket className="size-3.5" />
+                    <span>{tickets.label}</span>
+                    <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-highlight px-1.5 py-0.5 text-[10px] font-extrabold text-ink">
+                      {ticketCount}
+                    </span>
+                  </StageLink>
+                )}
 
                 <StageLink
-                  href={user ? roleHome(user.role) : '/login'}
+                  href={account.href}
                   data-cursor="magnet"
                   className={cn(
-                    'hidden h-10 items-center gap-1 rounded-lg border px-3.5 font-mono text-[11px] font-semibold tracking-[0.08em] uppercase no-underline transition-colors xl:inline-flex',
+                    'hidden h-10 items-center gap-1 rounded-lg border px-3.5 font-mono text-[11px] font-semibold tracking-[0.08em] uppercase no-underline transition-colors md:inline-flex',
                     darkSurface
                       ? 'border-paper/25 text-paper hover:bg-paper hover:text-ink'
                       : 'border-ink/20 bg-paper-2 text-ink hover:bg-highlight',
                   )}
                 >
-                  {user ? 'Tài khoản' : 'Đăng nhập'}
+                  {account.label}
                   <ArrowUpRight className="size-3.5" />
                 </StageLink>
               </>
@@ -434,7 +419,7 @@ export function Navbar() {
         </div>
       </header>
 
-      <MenuOverlay open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <MenuOverlay open={menuOpen} onClose={closeMenu} />
     </>
   );
 }

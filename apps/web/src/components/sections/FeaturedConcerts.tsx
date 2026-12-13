@@ -7,8 +7,9 @@ import { useGSAP } from '@gsap/react';
 import { gsap, Draggable, ScrollTrigger, registerGsapPlugins } from '@/lib/gsap';
 import { prefersReducedMotion } from '@/lib/motion';
 import { apiGet, eventListSchema } from '@/lib/api-client';
+import { categoryLabel } from '@/lib/events';
 import { SHOWCASE_CONCERTS } from '@/data/stage-catalog';
-import { getConcertPortrait } from '@/lib/images';
+import { STAGE_IMAGES } from '@/lib/images';
 import { resolveConcertAccent } from '@/lib/colors';
 import { useSectionTheme } from '@/hooks/useSectionTheme';
 import { SplitReveal } from '@/components/ui/SplitReveal';
@@ -32,7 +33,10 @@ export function FeaturedConcerts() {
   const eventsQuery = useQuery({
     queryKey: ['events', 'home-featured'],
     queryFn: ({ signal }) =>
-      apiGet('/events?pageSize=6&sort=date', eventListSchema, { signal, anonymous: true }),
+      apiGet('/events?pageSize=6&sort=date&category=MUSIC', eventListSchema, {
+        signal,
+        anonymous: true,
+      }),
     retry: false,
     staleTime: 30_000,
   });
@@ -40,12 +44,12 @@ export function FeaturedConcerts() {
   const cards = useMemo<ConcertPosterCardData[]>(() => {
     const liveItems = eventsQuery.data?.items ?? [];
     const mappedLive: ConcertPosterCardData[] = liveItems.map((ev, i) => {
-      const portrait = getConcertPortrait(ev.slug, i);
+      const portrait = STAGE_IMAGES.featuredConcerts[i % STAGE_IMAGES.featuredConcerts.length]!;
       return {
         id: ev.id,
         slug: ev.slug,
         title: ev.title,
-        subtitle: ev.category,
+        subtitle: categoryLabel[ev.category] ?? ev.category,
         city: ev.city,
         venueName: ev.venueName,
         startsAt: ev.startsAt,
@@ -57,7 +61,10 @@ export function FeaturedConcerts() {
             : ev.availableSeats <= 30
               ? 'SẮP CHÁY VÉ'
               : 'ĐANG MỞ BÁN',
-        coverSrc: ev.coverUrl || portrait.src,
+        coverSrc:
+          ev.coverUrl && !liveItems.slice(0, i).some((other) => other.coverUrl === ev.coverUrl)
+            ? ev.coverUrl
+            : portrait.src,
         blurDataURL: portrait.blurDataURL,
         posterMeta: portrait,
         accentColor: resolveConcertAccent({
@@ -73,7 +80,7 @@ export function FeaturedConcerts() {
 
     const liveSlugs = new Set(mappedLive.map((m) => m.slug));
     const fallbackFill: ConcertPosterCardData[] = SHOWCASE_CONCERTS.filter(
-      (c) => !liveSlugs.has(c.slug),
+      (c) => !liveSlugs.has(c.slug) && !mappedLive.some((item) => item.coverSrc === c.poster.src),
     ).map((c) => ({
       id: c.id,
       slug: c.slug,
@@ -84,7 +91,7 @@ export function FeaturedConcerts() {
       startsAt: c.startsAt,
       minPriceVnd: c.minPriceVnd,
       availableSeats: c.availableSeats,
-      statusTag: c.statusTag,
+      statusTag: 'MINH HỌA',
       coverSrc: c.poster.src,
       blurDataURL: c.poster.blurDataURL,
       posterMeta: c.poster,
@@ -155,10 +162,7 @@ export function FeaturedConcerts() {
       id="featured-concerts"
       className="relative z-10 overflow-hidden bg-paper py-16 lg:py-0"
     >
-      <div
-        ref={pinWrapRef}
-        className="flex flex-col justify-center lg:min-h-[100svh] lg:py-20"
-      >
+      <div ref={pinWrapRef} className="flex flex-col justify-center lg:min-h-[100svh] lg:py-20">
         <div className="stage-container mb-8 flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="eyebrow">SEC.02 · CONCERT NỔI BẬT</p>

@@ -81,6 +81,11 @@ export function OrganizerEventManager({ id }: { id: string }) {
           </Button>
         )}
       </div>
+      <Button asChild variant="outline">
+        <Link href={`/organizer/events/${id}/operations`}>
+          Vận hành: cổng, khách tham dự & hoàn tiền
+        </Link>
+      </Button>
       {event.rejectionReason && (
         <p className="rounded-xl border border-danger/30 bg-danger/10 p-4 text-sm text-danger">
           Lý do từ chối: {event.rejectionReason}

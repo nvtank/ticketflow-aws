@@ -14,11 +14,16 @@ import {
   type TicketTemplateId,
 } from '@/components/ticket/ticketTemplates';
 import { Ticket3DView } from '@/three/Ticket3D/Ticket3DView';
+import { usePublicNavigation } from '@/components/nav/usePublicNavigation';
 import { StageLink } from '@/components/nav/TicketTransition';
+import { useSeatPreview } from './seat-preview';
 import { cn } from '@/lib/utils';
 
 export function TicketShowcase() {
+  const { create } = usePublicNavigation();
   const sectionRef = useRef<HTMLElement>(null);
+  const sampleSeat = useSeatPreview((s) => s.zone);
+  const [title, setTitle] = useState('');
   const [template, setTemplate] = useState<TicketTemplateId>('classic-offset');
   const [accent, setAccent] = useState<string>('#FF4A1C');
   const [mode, setMode] = useState<'3d' | 'interactive'>('interactive');
@@ -36,7 +41,7 @@ export function TicketShowcase() {
   const sampleConcert: ConcertTicketConcert = {
     id: 'ds-showcase-2026',
     slug: 'anh-sang-ban-ngay-ha-noi',
-    title: 'Ánh Sáng Ban Ngày Live',
+    title: title.trim() || 'Ánh Sáng Ban Ngày Live',
     artist: 'Soobin Hoàng Sơn · Vũ Cát Tường',
     category: 'MUSIC',
     startsAt: '2026-12-12T19:30:00+07:00',
@@ -45,15 +50,6 @@ export function TicketShowcase() {
     address: 'Đường Trần Hữu Dực, Nam Từ Liêm, Hà Nội',
     coverUrl: artwork.src,
     accentColor: accent,
-  };
-
-  const sampleSeat = {
-    section: 'VIP FLOOR',
-    row: 'A',
-    seatCode: 'A17',
-    gate: 'CỔNG 02',
-    tier: 'COLLECTOR',
-    priceVnd: 1650000,
   };
 
   const handleAccentSelect = (hex: string) => {
@@ -83,9 +79,7 @@ export function TicketShowcase() {
               onClick={() => setMode('interactive')}
               className={cn(
                 'inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3.5 font-mono text-[11px] font-semibold uppercase transition-colors',
-                mode === 'interactive'
-                  ? 'bg-ink text-paper'
-                  : 'text-ink-soft hover:text-ink',
+                mode === 'interactive' ? 'bg-ink text-paper' : 'text-ink-soft hover:text-ink',
               )}
             >
               <Layers className="size-3.5" /> Vé tương tác (Xé / Lật)
@@ -106,6 +100,21 @@ export function TicketShowcase() {
         <div className="stage-grid-12 items-start">
           {/* Left 7 cols: Live 3D WebGL Ticket OR Interactive Tactile ConcertTicket */}
           <div className="col-span-12 lg:col-span-7">
+            <div className="mb-4 flex flex-wrap items-center gap-3">
+              <label className="flex min-w-0 flex-1 flex-col gap-2 text-sm font-semibold">
+                Tên concert trên vé mẫu
+                <input
+                  className="w-full min-w-0 rounded-lg border border-ink/25 bg-paper-2 px-4 py-3 text-base"
+                  value={title}
+                  maxLength={36}
+                  placeholder="Ánh Sáng Ban Ngày Live"
+                  onChange={(e) => setTitle(e.target.value)}
+                />
+              </label>
+              <a href="#seat-views" className="self-end py-3 text-sm underline">
+                Đổi ghế {sampleSeat.seatCode}
+              </a>
+            </div>
             <div className="relative rounded-[20px] border border-dashed border-ink/25 bg-paper-2/70 p-4 sm:p-8">
               <div className="mb-4 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
                 <span>
@@ -181,7 +190,9 @@ export function TicketShowcase() {
                     onClick={() => handleAccentSelect(hex)}
                     className={cn(
                       'size-10 rounded-full border-2 transition-transform hover:scale-110',
-                      accent === hex ? 'scale-110 border-ink ring-2 ring-highlight' : 'border-paper',
+                      accent === hex
+                        ? 'scale-110 border-ink ring-2 ring-highlight'
+                        : 'border-paper',
                     )}
                     style={{ backgroundColor: hex }}
                   />
@@ -211,12 +222,12 @@ export function TicketShowcase() {
             </div>
 
             <StageLink
-              href="/organizer/events/new"
+              href={create?.href ?? '/events'}
               data-cursor="buy"
-              data-cursor-label="TẠO VÉ"
+              data-cursor-label={create ? 'TẠO VÉ' : 'TÌM VÉ'}
               className="ds-stub-shape flex w-full items-center justify-between bg-ink px-6 py-4 font-mono text-xs font-bold tracking-[0.12em] text-paper uppercase no-underline transition-colors hover:bg-accent hover:text-white"
             >
-              <span>Tạo concert & thiết kế vé riêng ngay</span>
+              <span>{create ? 'Tạo concert và thiết kế vé riêng' : 'Khám phá concert'}</span>
               <ArrowUpRight className="size-4" />
             </StageLink>
           </div>

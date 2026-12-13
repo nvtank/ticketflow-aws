@@ -63,7 +63,7 @@ export function EditorialHero({
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
           <span className="ds-mono absolute bottom-4 left-4 rounded-md bg-paper/92 px-3 py-1 text-ink">
-            TIKFLOW / DAYLIGHT STAGE
+            TICKFLOW / DAYLIGHT STAGE
           </span>
         </Reveal>
       </div>

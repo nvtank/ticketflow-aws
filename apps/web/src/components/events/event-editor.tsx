@@ -72,7 +72,8 @@ export function EventEditor({ event }: { event?: EventDetail }) {
           endsAt: vnInput(event.endsAt),
           salesStartAt: vnInput(event.salesStartAt),
           salesEndAt: vnInput(event.salesEndAt),
-          coverUrl: event.coverUrl ?? '',
+          coverUrl: event.coverUrl?.startsWith('/catalog/') && typeof window !== 'undefined'
+            ? new URL(event.coverUrl,window.location.origin).href : event.coverUrl ?? '',
           galleryUrls: event.galleryUrls.join('\n'),
           ticketPolicy: event.ticketPolicy,
           maxTicketsPerOrder: event.maxTicketsPerOrder,

@@ -7,6 +7,10 @@ export const admissionMessages: Record<AdmissionOutcome, string> = {
   INVALID: 'Mã vé không hợp lệ.',
   EVENT_UNAVAILABLE: 'Sự kiện hiện không cho phép check-in.',
   CHECKED_IN: 'Check-in thành công.',
+  GATE_UNAVAILABLE: 'Cổng bị đóng, chưa chọn cổng hoặc không được phép vào khu vực này.',
+  QR_EXPIRED: 'QR đã hết hạn hoặc đã được cấp lại. Vui lòng mở vé mới nhất.',
+  MANUAL_DISABLED: 'Sự kiện yêu cầu QR động. Nhập mã thủ công không được phép.',
+  REFUND_PENDING: 'Vé đang trong quy trình hoàn tiền và tạm ngừng check-in.',
 };
 export function admissionOutcome(
   ticket: { eventId: string; status: string } | null,

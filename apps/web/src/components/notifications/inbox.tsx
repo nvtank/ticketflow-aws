@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { AccountNavigation } from '@/components/layout/account-navigation';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -17,6 +18,7 @@ const inboxSchema = z.object({
       id: z.uuid(),
       title: z.string(),
       message: z.string(),
+      href: z.string().nullable().optional(),
       readAt: z.string().nullable(),
       createdAt: z.string(),
     }),
@@ -66,6 +68,11 @@ function Inbox() {
                 {item.title}
               </h2>
               <p className="whitespace-pre-wrap text-sm">{item.message}</p>
+              {item.href && /^\/(?!\/)/.test(item.href) && (
+                <Link className="inline-block text-sm text-primary" href={item.href}>
+                  Xem chi tiết →
+                </Link>
+              )}
               <p className="text-xs text-muted-foreground">{dateTime(item.createdAt)}</p>
               {!item.readAt && (
                 <Button

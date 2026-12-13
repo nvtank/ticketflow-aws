@@ -253,8 +253,8 @@ ngày Việt Nam và tồn kho/check-in thực. `/admin` có KPI, users/organiza
 và `/admin/monitoring`. Khóa tài khoản thu hồi session; ADMIN không bị khóa qua UI.
 
 Kiểm thử: `pnpm test:e2e:checkin`. QR decoder đã kiểm tra bằng ảnh render thật;
-chưa kiểm tra camera vật lý trên điện thoại. Không có giới hạn giờ mở cổng tự động
-ở phase này: STAFF được phân công có thể check-in sự kiện PUBLISHED để demo local.
+chưa kiểm tra camera vật lý trên điện thoại. Bản mở rộng vận hành bên dưới bổ sung
+giờ mở/đóng cổng, phân cổng, QR động và camera liên tục.
 
 ### Phase 7 — Phòng chờ và kiểm thử cuối
 
@@ -351,3 +351,19 @@ Xem [phạm vi tối ưu](docs/home-performance.md).
 ### Thiết kế sơ đồ chỗ ngồi
 
 Trang quản lý sự kiện có **Venue Studio** để kéo thả dãy ghế và sân khấu, chia zone, đặt giá VND từng zone, xoay/nhân bản dãy và khóa ghế không mở bán. Sơ đồ lưu vào database và được dùng trực tiếp khi khách chọn ghế. Xem [hướng dẫn sử dụng và kiểm thử](docs/seating-designer.md). Sau khi cập nhật code, chạy `pnpm db:migrate` rồi khởi động lại API.
+
+### Vận hành vé và sự kiện
+
+Đã bổ sung quản lý nhiều cổng/giờ check-in, camera quét liên tục, danh sách khách và
+hỗ trợ tại cổng có ghi lý do; quy trình hoàn đơn/hoàn tiền chuyển dư, hoãn/đổi lịch/
+hủy sự kiện; email giao dịch/nhắc lịch, chuyển vé, báo cáo CSV, QR động và cấp lại mã.
+ADMIN và organizer có đường quét QR ngay trong trang vận hành sự kiện; STAFF tuân
+thủ phân công. Chạy `pnpm db:migrate` trước khi khởi động bản mới.
+
+Truy cập `/organizer/operations` hoặc `/admin/operations`; khách quản lý chuyển vé
+tại `/my-tickets/transfers` và hoàn tiền tại `/refunds`. Email cần cấu hình provider;
+mặc định chỉ xếp hàng, hộp thông báo vẫn hoạt động. Ghi nhận đã hoàn tiền cần ADMIN
+xác nhận chứng từ thực tế, không tự chuyển khoản.
+
+Xem [hướng dẫn, API, cấu hình và kiểm thử](docs/ticket-operations.md).
+Suite trình duyệt: `pnpm test:e2e:operations`.

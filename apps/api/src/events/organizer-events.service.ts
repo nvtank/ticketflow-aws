@@ -84,6 +84,7 @@ export class OrganizerEventsService {
       await tx.ticketType.deleteMany({ where: { eventId: id } });
       await tx.eventStaffAssignment.deleteMany({ where: { eventId: id } });
       await auditEvent(tx, id, userId, 'EVENT_DRAFT_DELETED', { title: event.title });
+      await tx.eventGate.deleteMany({ where: { eventId: id } });
       await tx.event.delete({ where: { id } });
     });
   }

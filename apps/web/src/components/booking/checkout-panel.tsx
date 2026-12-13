@@ -1,4 +1,5 @@
 'use client';
+import { Refunds } from '@/components/operations/refunds';
 import { useState, useCallback } from 'react';
 import Link from 'next/link';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -126,6 +127,9 @@ function CheckoutOrder({ id }: { id: string }) {
             <Link href={`/events/${order.event.slug}/booking`}>Quay lại chọn ghế</Link>
           </Button>
         </Card>
+      )}
+      {['PAID', 'REFUND_REQUIRED'].includes(order.status) && (
+        <Refunds orderId={order.id} canRequest={order.status === 'PAID' && order.totalVnd > 0} />
       )}
       <Dialog open={confirm} onOpenChange={setConfirm}>
         <DialogContent>
