@@ -9,13 +9,50 @@ import { DatabaseService } from '../database/database.service';
 import { labelSeatBlocks, seatDesignIssues, type SavedSeatLayout } from '@tixflow/shared';
 import { Prisma } from '../generated/prisma/client';
 import type { SeatDesignDto } from './seat-design.dto';
-import type { GridDto } from './events.dto';
+import type { GridDto, TicketPriceDto } from './events.dto';
 import { assertEditable, rowLabel, validateSections } from './event-policy';
 import { auditEvent, eventInclude, eventView, lockEvent, requireMember } from './event-record';
 
 @Injectable()
 export class SeatManagementService {
   constructor(@Inject(DatabaseService) private readonly db: DatabaseService) {}
+  async changePrice(id: string, typeId: string, userId: string, input: TicketPriceDto) {
+    return this.db.$transaction(async (tx) => {
+      const event = await lockEvent(tx, id);
+      await requireMember(tx, event.organizationId, userId);
+      assertEditable(event.status);
+      const sections = event.sections.filter((s) => s.ticketTypeId === typeId);
+      const ticket = sections[0]?.ticketType;
+      if (!ticket) throw new NotFoundException('Không tìm thấy hạng vé trong sự kiện.');
+      if (ticket.priceVnd !== input.previousPriceVnd)
+        throw new ConflictException('Giá đã thay đổi. Hãy kiểm tra lại.');
+      if (
+        (await tx.order.count({ where: { eventId: id } })) ||
+        (await tx.seatHold.count({ where: { eventId: id } }))
+      )
+        throw new ConflictException('Không thể đổi giá sau khi đã có giao dịch hoặc giữ ghế.');
+      await tx.ticketType.update({ where: { id: typeId }, data: { priceVnd: input.priceVnd } });
+      const layout = event.seatMapLayout as unknown as SavedSeatLayout | null;
+      if (layout)
+        for (const zone of layout.zones)
+          if (sections.some((s) => s.id === zone.id)) zone.priceVnd = input.priceVnd;
+      await tx.event.update({
+        where: { id },
+        data: {
+          inventoryRevision: { increment: 1 },
+          ...(layout
+            ? { seatMapLayout: JSON.parse(JSON.stringify(layout)) as Prisma.InputJsonObject }
+            : {}),
+        },
+      });
+      await auditEvent(tx, id, userId, 'EVENT_TICKET_PRICE_CHANGED', {
+        typeId,
+        priceVnd: input.priceVnd,
+        previousPriceVnd: ticket.priceVnd,
+      });
+      return { priceVnd: input.priceVnd };
+    });
+  }
   async generate(id: string, userId: string, input: GridDto) {
     validateSections(input.sections);
     return this.db.$transaction(async (tx) => {

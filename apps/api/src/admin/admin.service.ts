@@ -1,3 +1,4 @@
+import { orderTrend, salesSeries } from '../analytics/dashboard-trends';
 import { ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service';
 import type { Prisma } from '../generated/prisma/client';
@@ -55,8 +56,16 @@ export class AdminService {
               order: { refunds: { none: { kind: 'PAYMENT_EXCEPTION' } } },
             },
           });
+        const eventGroups = await tx.event.groupBy({ by: ['status'], _count: { _all: true } });
+        const orderGroups = await tx.order.groupBy({ by: ['status'], _count: { _all: true } });
+        const userGroups = await tx.user.groupBy({ by: ['role'], _count: { _all: true } });
+        const organizationGroups = await tx.organization.groupBy({
+          by: ['status'],
+          _count: { _all: true },
+        });
         const refundRequired = pendingRefunds + legacyRefunds;
         return {
+          trend: salesSeries(await orderTrend(tx, { admin: true })),
           users,
           organizations,
           events,
@@ -67,6 +76,13 @@ export class AdminService {
           tickets,
           checkIns,
           refundRequired,
+          eventsByStatus: eventGroups.map((row) => ({ key: row.status, count: row._count._all })),
+          ordersByStatus: orderGroups.map((row) => ({ key: row.status, count: row._count._all })),
+          usersByRole: userGroups.map((row) => ({ key: row.role, count: row._count._all })),
+          organizationsByStatus: organizationGroups.map((row) => ({
+            key: row.status,
+            count: row._count._all,
+          })),
         };
       },
       { isolationLevel: 'RepeatableRead' },
@@ -163,13 +179,20 @@ export class AdminService {
   async review(id: string, actorId: string, input: OrganizationReviewDto) {
     return this.db.$transaction(async (tx) => {
       const updated = await tx.organization.updateMany({
-        where: { id, status: 'PENDING' },
+        where: {
+          id,
+          status: 'PENDING',
+          ...(input.expectedUpdatedAt ? { updatedAt: new Date(input.expectedUpdatedAt) } : {}),
+        },
         data: {
           status: input.decision,
           rejectionReason: input.decision === 'REJECTED' ? input.reason : null,
         },
       });
-      if (!updated.count) throw new ConflictException('Tổ chức không còn ở trạng thái chờ duyệt.');
+      if (!updated.count)
+        throw new ConflictException(
+          'Hồ sơ đã thay đổi hoặc không còn chờ duyệt. Hãy kiểm tra lại tổ chức.',
+        );
       await tx.auditLog.create({
         data: {
           actorId,

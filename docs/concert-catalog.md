@@ -2,7 +2,7 @@
 
 ## Khôi phục từ GitHub
 
-[Bản SQL](../apps/api/prisma/demo-catalog.sql) chứa 34 sự kiện, 55 nghệ sĩ, 9.564 ghế trống, 34 bộ tư liệu và 272 bình luận mẫu. Tệp không chứa tài khoản, phiên đăng nhập, đơn hàng hay thanh toán. Ngày diễn được giữ nguyên theo bản chụp.
+[Bản SQL](../apps/api/prisma/demo-catalog.sql) chứa 46 sự kiện (37 đã công bố, 7 chờ duyệt, 2 bị từ chối), 11 tổ chức, 55 nghệ sĩ, 12.012 ghế trống, 44 bộ tư liệu và 272 bình luận mẫu. Ghế đã bán trong bản riêng được đặt lại thành ghế trống. Tệp không chứa tài khoản, phiên đăng nhập, đơn hàng hay thanh toán. Ngày diễn được giữ nguyên theo bản chụp.
 
 Trỏ `DATABASE_URL` tới PostgreSQL trống, áp dụng các migration rồi nhập bản SQL một lần. Chạy từ thư mục gốc với PowerShell và PostgreSQL client.
 
@@ -16,6 +16,20 @@ psql --dbname="$env:DATABASE_URL" -v ON_ERROR_STOP=1 -f apps/api/prisma/demo-cat
 Đây là dữ liệu mô phỏng dùng để kiểm thử trên máy cá nhân. Tên nghệ sĩ có thật. Lịch, giá, địa điểm, đội hình và sơ đồ ghế được đặt cho bản demo. Ảnh bìa có thể là bìa album, đĩa đơn hoặc bản thu trực tiếp. Không dùng lịch này để mua vé thật.
 
 Ảnh thuộc về các chủ thể được ghi tại nguồn. Kiểm tra quyền sử dụng trước khi công bố.
+
+## Bản sao riêng ngày 17/12/2026
+
+Tệp `apps/api/prisma/tickflow-20261217.sql.gz.enc` chứa dữ liệu 26 bảng ứng dụng, gồm cả 2 bản nháp, tài khoản, phiên đăng nhập, lịch sử trò chuyện và giao dịch. Tệp được nén rồi mã hóa bằng AES-256-GCM. Khóa nằm ngoài Git. Giữ bản sao khóa ở nơi an toàn. Không công bố khóa hoặc đưa dữ liệu đã giải mã vào Git.
+
+Để khôi phục trên máy riêng, cài các dependency, đặt `DATABASE_URL` trỏ tới PostgreSQL local trống và đặt `TICKFLOW_KEY_FILE` trỏ tới tệp khóa nếu không dùng đường dẫn mặc định `~/.tickflow/tickflow-20261217.key`. Chỉ chọn một trong hai bản, không nhập SQL công khai trước khi dùng bản riêng.
+
+```powershell
+node apps/api/prisma/restore-snapshot.mjs
+pnpm --filter @tixflow/api exec prisma migrate deploy
+node apps/api/prisma/restore-snapshot.mjs --restore
+```
+
+Lệnh đầu kiểm tra giải mã và mã băm, không ghi vào database. Bản sao không chứa biến môi trường, API key cấu hình, Redis hoặc tệp ngoài PostgreSQL. Chỉ dùng trong môi trường riêng biệt, tắt gửi email và tích hợp thanh toán thật khi thử nghiệm.
 
 ## Nghệ sĩ
 

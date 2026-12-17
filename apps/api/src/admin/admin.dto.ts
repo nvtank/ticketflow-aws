@@ -1,4 +1,12 @@
-import { IsBoolean, IsIn, IsOptional, IsString, Length, MaxLength } from 'class-validator';
+import {
+  IsBoolean,
+  IsIn,
+  IsISO8601,
+  IsOptional,
+  IsString,
+  Length,
+  MaxLength,
+} from 'class-validator';
 import { PageDto } from '../events/events.dto';
 export class UserQueryDto extends PageDto {
   @IsOptional() @IsString() @MaxLength(100) q?: string;
@@ -14,6 +22,7 @@ export class OrganizationQueryDto extends PageDto {
     'PENDING' | 'APPROVED' | 'REJECTED';
 }
 export class OrganizationReviewDto {
+  @IsOptional() @IsISO8601({ strict: true }) expectedUpdatedAt?: string;
   @IsIn(['APPROVED', 'REJECTED']) decision!: 'APPROVED' | 'REJECTED';
   @IsString() @Length(10, 500) reason!: string;
 }

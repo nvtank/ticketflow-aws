@@ -1,3 +1,4 @@
+import { attendanceTrend } from '../analytics/dashboard-trends';
 import {
   ConflictException,
   ForbiddenException,
@@ -295,7 +296,10 @@ export class CheckInService {
     }
     return { items };
   }
-  async stats(eventId: string, userId: string): Promise<AttendanceStats> {
+  async stats(
+    eventId: string,
+    userId: string,
+  ): Promise<AttendanceStats & { daily: { date: string; count: number }[] }> {
     return this.db.$transaction(
       async (tx) => {
         await this.operator(tx, eventId, userId);
@@ -321,6 +325,7 @@ export class CheckInService {
           remaining: Math.max(0, total - checkedIn),
           cancelled,
           hourly,
+          daily: await attendanceTrend(tx, eventId),
         };
       },
       { isolationLevel: 'RepeatableRead' },

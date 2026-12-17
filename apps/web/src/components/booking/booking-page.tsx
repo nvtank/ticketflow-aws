@@ -106,6 +106,24 @@ function BookingFlow({ event, admissionToken }: { event: EventDetail; admissionT
     structuralSharing: newerBookingSnapshot,
   });
 
+  const imported = useRef(false);
+  useEffect(() => {
+    const data = query.data;
+    if (!data || imported.current) return;
+    imported.current = true;
+    const ids = new URLSearchParams(window.location.search).get('seats')?.split(',');
+    if (!ids || data.activeHold) return;
+    if (
+      ids.length > data.maxTicketsPerOrder ||
+      new Set(ids).size !== ids.length ||
+      !ids.every((id) => data.seats.some((s) => s.id === id && s.status === 'AVAILABLE'))
+    ) {
+      toast.info('Ghế gợi ý đã thay đổi. Vui lòng chọn lại trên sơ đồ.');
+      return;
+    }
+    useBookingSelection.setState({ eventId: event.id, seatIds: ids });
+  }, [event.id, query.data]);
+
   const invalidate = useCallback(async () => {
     await cache.invalidateQueries({ queryKey: ['booking', event.id] });
     await cache.invalidateQueries({ queryKey: ['orders'] });

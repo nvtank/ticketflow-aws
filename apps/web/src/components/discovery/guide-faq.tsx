@@ -37,7 +37,7 @@ const questions = [
   },
   {
     code: 'Q.06',
-    title: 'Ai có thể viết đánh giá trên TikFlow?',
+    title: 'Ai có thể viết đánh giá trên TickFlow?',
     answer:
       'Người đã đăng nhập và có vé đã thanh toán, còn hợp lệ của sự kiện có thể đánh giá trải nghiệm đặt vé. Mỗi người có một đánh giá cho mỗi sự kiện, có thể cập nhật hoặc xóa. Nội dung tập trung vào quá trình đặt và nhận vé, không phải xác nhận đã tham dự một sự kiện chưa diễn ra.',
   },
@@ -45,7 +45,7 @@ const questions = [
     code: 'Q.07',
     title: 'Các sự kiện và nghệ sĩ demo có diễn ra thật không?',
     answer:
-      'TikFlow hiện là dự án chạy local. Sự kiện trong dữ liệu mẫu và nghệ sĩ có nhãn Demo phục vụ kiểm thử và khám phá sản phẩm, không phải lịch biểu diễn hay thông báo bán vé thực tế.',
+      'Các sự kiện và hồ sơ có nhãn Demo là dữ liệu mô phỏng. Vé Demo không dùng để vào cửa tại concert thực tế.',
   },
 ];
 

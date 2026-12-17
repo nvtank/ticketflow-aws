@@ -104,6 +104,13 @@ export class GridDto {
 export class SeatEnabledDto {
   @IsBoolean() enabled!: boolean;
 }
+export class TicketPriceDto {
+  @IsInt() @Min(0) @Max(100000000) priceVnd!: number;
+  @IsInt() @Min(0) @Max(100000000) previousPriceVnd!: number;
+}
+export class ApproveEventDto {
+  @IsOptional() @IsISO8601({ strict: true }) expectedUpdatedAt?: string;
+}
 export class RejectEventDto {
   @IsString() @MinLength(5) @MaxLength(1000) reason!: string;
 }

@@ -4,7 +4,7 @@ import { UserRole } from '@tixflow/shared';
 import { CurrentPrincipal, Roles } from '../auth/auth.decorators';
 import type { Principal } from '../auth/auth.types';
 import { EventReviewService } from './event-review.service';
-import { PageDto, RejectEventDto } from './events.dto';
+import { ApproveEventDto, PageDto, RejectEventDto } from './events.dto';
 @ApiTags('Admin event review')
 @ApiBearerAuth()
 @Roles(UserRole.ADMIN)
@@ -22,11 +22,14 @@ export class AdminEventsController {
   @Get(':id/history') history(@Param('id', ParseUUIDPipe) id: string) {
     return this.review.history(id);
   }
-  @Patch(':id/approve') approve(
+  @Patch(':id/approve')
+  @ApiBody({ type: ApproveEventDto, required: false })
+  approve(
     @Param('id', ParseUUIDPipe) id: string,
     @CurrentPrincipal() p: Principal,
+    @Body() input: ApproveEventDto,
   ) {
-    return this.review.decide(id, p.user.id, true);
+    return this.review.decide(id, p.user.id, true, undefined, input?.expectedUpdatedAt);
   }
   @Patch(':id/reject') @ApiBody({ type: RejectEventDto }) reject(
     @Param('id', ParseUUIDPipe) id: string,

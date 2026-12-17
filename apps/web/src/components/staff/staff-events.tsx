@@ -1,17 +1,29 @@
 'use client';
 import Link from 'next/link';
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { TrendChart } from '@/components/analytics/trend-chart';
 import { apiGet } from '@/lib/api-client';
-import { staffEventsSchema } from '@/lib/reporting';
+import { attendanceSchema, staffEventsSchema } from '@/lib/reporting';
 import { dateTime } from '@/lib/events';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { QueryNotice } from '@/components/events/event-detail';
+import { CountChart } from '@/components/analytics/count-chart';
 import { MetricGrid } from '@/components/analytics/report-widgets';
 export function StaffEvents() {
+  const [selectedId, setSelectedId] = useState('');
   const q = useQuery({
     queryKey: ['staff', 'events'],
     queryFn: () => apiGet('/check-in/events', staffEventsSchema),
+    refetchInterval: 5000,
+  });
+  const event = q.data?.items.find((item) => item.id === selectedId) ?? q.data?.items[0];
+  const stats = useQuery({
+    queryKey: ['staff', 'overview-stats', event?.id],
+    queryFn: ({ signal }) =>
+      apiGet('/check-in/events/' + event!.id + '/stats', attendanceSchema, { signal }),
+    enabled: Boolean(event),
     refetchInterval: 5000,
   });
   return (
@@ -29,6 +41,44 @@ export function StaffEvents() {
               { label: 'Đã check-in', value: q.data.items.reduce((n, e) => n + e.checkedIn, 0) },
             ]}
           />
+          {event && (
+            <section className="space-y-4" aria-label="Tiến độ check-in">
+              <label className="grid max-w-lg gap-2 text-sm font-semibold">
+                Xem số liệu theo sự kiện
+                <select
+                  className="w-full rounded-xl border border-ink/20 bg-paper p-3"
+                  value={event.id}
+                  onChange={(e) => setSelectedId(e.target.value)}
+                >
+                  {q.data.items.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {stats.data ? (
+                <div className="grid gap-4 xl:grid-cols-2">
+                  <TrendChart attendance={stats.data} />
+                  <CountChart
+                    initialView="pie"
+                    title="Trạng thái vé"
+                    data={[
+                      { key: 'Đã check-in', count: stats.data.checkedIn },
+                      { key: 'Chưa check-in', count: stats.data.remaining },
+                      { key: 'Đã hủy', count: stats.data.cancelled },
+                    ]}
+                  />
+                </div>
+              ) : (
+                <QueryNotice
+                  pending={stats.isPending}
+                  error={stats.error}
+                  retry={() => void stats.refetch()}
+                />
+              )}
+            </section>
+          )}
           <div className="grid gap-5 md:grid-cols-2">
             {q.data.items.length ? (
               q.data.items.map((e) => (

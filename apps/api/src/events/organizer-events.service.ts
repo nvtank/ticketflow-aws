@@ -1,3 +1,4 @@
+import { orderTrend, salesSeries } from '../analytics/dashboard-trends';
 import { randomUUID } from 'node:crypto';
 import { ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service';
@@ -116,24 +117,44 @@ export class OrganizerEventsService {
   }
   async overview(userId: string) {
     const scope = { organization: { members: { some: { userId } } } };
-    const [totalEvents, sellingEvents, orders, totalSeats, soldSeats] = await this.db.$transaction([
-      this.db.event.count({ where: scope }),
-      this.db.event.count({
-        where: {
-          ...scope,
-          status: 'PUBLISHED',
-          salesStartAt: { lte: new Date() },
-          salesEndAt: { gt: new Date() },
-        },
-      }),
-      this.db.order.aggregate({
-        where: { event: scope, status: 'PAID' },
-        _sum: { totalVnd: true },
-      }),
-      this.db.seat.count({ where: { event: scope, status: { not: 'UNAVAILABLE' } } }),
-      this.db.seat.count({ where: { event: scope, status: 'SOLD' } }),
-    ]);
+    const seatGroups = this.db.seat.groupBy({
+      by: ['status'],
+      where: { event: scope },
+      _count: { _all: true },
+    });
+    const groupedEvents = this.db.event.groupBy({
+      by: ['status'],
+      where: scope,
+      _count: { _all: true },
+    });
+    const [totalEvents, sellingEvents, orders, seats, eventGroups, trend] =
+      await this.db.$transaction([
+        this.db.event.count({ where: scope }),
+        this.db.event.count({
+          where: {
+            ...scope,
+            status: 'PUBLISHED',
+            salesStartAt: { lte: new Date() },
+            salesEndAt: { gt: new Date() },
+          },
+        }),
+        this.db.order.aggregate({
+          where: { event: scope, status: 'PAID' },
+          _sum: { totalVnd: true },
+        }),
+        seatGroups,
+        groupedEvents,
+        orderTrend(this.db, { userId }),
+      ]);
+    const totalSeats = seats.reduce(
+      (total, row) => total + (row.status === 'UNAVAILABLE' ? 0 : row._count._all),
+      0,
+    );
+    const soldSeats = seats.find((row) => row.status === 'SOLD')?._count._all ?? 0;
     return {
+      trend: salesSeries(trend),
+      eventsByStatus: eventGroups.map((row) => ({ key: row.status, count: row._count._all })),
+      seatsByStatus: seats.map((row) => ({ key: row.status, count: row._count._all })),
       totalEvents,
       sellingEvents,
       soldSeats,

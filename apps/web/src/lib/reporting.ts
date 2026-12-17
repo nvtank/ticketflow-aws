@@ -23,6 +23,7 @@ export const attendanceSchema = z.object({
   checkedIn: count,
   remaining: count,
   cancelled: count,
+  daily: z.array(z.object({ date: z.string(), count })),
   hourly: z.array(z.object({ label: z.string(), count })),
 });
 export const admissionSchema = z.object({
@@ -86,7 +87,9 @@ export const analyticsSchema = z.object({
     }),
   ),
 });
+export const chartCountsSchema = z.array(z.object({ key: z.string(), count }));
 export const adminDashboardSchema = z.object({
+  trend: analyticsSchema.shape.revenueByDay,
   users: count,
   organizations: count,
   events: count,
@@ -97,6 +100,10 @@ export const adminDashboardSchema = z.object({
   tickets: count,
   checkIns: count,
   refundRequired: count,
+  eventsByStatus: chartCountsSchema,
+  ordersByStatus: chartCountsSchema,
+  usersByRole: chartCountsSchema,
+  organizationsByStatus: chartCountsSchema,
 });
 export const adminUserSchema = z.object({
   id: z.uuid(),

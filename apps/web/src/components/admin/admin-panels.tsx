@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import type { z } from 'zod';
+import { TrendChart } from '@/components/analytics/trend-chart';
 import { apiGet, apiRequest } from '@/lib/api-client';
 import {
   adminDashboardSchema,
@@ -14,6 +15,7 @@ import {
   monitorSchema,
 } from '@/lib/reporting';
 import { formatCurrency } from '@/lib/utils';
+import { CountChart, eventLabels } from '@/components/analytics/count-chart';
 import { MetricGrid } from '@/components/analytics/report-widgets';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -38,15 +40,53 @@ export function AdminOverview() {
               { label: 'Tổ chức', value: q.data.organizations },
               { label: 'Sự kiện', value: q.data.events },
               { label: 'Vé hợp lệ đã bán', value: q.data.tickets },
-              { label: 'Doanh thu đơn PAID', value: formatCurrency(q.data.revenueVnd) },
-              { label: 'Sự kiện chờ duyệt', value: q.data.pendingEvents },
+              { label: 'Doanh thu đã thanh toán', value: formatCurrency(q.data.revenueVnd) },
+              { label: 'Đơn đã thanh toán', value: q.data.paidOrders },
               { label: 'Đã check-in', value: q.data.checkIns },
               { label: 'Cần xử lý hoàn tiền', value: q.data.refundRequired },
             ]}
           />
+          <div className="grid gap-4 xl:grid-cols-2">
+            <TrendChart sales={q.data.trend} defaultMetric="orders" />
+            <CountChart
+              initialView="pie"
+              title="Đơn hàng theo trạng thái"
+              data={q.data.ordersByStatus}
+              labels={{
+                PENDING_PAYMENT: 'Chờ thanh toán',
+                PAID: 'Đã thanh toán',
+                EXPIRED: 'Hết hạn',
+                CANCELLED: 'Đã hủy',
+                PAYMENT_FAILED: 'Thanh toán lỗi',
+                REFUND_REQUIRED: 'Cần hoàn tiền',
+              }}
+            />
+
+            <CountChart
+              initialView="pie"
+              title="Tài khoản theo vai trò"
+              data={q.data.usersByRole}
+              labels={{
+                CUSTOMER: 'Khách hàng',
+                STAFF: 'Nhân viên soát vé',
+                ORGANIZER: 'Nhà tổ chức',
+                ADMIN: 'Quản trị',
+              }}
+            />
+            <CountChart
+              title="Sự kiện theo trạng thái"
+              data={q.data.eventsByStatus}
+              labels={eventLabels}
+            />
+          </div>
+          <CountChart
+            title="Tổ chức theo trạng thái"
+            data={q.data.organizationsByStatus}
+            labels={{ PENDING: 'Chờ duyệt', APPROVED: 'Đã duyệt', REJECTED: 'Bị từ chối' }}
+          />
           <div className="flex flex-wrap gap-3">
             <Button asChild>
-              <Link href="/admin/events">Duyệt sự kiện</Link>
+              <Link href="/admin/events">Sự kiện chờ duyệt ({q.data.pendingEvents})</Link>
             </Button>
             <Button asChild variant="outline">
               <Link href="/admin/organizations">

@@ -1,3 +1,4 @@
+import { AssistantController } from './assistant/assistant.controller';
 import { NotificationsModule } from './notifications/notifications.module';
 import { OperationsModule } from './operations/operations.module';
 import { DiscoveryModule } from './discovery/discovery.module';
@@ -44,7 +45,7 @@ import { OrganizationsModule } from './organizations/organizations.module';
     AdminModule,
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
   ],
-  controllers: [MonitoringController],
+  controllers: [MonitoringController, AssistantController],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: AuthGuard },

@@ -51,7 +51,13 @@ export class EventReviewService {
       return eventView(updated);
     });
   }
-  async decide(id: string, actorId: string, approved: boolean, reason?: string) {
+  async decide(
+    id: string,
+    actorId: string,
+    approved: boolean,
+    reason?: string,
+    expectedUpdatedAt?: string,
+  ) {
     if (!approved && (!reason || reason.trim().length < 5))
       throw new BadRequestException('Lý do từ chối cần ít nhất 5 ký tự.');
     return this.db.$transaction(async (tx) => {
@@ -60,6 +66,8 @@ export class EventReviewService {
         throw new ConflictException(
           'Sự kiện không còn chờ duyệt. Tải lại để xem trạng thái mới nhất.',
         );
+      if (expectedUpdatedAt && event.updatedAt.toISOString() !== expectedUpdatedAt)
+        throw new ConflictException('Hồ sơ đã thay đổi. Hãy mở lại yêu cầu duyệt để kiểm tra.');
       if (approved) this.ready(event);
       const updated = await tx.event.update({
         where: { id },
@@ -74,8 +82,29 @@ export class EventReviewService {
         id,
         actorId,
         approved ? 'EVENT_APPROVED' : 'EVENT_REJECTED',
-        approved ? undefined : { reason: reason!.trim() },
+        approved
+          ? expectedUpdatedAt
+            ? { source: 'assistant', reviewedVersion: expectedUpdatedAt }
+            : undefined
+          : { reason: reason!.trim() },
       );
+      if (approved) {
+        const members = await tx.organizationMember.findMany({
+          where: { organizationId: event.organizationId },
+          select: { userId: true },
+        });
+        if (members.length)
+          await tx.notification.createMany({
+            data: members.map(({ userId }) => ({
+              userId,
+              title: 'Sự kiện đã được phê duyệt',
+              message: event.title + ' đã được công bố trên TickFlow.',
+              href: '/organizer/events/' + id,
+              dedupeKey: ['approved', id, event.updatedAt.getTime(), userId].join('-'),
+            })),
+            skipDuplicates: true,
+          });
+      }
       return eventView(updated);
     });
   }

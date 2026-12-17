@@ -16,6 +16,12 @@ const publicEvent = {
   status: 'PUBLISHED',
   organization: { status: 'APPROVED' },
 } satisfies Prisma.EventWhereInput;
+export const upcomingArtistEvents = (artistId: string) =>
+  ({
+    where: { ...publicEvent, startsAt: { gt: new Date() }, artists: { some: { artistId } } },
+    orderBy: [{ startsAt: 'asc' }, { id: 'asc' }],
+    take: 24,
+  }) satisfies Prisma.EventFindManyArgs;
 const reviewEvent = {
   status: { in: ['PUBLISHED', 'COMPLETED'] },
   organization: { status: 'APPROVED' },
@@ -160,14 +166,8 @@ export class DiscoveryService {
     const artist = await this.db.artist.findFirst({ where: { slug, isPublished: true } });
     if (!artist) throw new NotFoundException('Không tìm thấy nghệ sĩ.');
     const events = await this.db.event.findMany({
-      where: {
-        ...publicEvent,
-        startsAt: { gt: new Date() },
-        artists: { some: { artistId: artist.id } },
-      },
+      ...upcomingArtistEvents(artist.id),
       include: eventInclude,
-      orderBy: [{ startsAt: 'asc' }, { id: 'asc' }],
-      take: 24,
     });
     return { ...artist, events: events.map(eventView) };
   }

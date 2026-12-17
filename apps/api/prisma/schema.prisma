@@ -23,6 +23,7 @@ enum OrganizationStatus {
 }
 
 model User {
+  assistantTurns AssistantTurn[]
   id               String                 @id @default(uuid()) @db.Uuid
   email            String                 @unique @db.VarChar(254)
   passwordHash     String?
@@ -161,6 +162,18 @@ model Venue {
   events  Event[]
 
   @@index([city])
+}
+
+model AssistantTurn {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question  String
+  answer    String
+  attachments Json?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([userId, createdAt])
 }
 
 model Event {

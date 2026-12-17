@@ -34,7 +34,14 @@ export function AuthGate({
     retry: false,
   });
   useEffect(() => {
-    if (status === 'anonymous') router.replace(`/login?next=${encodeURIComponent(pathname)}`);
+    if (status === 'anonymous') {
+      const seats = new URLSearchParams(window.location.search).get('seats');
+      const next =
+        pathname.endsWith('/booking') && seats && /^[a-f0-9,-]{36,370}$/.test(seats)
+          ? pathname + '?seats=' + seats
+          : pathname;
+      router.replace(`/login?next=${encodeURIComponent(next)}`);
+    }
   }, [status, router, pathname]);
   useEffect(() => {
     if (me.data) useAuthState.getState().updateUser(me.data);

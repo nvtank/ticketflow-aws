@@ -8,6 +8,7 @@ import '@fontsource/be-vietnam-pro/700.css';
 import '@fontsource-variable/jetbrains-mono/index.css';
 import 'lenis/dist/lenis.css';
 import { Providers } from '@/components/providers';
+import { TickFlowAI } from '@/components/assistant/tickflow-ai';
 import { STAGE_IMAGES } from '@/lib/images';
 import './globals.css';
 import './site-ui.css';
@@ -42,7 +43,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Chuyển đến nội dung chính
         </a>
         <div className="ds-paper-grain" aria-hidden="true" />
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          <TickFlowAI />
+        </Providers>
       </body>
     </html>
   );

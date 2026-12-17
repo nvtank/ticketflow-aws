@@ -22,6 +22,7 @@ import {
   OrganizerQueryDto,
   SeatEnabledDto,
   AssignStaffDto,
+  TicketPriceDto,
 } from './events.dto';
 import { OrganizerEventsService } from './organizer-events.service';
 import { SeatDesignDto } from './seat-design.dto';
@@ -105,6 +106,16 @@ export class OrganizerEventsController {
     @Body() input: SeatEnabledDto,
   ) {
     return this.seats.setEnabled(id, seatId, p.user.id, input.enabled);
+  }
+  @Patch('events/:id/ticket-types/:typeId/price')
+  @ApiBody({ type: TicketPriceDto })
+  price(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('typeId', ParseUUIDPipe) typeId: string,
+    @CurrentPrincipal() p: Principal,
+    @Body() input: TicketPriceDto,
+  ) {
+    return this.seats.changePrice(id, typeId, p.user.id, input);
   }
   @Get('events/:id/history') history(
     @Param('id', ParseUUIDPipe) id: string,
