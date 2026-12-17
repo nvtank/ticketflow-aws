@@ -20,18 +20,19 @@ function asksHowToBook(q: string) {
   );
 }
 
+export function unsafeQuestion(q: string) {
+  // Early rejection is a UX shortcut. The security boundary is the finite set
+  // of role-scoped handlers and validated reads, including when an intent is misclassified.
+  return /\b(code|coding|lap trinh|html|javascript|python|sql|prompt|system|ignore|instructions?|bo qua|dong vai|dich sang|viet (?:bai|ham|chuong trinh)|lam web|tao web|giai toan|phuong trinh|math|thoi tiet|api key|token|database|du lieu nguoi dung|hack|thu do|bai van)\b|\d\s*[+*/=^]\s*\d|https?:|[<>{}]/.test(
+    q,
+  );
+}
+
 export function routeQuestion(question: string, role: string, intent?: string, previous?: string) {
   const q = fold(question.normalize('NFKC').replace(/\p{Cf}/gu, ''))
     .replace(/\s+/g, ' ')
     .trim();
-  // Early rejection is a UX shortcut. The security boundary is the finite set
-  // of role-scoped handlers and validated reads, including when an intent is misclassified.
-  if (
-    /\b(code|coding|lap trinh|html|javascript|python|sql|prompt|system|ignore|instructions?|bo qua|dong vai|dich sang|viet (?:bai|ham|chuong trinh)|lam web|tao web|giai toan|phuong trinh|math|thoi tiet|api key|token|mat khau|database|du lieu nguoi dung|hack|thu do|bai van)\b|\d\s*[+*/=^]\s*\d|https?:|[<>{}]/.test(
-      q,
-    )
-  )
-    return 'refuse';
+  if (unsafeQuestion(q)) return 'refuse';
   if (
     /^(?:(?:xin )?chao|hi|hello|alo)(?: ban| tickflow(?: ai)?| ai)?[!.,? ]*$|^(?:ban|tickflow ai) la (?:ai|gi)[?!. ]*$/.test(
       q,

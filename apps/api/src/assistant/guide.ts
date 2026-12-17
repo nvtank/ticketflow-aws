@@ -53,3 +53,22 @@ export const guideFacts = {
   entry: 'mã QR trong Vé của tôi sau khi thanh toán thành công',
   actions: 'Thao tác trong chat theo vai trò, thay đổi dữ liệu cần xác nhận',
 };
+
+export function guideAnswer(topic: Topic, q: string) {
+  if (topic === 'queue') {
+    if (/f5|refresh|tai lai|lam moi|mat luot/.test(q))
+      return 'Bạn vẫn giữ vị trí khi tải lại trang trong thời hạn phiên chờ.';
+    if (/het han|het gio|roi hang|thoat/.test(q))
+      return 'Nếu rời hàng hoặc hết hạn phiên, bạn cần vào lại và nhận vị trí mới.';
+    if (/bao lau|thoi gian|dong ho/.test(q))
+      return 'Đồng hồ hiển thị thời gian còn lại của phiên, không dự báo lúc đến lượt. Trang tự cập nhật vị trí và mở sơ đồ khi tới lượt.';
+    return 'Phòng chờ giới hạn số người chọn ghế cùng lúc. Bấm “Vào hàng đợi” để nhận vị trí. Khi đến lượt, sơ đồ tự mở. Vị trí trong hàng chưa giữ ghế cho bạn.';
+  }
+  if (topic === 'entry')
+    return 'Sau khi thanh toán thành công, vào “Vé của tôi” và mở đúng vé để xem mã QR tại cổng.';
+  if (topic === 'payment')
+    return 'Xác nhận giữ ghế để tạo đơn, kiểm tra số tiền và thanh toán trước hạn. Vé sẽ xuất hiện trong “Vé của tôi” sau khi giao dịch thành công.';
+  if (topic === 'seats')
+    return 'Bấm “Chọn ghế” trên trang sự kiện. Nếu có hàng đợi, hãy vào hàng và đợi đến lượt. Chọn các ghế trống rồi bấm “Xác nhận giữ ghế”.';
+  return 'Tìm sự kiện, bấm “Chọn ghế” và đăng nhập tài khoản khán giả. Vào hàng đợi nếu có, chọn ghế trên sơ đồ, xác nhận giữ ghế và thanh toán trước hạn. Mở “Vé của tôi” để xem QR.';
+}

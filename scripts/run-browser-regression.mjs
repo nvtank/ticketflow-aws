@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 // Fresh API state per suite and viewport keeps real IP auth limits unchanged.
 const supported = [
+  'assistant',
   'waiting',
   'auth',
   'events',

@@ -27,7 +27,7 @@ export function MyOrders() {
   });
   if (role !== UserRole.CUSTOMER) return null;
   return (
-    <section className="mt-8">
+    <section id="orders" className="mt-8 scroll-mt-24">
       <h2 className="mb-5 text-2xl font-bold">Lịch sử đơn hàng</h2>
       {query.data ? (
         <>

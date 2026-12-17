@@ -402,3 +402,64 @@
 .tf-action p {
   white-space: pre-line;
 }
+.tf-chat > header strong {
+  white-space: nowrap;
+}
+.tf-chat > header {
+  gap: 2px;
+}
+.tf-tools {
+  min-width: 0;
+  flex-shrink: 1;
+}
+.tf-chat > header button[aria-pressed='true'] {
+  background: #efe9dd;
+}
+.tf-threads {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+.tf-threads > div,
+.tf-threads button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+.tf-threads > div {
+  border-bottom: 1px solid #201c191c;
+  padding: 6px 0;
+}
+.tf-threads > div[aria-current='true'] {
+  background: #efe9dd;
+  border-radius: 10px;
+}
+.tf-threads button {
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.tf-threads > button {
+  font-weight: 600;
+}
+.tf-threads button:hover {
+  background: #201c1910;
+}
+.tf-threads > div > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.tf-threads svg,
+.tf-prompt svg {
+  flex-shrink: 0;
+}
+.tf-threads p {
+  margin: 16px 10px;
+  color: #645c53;
+}
+.tf-prompt {
+  justify-content: space-between;
+}

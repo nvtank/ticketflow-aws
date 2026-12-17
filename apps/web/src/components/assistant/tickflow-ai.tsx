@@ -14,7 +14,7 @@ export function TickFlowAI() {
   return (
     <aside className="tf-ai" data-lenis-prevent aria-label="TickFlow AI">
       {open ? (
-        <Chat key={user?.id + path} close={() => setOpen(false)} />
+        <Chat key={user?.id + path + user?.role} close={() => setOpen(false)} />
       ) : (
         <button
           className="tf-ticket"

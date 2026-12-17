@@ -317,3 +317,4 @@ export interface WaitingRoomStatus {
 }
 
 export * from './seating';
+export { assistantPages } from './assistant';

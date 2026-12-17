@@ -1,10 +1,20 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUp, ArrowUpRight, ChevronDown, FastForward, X } from 'lucide-react';
+import {
+  ArrowUp,
+  ArrowUpRight,
+  ChevronDown,
+  FastForward,
+  History,
+  SquarePen,
+  X,
+} from 'lucide-react';
 import { z } from 'zod';
 import Link from 'next/link';
-import { useQuery } from '@tanstack/react-query';
-import { API_PREFIX } from '@tixflow/shared';
+import { usePathname } from 'next/navigation';
+import { Conversations } from './conversations';
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { API_PREFIX, assistantPages } from '@tixflow/shared';
 import { gsap } from '@/lib/gsap';
 import { useAuthState } from '@/stores/auth';
 import { refreshSession } from '@/lib/auth-session';
@@ -30,8 +40,16 @@ const attachmentSchema = z.object({
     .optional(),
 });
 type Attachment = z.infer<typeof attachmentSchema>;
+const pageLink = z.object({
+  href: z.string().regex(/^\/(?![/\\])[a-zA-Z0-9_/#-]*$/),
+  label: z.string(),
+});
 const historySchema = z.array(
   z.object({
+    id: z.uuid().optional(),
+    conversationId: z.uuid().optional(),
+    links: z.array(pageLink).nullish(),
+    context: z.record(z.string(), z.unknown()).optional(),
     question: z.string(),
     answer: z.string(),
     attachments: z.array(attachmentSchema).nullish(),
@@ -45,11 +63,11 @@ function guestHistory() {
     return [];
   }
 }
-function rememberGuest(question: string, answer: string, attachments: Attachment[]) {
+function rememberGuest(turn: unknown) {
   try {
     sessionStorage.setItem(
       guestKey,
-      JSON.stringify([...guestHistory(), { question, answer, attachments }].slice(-30)),
+      JSON.stringify(historySchema.parse([...guestHistory(), turn].slice(-30))),
     );
   } catch {
     /* Storage may be disabled in this browser. */
@@ -71,9 +89,11 @@ type Show = {
   seats: { id: string; code: string; free: boolean; row: string }[];
 };
 type Turn = {
+  id?: string;
+  conversationId?: string;
+  links?: z.infer<typeof pageLink>[] | null;
   attachments?: Attachment[] | null;
   progress?: string;
-  guide?: boolean;
   tool?: Action;
   question: string;
   answer: string;
@@ -87,7 +107,6 @@ type Turn = {
   }[];
   chart?: boolean;
   staff?: boolean;
-  queue?: 'events' | 'organizations';
   approvals?: Approval[];
   approvalReason?: string;
   accounts?: {
@@ -258,9 +277,10 @@ function Proposal({ show, close }: { show: Show; close: () => void }) {
             {seats.length === show.chosen.length ? (
               <Link
                 onClick={close}
+                prefetch={false}
                 href={href + '/booking?seats=' + seats.map((s) => s.id).join(',')}
               >
-                Đặt {seats.length} vé ↗
+                {show.waitingRoomEnabled ? 'Mở phòng chờ' : 'Chọn ghế'} · {seats.length} vé ↗
               </Link>
             ) : (
               <small>Chọn đủ {show.chosen.length} ghế</small>
@@ -277,7 +297,6 @@ function Proposal({ show, close }: { show: Show; close: () => void }) {
               close={close}
             />
           )}
-          {customer && show.waitingRoomEnabled && <small>Vào phòng chờ đặt vé để giữ ghế.</small>}
         </>
       )}
     </article>
@@ -311,6 +330,28 @@ function Report({ role, id }: { role: string; id: string }) {
   );
 }
 export default function Chat({ close }: { close: () => void }) {
+  const [session, change] = useState({ id: '', n: 0 });
+  return (
+    <Session
+      key={session.n}
+      selected={session.id}
+      open={(id) => change({ id, n: session.n + 1 })}
+      close={close}
+    />
+  );
+}
+
+function Session({
+  selected,
+  open,
+  close,
+}: {
+  selected: string;
+  open: (id: string) => void;
+  close: () => void;
+}) {
+  const pathname = usePathname();
+  const [browsing, browse] = useState(false);
   const user = useAuthState((s) => s.user);
   const role = user?.role;
   const [turns, set] = useState<Turn[]>([]);
@@ -321,17 +362,39 @@ export default function Chat({ close }: { close: () => void }) {
   const skip = useRef(false);
   const follow = useRef(true);
 
-  const history = useQuery({
-    queryKey: ['assistant-history', user?.id],
-    queryFn: async ({ signal }) =>
-      user ? apiGet('/assistant/history', historySchema, { signal }) : guestHistory(),
+  const history = useInfiniteQuery({
+    queryKey: ['assistant-history', user?.id, role, selected],
+    initialPageParam: '',
+    queryFn: async ({ signal, pageParam }) => {
+      if (!user) return guestHistory();
+      if (selected === 'new') return [];
+      const params = new URLSearchParams();
+      if (selected) params.set('conversationId', selected);
+      if (pageParam) {
+        const [thread, before] = pageParam.split('/');
+        params.set('conversationId', thread!);
+        params.set('before', before!);
+      }
+      return apiGet('/assistant/history?' + params, historySchema, { signal });
+    },
+    getNextPageParam: (last) =>
+      last.length === 30 && last[0]?.id ? last[0].conversationId + '/' + last[0].id : undefined,
     gcTime: 0,
     staleTime: Infinity,
     refetchOnWindowFocus: false,
     retry: false,
   });
-  const latest: Turn | undefined = turns.at(-1) ?? history.data?.at(-1);
+  const saved = history.data?.pages.slice().reverse().flat() ?? [];
+  const latest: Turn | undefined = turns.at(-1) ?? saved.at(-1);
+  const active =
+    turns.find((t) => t.conversationId)?.conversationId ?? saved.at(-1)?.conversationId;
   const loading = history.isPending;
+  const actions = [
+    ...new Set([
+      ...(role ? commands[role] : []),
+      ...Object.values(assistantPages(role ?? 'GUEST')).map((page) => page[0]!),
+    ]),
+  ];
   useEffect(() => {
     const el = box.current!;
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -348,7 +411,7 @@ export default function Chat({ close }: { close: () => void }) {
   }, [box]);
   useEffect(() => {
     const el = box.current?.querySelector('.tf-log');
-    if (el) {
+    if (el && (history.data?.pages.length ?? 0) <= 1) {
       const last = el.lastElementChild;
       el.scrollTop =
         turns.length && last
@@ -359,16 +422,12 @@ export default function Chat({ close }: { close: () => void }) {
   useEffect(() => {
     const log = box.current?.querySelector('.tf-log');
     if (!log || !latest?.answer || !follow.current) return;
-    if (latest.guide && !busy) {
-      log.scrollTop = log.scrollHeight;
-      return;
-    }
     const paragraph = log.lastElementChild?.querySelector('.tf-answer');
     if (!paragraph) return;
     const overflow =
       paragraph.getBoundingClientRect().bottom - log.getBoundingClientRect().bottom + 20;
     if (overflow > 0) log.scrollTop += overflow;
-  }, [box, latest?.answer, latest?.guide, busy]);
+  }, [box, latest?.answer, busy]);
   async function ask(question: string) {
     if (busy || loading || !question.trim()) return;
     const ctrl = new AbortController();
@@ -387,16 +446,19 @@ export default function Chat({ close }: { close: () => void }) {
     try {
       const send = () => {
         const auth = useAuthState.getState();
-        if (auth.user?.id !== user?.id) throw Error();
+        if (auth.user?.id !== user?.id || auth.user?.role !== role) throw Error();
         return fetch(API_PREFIX + '/assistant/' + (user ? 'chat' : 'guest'), {
           method: 'POST',
           signal: ctrl.signal,
           body: JSON.stringify({
             question,
-            previous:
-              latest && !latest.tool && !latest.approvals?.length && !latest.accounts
-                ? latest.question
-                : undefined,
+            eventSlug: pathname.match(/^\/events\/([a-z0-9_-]+)(?:\/booking)?$/i)?.[1],
+            conversationId: user ? active : undefined,
+            history: user
+              ? undefined
+              : guestHistory()
+                  .slice(-8)
+                  .map(({ question, answer, context }) => ({ question, answer, context })),
           }),
           headers: {
             'Content-Type': 'application/json',
@@ -419,12 +481,15 @@ export default function Chat({ close }: { close: () => void }) {
         pending = lines.pop() ?? '';
         for (const line of lines) {
           if (!line) continue;
-          const { delta, ...data } = JSON.parse(line) as Partial<Turn> & { delta?: string };
+          const { delta, guest, ...data } = JSON.parse(line) as Partial<Turn> & {
+            delta?: string;
+            guest?: unknown;
+          };
           if (!delta) {
             update(data);
             continue;
           }
-          if (!user && data.attachments?.length) rememberGuest(question, delta, data.attachments);
+          if (!user && guest) rememberGuest(guest);
           // Pace only new replies. Keep Vietnamese words, spaces and line breaks intact.
           const chunks = delta.match(/(?:\S+\s*){1,2}/gu) ?? [delta];
           for (let i = 0; i < chunks.length; i++) {
@@ -461,7 +526,10 @@ export default function Chat({ close }: { close: () => void }) {
       role="dialog"
       aria-label="TickFlow AI"
       onKeyDown={(e) => {
-        if (e.key === 'Escape') close();
+        if (e.key === 'Escape') {
+          if (browsing) browse(false);
+          else close();
+        }
       }}
     >
       <header>
@@ -469,7 +537,7 @@ export default function Chat({ close }: { close: () => void }) {
         <strong>
           TickFlow <em>AI</em>
         </strong>
-        {role && (
+        {!browsing && (
           <select
             className="tf-tools"
             aria-label="Thao tác theo vai trò"
@@ -480,16 +548,53 @@ export default function Chat({ close }: { close: () => void }) {
             <option value="" disabled>
               Thao tác
             </option>
-            {commands[role].map((label) => (
+            {actions.map((label) => (
               <option key={label}>{label}</option>
             ))}
           </select>
         )}
+        {user && (
+          <button
+            aria-label="Lịch sử trò chuyện"
+            title="Lịch sử trò chuyện"
+            aria-pressed={browsing}
+            disabled={busy || loading}
+            onClick={() => browse(!browsing)}
+          >
+            <History size={18} />
+          </button>
+        )}
+        <button
+          aria-label="Cuộc trò chuyện mới"
+          title="Cuộc trò chuyện mới"
+          disabled={busy}
+          onClick={() => {
+            if (!user) {
+              try {
+                sessionStorage.removeItem(guestKey);
+              } catch {
+                /* Browser storage disabled. */
+              }
+            }
+            open('new');
+          }}
+        >
+          <SquarePen size={17} />
+        </button>
         <button onClick={close} aria-label="Đóng trợ lý">
           <X size={20} />
         </button>
       </header>
+      {browsing && user && (
+        <Conversations
+          owner={user.id + user.role}
+          active={active}
+          open={open}
+          back={() => browse(false)}
+        />
+      )}
       <div
+        hidden={browsing}
         className="tf-log"
         aria-live="polite"
         aria-busy={busy}
@@ -500,7 +605,16 @@ export default function Chat({ close }: { close: () => void }) {
       >
         {loading ? 'Đang tải hội thoại…' : null}
         {history.isError && <small>Chưa tải được lịch sử.</small>}
-        {!loading && !history.data?.length && !turns.length && (
+        {history.hasNextPage && (
+          <button
+            className="tf-prompt"
+            disabled={history.isFetchingNextPage}
+            onClick={() => void history.fetchNextPage()}
+          >
+            Xem tin nhắn cũ hơn
+          </button>
+        )}
+        {!loading && !saved.length && !turns.length && (
           <div className="tf-hello">
             <h2>Chào bạn!</h2>
             <p>
@@ -518,17 +632,23 @@ export default function Chat({ close }: { close: () => void }) {
             </button>
           </div>
         )}
-        {([...(history.data ?? []), ...turns] as Turn[]).map((t, i) => (
-          <div key={i}>
+        {([...saved, ...turns] as Turn[]).map((t, i) => (
+          <div key={t.id ?? 'live-' + (i - saved.length)}>
             <p className="tf-question">{t.question}</p>
             <p className="tf-answer">
               {t.answer || (!t.notice ? (t.progress ?? 'Tôi đang đọc câu hỏi của bạn…') : '')}
             </p>
-            {t.guide && (!busy || t !== latest) && (
-              <Link className="tf-prompt" href="/guide" onClick={close}>
-                Xem hướng dẫn chi tiết <ArrowUpRight size={15} aria-hidden />
+            {t.links?.map((link) => (
+              <Link
+                key={link.href}
+                className="tf-prompt"
+                prefetch={false}
+                href={link.href}
+                onClick={close}
+              >
+                {link.label} <ArrowUpRight size={15} aria-hidden />
               </Link>
-            )}
+            ))}
             {t.notice && <small>{t.notice}</small>}
             {t.tool && <ActionPanel tool={t.tool} question={t.question} close={close} />}
             {user?.role === 'ADMIN' && !!t.approvals?.length && (
@@ -538,13 +658,6 @@ export default function Chat({ close }: { close: () => void }) {
                 close={close}
                 adminId={user.id}
               />
-            )}
-            {role === 'ADMIN' && t.queue && (
-              <div className="tf-total">
-                <Link href={'/admin/' + t.queue} onClick={close}>
-                  Mở danh sách phê duyệt ↗
-                </Link>
-              </div>
             )}
             {role === 'ADMIN' && t.accounts && (
               <section className="tf-proposal">
@@ -567,11 +680,6 @@ export default function Chat({ close }: { close: () => void }) {
                     </small>
                   </p>
                 ))}
-                <div className="tf-total">
-                  <Link href="/admin/users" onClick={close}>
-                    Xem tất cả người dùng ↗
-                  </Link>
-                </div>
               </section>
             )}
             {t.attachments?.map((item) => (
@@ -599,7 +707,7 @@ export default function Chat({ close }: { close: () => void }) {
           </div>
         ))}
       </div>
-      <footer>
+      <footer hidden={browsing}>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -632,8 +740,8 @@ export default function Chat({ close }: { close: () => void }) {
         </form>
         <small>
           {user
-            ? 'Thông tin trong biểu mẫu không lưu vào lịch sử chat.'
-            : 'Đăng nhập để lưu hội thoại.'}
+            ? 'Đã bật lịch sử theo vai trò. Không nhập mật khẩu hoặc mã vé.'
+            : 'Chat tạm trong thẻ này. Đăng nhập để lưu lịch sử.'}
         </small>
       </footer>
     </div>
