@@ -5,9 +5,8 @@ import { usePathname } from 'next/navigation';
 import {
   Activity,
   ArrowUpRight,
-  ChevronRight,
+  Bell,
   LayoutDashboard,
-  Menu,
   ShieldCheck,
   Ticket,
   Users,
@@ -15,7 +14,7 @@ import {
 import type { UserRole } from '@tixflow/shared';
 import { Brand } from './brand';
 import { LogoutButton } from '@/components/auth/logout-button';
-import { Badge } from '@/components/ui/badge';
+import { Navbar } from '@/components/nav/Navbar';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { useNavigation } from '@/stores/navigation';
 import { cn } from '@/lib/utils';
@@ -72,6 +71,7 @@ export function DashboardShell({
                 ]
               : []),
           { href: '/profile', label: 'Hồ sơ của tôi', icon: Users },
+          { href: '/notifications', label: 'Thông báo', icon: Bell },
           { href: '/system', label: 'Trạng thái hệ thống', icon: Activity },
           { href: '/events', label: 'Khám phá sự kiện', icon: ArrowUpRight },
           { href: '/guide', label: 'Hướng dẫn sử dụng', icon: Ticket },
@@ -109,26 +109,8 @@ export function DashboardShell({
       <aside className="workspace-sidebar sticky top-0 hidden h-dvh border-r lg:block">
         {sidebar}
       </aside>
-      <div className="min-w-0">
-        <header className="workspace-header flex min-h-20 items-center justify-between gap-4 border-b px-5 md:px-9">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setSidebarOpen(true)}
-              className="rounded-lg p-2 hover:bg-muted lg:hidden"
-              aria-label="Mở điều hướng dashboard"
-            >
-              <Menu className="size-5" />
-            </button>
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
-              <Link href="/" className="hidden text-muted-foreground hover:text-primary sm:block">
-                TickFlow
-              </Link>
-              <ChevronRight className="hidden size-4 text-muted-foreground sm:block" />
-              <span className="font-medium">{details.title}</span>
-            </nav>
-          </div>
-          <Badge className="text-[10px] sm:text-xs">Tài khoản được xác minh</Badge>
-        </header>
+      <div className="min-w-0 pt-3 sm:pt-4">
+        <Navbar workspace={{ title: details.title, onOpen: () => setSidebarOpen(true) }} />
         <main
           id="main-content"
           className="workspace-main mx-auto max-w-7xl px-5 py-8 md:px-9 md:py-10"

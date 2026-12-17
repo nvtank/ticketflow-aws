@@ -3,7 +3,17 @@
 import { useQuery } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight, MapPin, Search, ScanLine, Ticket } from 'lucide-react';
+import {
+  ArrowUpRight,
+  MapPin,
+  Search,
+  Ticket,
+  ArrowLeft,
+  ArrowRight,
+  SlidersHorizontal,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react';
 import { apiGet, eventListSchema } from '@/lib/api-client';
 import { formatCurrency } from '@/lib/utils';
 import { useSectionTheme } from '@/hooks/useSectionTheme';
@@ -28,6 +38,7 @@ export function BoxOffice() {
   useSectionTheme(ref, { code: 'VÉ', label: 'SẮP DIỄN', navTheme: 'light' });
   const [query, setQuery] = useState('');
   const [music, setMusic] = useState(false);
+  const [highlight, setHighlight] = useState('');
   const [page, setPage] = useState(1);
   const params = new URLSearchParams({ page: String(page), pageSize: '4', sort: 'date' });
   if (query) params.set('q', query);
@@ -38,12 +49,14 @@ export function BoxOffice() {
       apiGet(`/events?${params}`, eventListSchema, { signal, anonymous: true }),
     staleTime: 30000,
   });
+  const active = shows.data?.items.find((item) => item.id === highlight) ?? shows.data?.items[0];
+  const pages = shows.data?.pagination.totalPages ?? 1;
   return (
     <section ref={ref} className={styles.office} id="box-office">
       <div className={styles.officeGrid}>
         <div>
           <span className={styles.kicker}>
-            <Ticket /> PHÒNG VÉ
+            <Ticket size={19} /> Phòng vé
           </span>
           <h2>
             Sắp
@@ -58,6 +71,11 @@ export function BoxOffice() {
           <form
             className={styles.filters}
             role="search"
+            onReset={() => {
+              setPage(1);
+              setMusic(false);
+              setQuery('');
+            }}
             onSubmit={(e) => {
               e.preventDefault();
               setPage(1);
@@ -90,20 +108,9 @@ export function BoxOffice() {
                 setMusic(!music);
               }}
             >
-              Chỉ concert
+              <SlidersHorizontal size={16} /> Chỉ concert
             </button>
-            {(music || query) && (
-              <button
-                type="reset"
-                onClick={() => {
-                  setPage(1);
-                  setMusic(false);
-                  setQuery('');
-                }}
-              >
-                Đặt lại
-              </button>
-            )}
+            {(music || query) && <button type="reset">Đặt lại</button>}
           </form>
           <div role="status" className="sr-only">
             {shows.data ? `${shows.data.pagination.total} sự kiện` : ''}
@@ -118,16 +125,29 @@ export function BoxOffice() {
             shows.data.items.map((show) => {
               const start = new Date(show.startsAt);
               return (
-                <StageLink className={styles.strip} key={show.id} href={`/events/${show.slug}`}>
+                <StageLink
+                  data-active={active === show}
+                  onFocus={() => setHighlight(show.id)}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') setHighlight(show.id);
+                  }}
+                  className={styles.strip}
+                  key={show.id}
+                  href={`/events/${show.slug}`}
+                >
                   <time dateTime={show.startsAt}>
                     <strong>{date.format(start)}</strong>
                     {time.format(start)}
                   </time>
-                  <div>
-                    <h3>{show.title}</h3>
+                  <div className={styles.cover}>
+                    <Image src={show.coverUrl || '/stage/violet.webp'} alt="" fill unoptimized />
+                  </div>
+                  <div className={styles.details}>
+                    <h3>{show.title.replace(/ · Demo$/, '')}</h3>
                     <span>
                       <MapPin size={15} />
                       {show.city}
+                      {show.slug.startsWith('demo-') ? ' · Demo' : ''}
                     </span>
                   </div>
                   <div className={styles.price}>
@@ -139,24 +159,34 @@ export function BoxOffice() {
                       'Hết vé'
                     )}
                   </div>
-                  <ArrowUpRight aria-hidden="true" />
+                  <i>
+                    <ArrowUpRight aria-hidden="true" />
+                  </i>
                 </StageLink>
               );
             })
           )}
           {shows.data && shows.data.pagination.totalPages > 1 && (
             <div className={styles.pager}>
-              <button disabled={page === 1} onClick={() => setPage(page - 1)}>
-                ← Trước
+              <button
+                aria-label="Trang trước"
+                disabled={page === 1}
+                onClick={() => setPage(page - 1)}
+              >
+                <ArrowLeft size={18} />
               </button>
               <span>
-                {page} / {shows.data.pagination.totalPages}
+                {String(page).padStart(2, '0')} / {String(pages).padStart(2, '0')}
               </span>
+              <div aria-hidden="true">
+                <i style={{ transform: 'scaleX(' + page / pages + ')' }} />
+              </div>
               <button
-                disabled={page >= shows.data.pagination.totalPages}
+                aria-label="Trang sau"
+                disabled={page >= pages}
                 onClick={() => setPage(page + 1)}
               >
-                Sau →
+                <ArrowRight size={18} />
               </button>
             </div>
           )}
@@ -166,64 +196,169 @@ export function BoxOffice() {
   );
 }
 
+// Concentric seating banks share one focal point, just above the stage.
+function bank(radius: number, halfAngle: number) {
+  const dx = Math.sin(halfAngle) * radius;
+  const y = Math.cos(halfAngle) * radius - 65;
+  return (
+    'M ' + (230 - dx) + ' ' + y + ' A ' + radius + ' ' + radius + ' 0 0 0 ' + (230 + dx) + ' ' + y
+  );
+}
+
 export function SeatViews() {
-  const { zone: current, select } = useSeatPreview();
+  const { zone, select } = useSeatPreview();
   const ref = useRef<HTMLElement>(null);
+  const [preview, setPreview] = useState<typeof zone | null>(null);
+  const [zoom, setZoom] = useState(false);
+  const current = preview ?? zone;
+  const pick = (z: typeof zone) => {
+    select(z);
+    setPreview(null);
+    setZoom(false);
+  };
   useSectionTheme(ref, { code: 'POV', label: 'GÓC NHÌN', navTheme: 'dark' });
   return (
     <section ref={ref} className={styles.views} id="seat-views">
       <div className={styles.preview}>
-        <div>
+        <div className={styles.console}>
           <span className={styles.kicker}>
-            <ScanLine /> GÓC NHÌN TỪ GHẾ
+            <span /> Góc nhìn từ ghế
           </span>
           <h2>
-            Bạn muốn
-            <br />
-            ngồi <em>đâu?</em>
+            Bạn ngồi <em>đâu?</em>
           </h2>
-          <div className={styles.plan} role="group" aria-label="Sơ đồ khu vực">
-            <span>SÂN KHẤU</span>
-            {zones.map((v, i) => (
+          <svg
+            viewBox="0 0 460 250"
+            className={styles.arena}
+            aria-hidden="true"
+            onPointerLeave={() => setPreview(null)}
+          >
+            <path d="M136 8H324L308 42Q230 56 152 42Z" fill="#fff1" stroke="#fff5" />
+            <text
+              x="230"
+              y="32"
+              fill="currentColor"
+              textAnchor="middle"
+              fontSize="12"
+              letterSpacing="3"
+            >
+              SÂN KHẤU
+            </text>
+            {zones.map((z, i) => {
+              const r = 155 + i * 61,
+                angle = 0.74 + i * 0.059;
+              return (
+                <g
+                  key={z.img}
+                  data-zone={z === current}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') setPreview(z);
+                  }}
+                  onClick={() => pick(z)}
+                >
+                  <path
+                    d={bank(r, angle)}
+                    fill="none"
+                    strokeWidth="51"
+                    stroke="currentColor"
+                    opacity=".12"
+                  />
+                  {[0, 1, 2, 3].map((row) => (
+                    <path
+                      key={row}
+                      d={bank(r - 16.5 + 11 * row, angle - 0.022)}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                      strokeDasharray="0.1 10.4"
+                    />
+                  ))}
+                  <path d={bank(r, angle)} fill="none" strokeWidth="58" stroke="transparent" />
+                </g>
+              );
+            })}
+          </svg>
+          <div
+            className={styles.positions}
+            role="group"
+            aria-label="Chọn góc nhìn minh họa"
+            onMouseLeave={() => setPreview(null)}
+          >
+            {zones.map((z, i) => (
               <button
-                key={v.img}
-                aria-label={`Xem từ khu ${v.name}`}
-                aria-pressed={v === current}
-                onClick={() => select(v)}
+                key={z.img}
+                aria-label={'Xem từ khu ' + z.name}
+                aria-pressed={zone === z}
+                data-preview={current === z}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === 'mouse') setPreview(z);
+                }}
+                onFocus={() => setPreview(z)}
+                onBlur={() => setPreview(null)}
+                onClick={() => pick(z)}
               >
-                {Array.from({ length: 2 }, (_, r) => (
-                  <span key={r}>
-                    {Array.from({ length: 15 + 4 * i }, (_, n) => (
-                      <i key={n} />
-                    ))}
-                  </span>
-                ))}
-              </button>
-            ))}
-          </div>
-          <div className={styles.positions} role="group" aria-label="Chọn góc nhìn minh họa">
-            {zones.map((v, i) => (
-              <button key={v.img} aria-pressed={v === current} onClick={() => select(v)}>
                 <span>0{i + 1}</span>
-                {v.name}
+                {z.name}
+                <b>{z.seatCode}</b>
               </button>
             ))}
           </div>
         </div>
-        <figure className={styles.photo}>
-          <Image
-            unoptimized
-            key={current.img}
-            src={`/stage/${current.img}.webp`}
-            fill
-            alt={`Minh họa góc nhìn từ khu ${current.name.toLowerCase()}`}
-          />
-          <small>ẢNH MINH HỌA</small>
+        <figure
+          className={styles.photo}
+          data-zoom={zoom}
+          onPointerMove={(e) => {
+            if (e.pointerType !== 'mouse') return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.setProperty(
+              '--mx',
+              (100 * (e.clientX - rect.left)) / rect.width + '%',
+            );
+            e.currentTarget.style.setProperty(
+              '--my',
+              (100 * (e.clientY - rect.top)) / rect.height + '%',
+            );
+          }}
+          onPointerLeave={(e) => {
+            e.currentTarget.style.removeProperty('--mx');
+            e.currentTarget.style.removeProperty('--my');
+          }}
+        >
+          <div className={styles.lens}>
+            <Image
+              key={current.img}
+              src={'/stage/' + current.img + '.webp'}
+              fill
+              unoptimized
+              alt={'Góc nhìn minh họa từ khu ' + current.name}
+            />
+          </div>
+          <div className={styles.finder}>
+            <span>POV &nbsp; / &nbsp; {current.seatCode}</span>
+            <button
+              type="button"
+              aria-pressed={zoom}
+              onClick={() => setZoom(!zoom)}
+              aria-label={zoom ? 'Thu nhỏ' : 'Phóng to góc nhìn'}
+            >
+              {zoom ? <ZoomOut /> : <ZoomIn />}
+            </button>
+          </div>
           <figcaption aria-live="polite">
-            <h3>{current.name}</h3>
-            <p>{current.text}</p>
-            <button className={styles.buy} onClick={() => scrollToTarget('#ticket-showcase')}>
-              Thử vé ghế {current.seatCode} <Ticket size={19} />
+            <div key={current.img}>
+              <span className={styles.kicker}>Ảnh minh họa &nbsp; · &nbsp; {current.gate}</span>
+              <h3>{current.name}</h3>
+              <p>{current.text}</p>
+            </div>
+            <button
+              className="story-button"
+              onClick={() => {
+                pick(current);
+                scrollToTarget('#ticket-showcase', 0);
+              }}
+            >
+              Thử vé ghế {current.seatCode} <Ticket size={20} />
             </button>
           </figcaption>
         </figure>

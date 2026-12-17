@@ -1,102 +1,75 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { Scissors } from 'lucide-react';
-import { STAGE_FAQS } from '@/data/stage-catalog';
+import { ArrowUpRight, Plus } from 'lucide-react';
 import { useSectionTheme } from '@/hooks/useSectionTheme';
-import { SplitReveal } from '@/components/ui/SplitReveal';
-import { cn } from '@/lib/utils';
+import { StageLink } from '@/components/nav/TicketTransition';
+
+const questions = [
+  [
+    'Mình chọn chỗ ngồi ở đâu?',
+    'Mở concert bạn thích, chọn suất diễn rồi xem sơ đồ ghế. Chọn khu vực để xem giá vé và những ghế còn trống. Góc nhìn trên trang chủ là ảnh minh họa.',
+  ],
+  [
+    'Ghế được giữ trong bao lâu?',
+    'Sau khi xác nhận giữ chỗ, hãy theo dõi đồng hồ đếm ngược trên màn hình thanh toán. Khi hết giờ, ghế có thể được mở lại cho người khác.',
+  ],
+  [
+    'Tìm vé ở đâu sau khi thanh toán?',
+    'Đăng nhập bằng tài khoản đã đặt vé, vào “Vé của tôi” và chọn đúng đêm diễn. Bạn có thể mở vé ngay trên điện thoại khi đến cổng.',
+  ],
+  [
+    'Vào cổng cần chuẩn bị gì?',
+    'Mở sẵn mã QR trên vé của bạn, tăng độ sáng màn hình và đến đúng cổng ghi trên vé. Giữ mã QR riêng tư và kiểm tra yêu cầu của ban tổ chức trước khi đi.',
+  ],
+  [
+    'Có thể chuyển hoặc hoàn vé không?',
+    'Chính sách tùy từng concert. Mở chi tiết vé trong tài khoản để xem các lựa chọn chuyển nhượng hoặc yêu cầu hoàn tiền được hỗ trợ.',
+  ],
+  [
+    'Mình muốn tổ chức concert thì sao?',
+    'Dùng tài khoản nhà tổ chức để tạo sự kiện, thêm lịch diễn, sơ đồ khu vực và giá vé. Kiểm tra lại thông tin trước khi gửi duyệt.',
+  ],
+] as const;
 
 export function Faq() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [openId, setOpenId] = useState<string | null>(STAGE_FAQS[0]?.id ?? null);
-
-  useSectionTheme(sectionRef, {
-    code: 'SEC.08',
-    label: 'GIẢI ĐÁP',
-    navTheme: 'light',
-  });
-
+  const ref = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
+  useSectionTheme(ref, { code: 'SEC.08', label: 'GIẢI ĐÁP', navTheme: 'dark' });
   return (
-    <section
-      ref={sectionRef}
-      id="faq"
-      className="ds-defer-section relative z-10 bg-paper-2 py-24 sm:py-28"
-    >
-      <div className="stage-container">
-        <div className="stage-grid-12 items-start">
-          <div className="col-span-12 lg:col-span-4 lg:sticky lg:top-28">
-            <p className="eyebrow">SEC.08 · CÂU HỎI THƯỜNG GẶP</p>
-            <SplitReveal
-              as="h2"
-              text="Xé Cuống Vé Để Xem Lời Giải Đáp"
-              className="mt-3 font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl"
-            />
-            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-              Mọi chi tiết từ quy trình khóa ghế theo thời gian thực, bảo mật QR động đến in vé kỷ
-              niệm cho từng đêm nhạc.
-            </p>
+    <section id="faq" ref={ref} className="story-faq">
+      <div>
+        <p className="story-kicker">08 &nbsp; / &nbsp; Hỏi đáp</p>
+        <h2 className="story-title">
+          Trước khi <br />
+          <em>lên đường.</em>
+        </h2>
+        <StageLink href="/guide" className="story-link">
+          Hướng dẫn đặt vé <ArrowUpRight size={18} />
+        </StageLink>
+      </div>
+      <div>
+        {questions.map(([q, a], i) => (
+          <div key={q} className="faq-row" data-open={i === active}>
+            <h3>
+              <button
+                type="button"
+                aria-expanded={i === active}
+                aria-controls={'answer-' + i}
+                onClick={() => setActive(active === i ? -1 : i)}
+              >
+                <span>0{i + 1}</span>
+                {q}
+                <Plus />
+              </button>
+            </h3>
+            <div className="faq-answer" id={'answer-' + i} aria-hidden={i !== active}>
+              <div>
+                <p>{a}</p>
+              </div>
+            </div>
           </div>
-
-          <div className="col-span-12 space-y-3 lg:col-span-8">
-            {STAGE_FAQS.map((item) => {
-              const isOpen = openId === item.id;
-              return (
-                <div
-                  key={item.id}
-                  className={cn(
-                    'overflow-hidden rounded-[14px] border transition-colors',
-                    isOpen ? 'border-ink bg-paper' : 'border-ink/15 bg-paper/75 hover:border-ink/40',
-                  )}
-                >
-                  <h3>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={`${item.id}-panel`}
-                      id={`${item.id}-trigger`}
-                      onClick={() => setOpenId(isOpen ? null : item.id)}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6"
-                    >
-                      <span className="flex items-baseline gap-4">
-                        <span className="ds-mono shrink-0 text-accent">{item.code}</span>
-                        <span className="font-display text-lg font-semibold text-ink sm:text-xl">
-                          {item.question}
-                        </span>
-                      </span>
-                      <span
-                        className={cn(
-                          'inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-ink/20 transition-transform duration-300',
-                          isOpen ? 'rotate-45 bg-highlight text-ink border-ink' : 'bg-paper-2 text-ink',
-                        )}
-                      >
-                        <Scissors className="size-4" />
-                      </span>
-                    </button>
-                  </h3>
-
-                  {/* Tear-down perforation panel */}
-                  <div
-                    id={`${item.id}-panel`}
-                    role="region"
-                    aria-labelledby={`${item.id}-trigger`}
-                    className={cn(
-                      'grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.7,0,0.2,1)]',
-                      isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
-                    )}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="ds-perf-rule-h mx-5 opacity-70" aria-hidden="true" />
-                      <p className="px-5 pt-3 pb-6 text-sm leading-relaxed text-ink-soft sm:px-6 sm:pl-[4.5rem]">
-                        {item.answer}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   );

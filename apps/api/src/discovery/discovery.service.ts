@@ -3,7 +3,14 @@ import { ForbiddenException, Inject, Injectable, NotFoundException } from '@nest
 import { DatabaseService } from '../database/database.service';
 import type { Prisma } from '../generated/prisma/client';
 import { eventInclude, eventView, pagination } from '../events/event-record';
-import type { ArtistQueryDto, ReviewQueryDto, SaveReviewDto } from './discovery.dto';
+import type {
+  ArtistQueryDto,
+  ReviewQueryDto,
+  SaveReviewDto,
+  NewCommentDto,
+  CommentDto,
+} from './discovery.dto';
+import type { PageDto } from '../events/events.dto';
 
 const publicEvent = {
   status: 'PUBLISHED',
@@ -24,9 +31,95 @@ const reviewSelect = {
   event: { select: { slug: true, title: true } },
 } satisfies Prisma.EventReviewSelect;
 
+const visibleComment = {
+  OR: [{ author: { isActive: true } }, { sampleKey: { not: null } }],
+} satisfies Prisma.EventCommentWhereInput;
+
 @Injectable()
 export class DiscoveryService {
   constructor(@Inject(DatabaseService) private readonly db: DatabaseService) {}
+
+  publicGuide(id: string) {
+    return this.db.event.findFirst({
+      where: { id, ...reviewEvent },
+      select: { guide: { select: { content: true } } },
+    });
+  }
+
+  async comments(eventId: string, q: PageDto) {
+    const where = { eventId, ...visibleComment };
+    const event = await this.db.event.findFirst({
+      where: { id: eventId, ...reviewEvent },
+      select: {
+        _count: { select: { comments: { where } } },
+        comments: {
+          where,
+          take: q.pageSize,
+          skip: (q.page - 1) * q.pageSize,
+          orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+          select: {
+            id: true,
+            createdAt: true,
+            updatedAt: true,
+            message: true,
+            author: { select: { id: true, name: true } },
+            sampleName: true,
+            sampleRating: true,
+            replyTo: {
+              select: {
+                eventId: true,
+                message: true,
+                sampleName: true,
+                author: { select: { isActive: true, name: true } },
+              },
+            },
+          },
+        },
+      },
+    });
+    if (!event) throw new NotFoundException('Không tìm thấy sự kiện.');
+    return {
+      items: event.comments.map(({ replyTo, ...comment }) => ({
+        ...comment,
+        replyTo:
+          replyTo && replyTo.eventId === eventId && replyTo.author?.isActive !== false
+            ? {
+                name: replyTo.author?.name ?? replyTo.sampleName,
+                message: replyTo.message.slice(0, 160),
+                sample: !!replyTo.sampleName,
+              }
+            : null,
+      })),
+      pagination: pagination(q.page, q.pageSize, event._count.comments),
+    };
+  }
+
+  async addComment(eventId: string, authorId: string, body: NewCommentDto) {
+    const event = await this.db.event.findFirst({
+      where: {
+        id: eventId,
+        ...reviewEvent,
+        ...(body.replyToId
+          ? { comments: { some: { id: body.replyToId, ...visibleComment } } }
+          : {}),
+      },
+      select: { id: true },
+    });
+    if (!event) throw new NotFoundException('Không tìm thấy sự kiện hoặc bình luận gốc.');
+    return this.db.eventComment.create({
+      data: { eventId, authorId, message: body.message, replyToId: body.replyToId },
+      select: { id: true },
+    });
+  }
+
+  async changeComment(eventId: string, authorId: string, id: string, body?: CommentDto) {
+    const where = { eventId, authorId, id, event: reviewEvent };
+    const result = body
+      ? await this.db.eventComment.updateMany({ where, data: { message: body.message } })
+      : await this.db.eventComment.deleteMany({ where });
+    if (!result.count) throw new NotFoundException('Không tìm thấy bình luận của bạn.');
+    return { id };
+  }
 
   async artists(q: ArtistQueryDto) {
     const where: Prisma.ArtistWhereInput = {

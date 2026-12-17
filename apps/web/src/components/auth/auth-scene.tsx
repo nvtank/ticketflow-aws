@@ -1,8 +1,6 @@
 import { Suspense } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowLeft, AudioLines } from 'lucide-react';
-import { Brand } from '@/components/layout/brand';
+import { AudioLines } from 'lucide-react';
 import { AuthForm } from './auth-form';
 import styles from './pass.module.css';
 
@@ -51,12 +49,6 @@ export function AuthScene({ mode }: { mode: 'login' | 'register' }) {
           </div>
         </aside>
         <div className={styles.body}>
-          <div className={styles.top}>
-            <Brand />
-            <Link href="/">
-              <ArrowLeft size={15} /> Trang chủ
-            </Link>
-          </div>
           <div className={styles.content}>
             <h1>
               {login ? 'Đăng nhập' : 'Tạo tài khoản'}

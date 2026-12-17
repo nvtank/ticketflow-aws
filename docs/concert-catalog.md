@@ -1,5 +1,18 @@
 # Danh mục concert mẫu của TickFlow
 
+## Khôi phục từ GitHub
+
+[Bản SQL](../apps/api/prisma/demo-catalog.sql) chứa 34 sự kiện, 55 nghệ sĩ, 9.564 ghế trống, 34 bộ tư liệu và 272 bình luận mẫu. Tệp không chứa tài khoản, phiên đăng nhập, đơn hàng hay thanh toán. Ngày diễn được giữ nguyên theo bản chụp.
+
+Trỏ `DATABASE_URL` tới PostgreSQL trống, áp dụng các migration rồi nhập bản SQL một lần. Chạy từ thư mục gốc với PowerShell và PostgreSQL client.
+
+```powershell
+pnpm --filter @tixflow/api exec prisma migrate deploy
+psql --dbname="$env:DATABASE_URL" -v ON_ERROR_STOP=1 -f apps/api/prisma/demo-catalog.sql
+```
+
+Đây là phương án thay cho việc chạy seed trên database mới. Ảnh sân khấu và ảnh xem trước nằm trong `apps/web/public/catalog`. Tác giả, giấy phép ảnh và ID video YouTube nằm trong [dữ liệu từng concert](../apps/api/src/discovery/concert-editions.ts).
+
 Đây là dữ liệu mô phỏng dùng để kiểm thử trên máy cá nhân. Tên nghệ sĩ có thật. Lịch, giá, địa điểm, đội hình và sơ đồ ghế được đặt cho bản demo. Ảnh bìa có thể là bìa album, đĩa đơn hoặc bản thu trực tiếp. Không dùng lịch này để mua vé thật.
 
 Ảnh thuộc về các chủ thể được ghi tại nguồn. Kiểm tra quyền sử dụng trước khi công bố.

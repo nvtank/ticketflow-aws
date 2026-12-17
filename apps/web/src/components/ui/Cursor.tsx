@@ -29,14 +29,27 @@ export function Cursor() {
   const label = useStageStore((s) => s.cursorLabel);
   const onImage = useStageStore((s) => s.cursorOnImage);
 
+  const active = enabled && mode !== 'hidden';
+
   useEffect(() => {
-    if (!enabled || !dotRef.current) return;
+    if (!active || !dotRef.current) return;
     const node = dotRef.current;
 
     const xTo = gsap.quickTo(node, 'x', { duration: 0.24, ease: 'power3.out' });
     const yTo = gsap.quickTo(node, 'y', { duration: 0.24, ease: 'power3.out' });
 
+    const hide = () => {
+      node.style.visibility = 'hidden';
+      document.body.classList.remove('ds-custom-cursor');
+    };
+
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return hide();
+      if (node.style.visibility !== 'visible') {
+        gsap.set(node, { x: e.clientX, y: e.clientY });
+        node.style.visibility = 'visible';
+        document.body.classList.add('ds-custom-cursor');
+      }
       const target = e.target instanceof Element ? e.target.closest('[data-cursor="magnet"]') : null;
       if (target) {
         const rect = target.getBoundingClientRect();
@@ -48,11 +61,20 @@ export function Cursor() {
       }
     };
 
-    window.addEventListener('pointermove', onMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onMove);
-  }, [enabled]);
+    window.addEventListener('pointermove', onMove, { capture: true, passive: true });
+    document.addEventListener('pointerleave', hide);
+    window.addEventListener('blur', hide);
+    return () => {
+      hide();
+      window.removeEventListener('pointermove', onMove, true);
+      document.removeEventListener('pointerleave', hide);
+      window.removeEventListener('blur', hide);
+      xTo.tween.kill();
+      yTo.tween.kill();
+    };
+  }, [active]);
 
-  if (!enabled || mode === 'hidden') return null;
+  if (!active) return null;
 
   const isView = mode === 'view';
   const isDrag = mode === 'drag';
@@ -63,9 +85,11 @@ export function Cursor() {
   return (
     <div
       ref={dotRef}
+      data-custom-cursor=""
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-[100] -translate-x-1/2 -translate-y-1/2 will-change-transform"
+      className="pointer-events-none fixed top-0 left-0 z-[2147483647] -translate-x-1/2 -translate-y-1/2 will-change-transform"
       style={{
+        visibility: 'hidden',
         mixBlendMode: isDefault && onImage ? 'difference' : 'normal',
       }}
     >
@@ -73,6 +97,7 @@ export function Cursor() {
         <span
           className="block rounded-full transition-[width,height,background-color] duration-200"
           style={{
+            boxShadow: '0 0 0 1px rgba(255,255,255,0.8)',
             width: onImage ? 22 : 10,
             height: onImage ? 22 : 10,
             backgroundColor: onImage ? '#FFFFFF' : 'var(--ink)',

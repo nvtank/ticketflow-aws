@@ -5,15 +5,7 @@ import Image from 'next/image';
 import { QRCodeSVG } from 'qrcode.react';
 import JsBarcode from 'jsbarcode';
 import { toPng } from 'html-to-image';
-import {
-  CalendarPlus,
-  Download,
-  RotateCw,
-  Scissors,
-  Share2,
-  Sparkles,
-  Check,
-} from 'lucide-react';
+import { CalendarPlus, Download, RotateCw, Scissors, Share2, Sparkles, Check } from 'lucide-react';
 import { toast } from 'sonner';
 import { gsap, Draggable, registerGsapPlugins } from '@/lib/gsap';
 import { prefersReducedMotion } from '@/lib/motion';
@@ -74,8 +66,10 @@ export function ConcertTicket({
     variant,
   );
 
-  const serial = orderCode || generateTicketSerial(concert.id, ticketId, concert.startsAt, seat?.seatCode);
-  const qrPayload = qrValue || `TIKFLOW|${serial}|${concert.slug ?? 'show'}|${seat?.seatCode ?? 'A17'}`;
+  const serial =
+    orderCode || generateTicketSerial(concert.id, ticketId, concert.startsAt, seat?.seatCode);
+  const qrPayload =
+    qrValue || `TIKFLOW|${serial}|${concert.slug ?? 'show'}|${seat?.seatCode ?? 'A17'}`;
 
   const parsedDate = new Date(concert.startsAt);
   const isValidDate = !Number.isNaN(parsedDate.getTime());
@@ -100,7 +94,8 @@ export function ConcertTicket({
   const rowLabel = seat?.row || seatCode.replace(/[0-9]/g, '') || 'A';
   const gateLabel = seat?.gate || 'CỔNG 02';
   const tierLabel = seat?.tier || 'EARLY BIRD';
-  const priceLabel = typeof seat?.priceVnd === 'number' ? formatCurrency(seat.priceVnd) : '1.450.000 ₫';
+  const priceLabel =
+    typeof seat?.priceVnd === 'number' ? formatCurrency(seat.priceVnd) : '1.450.000 ₫';
 
   // Render real Code-128 SVG barcode via JsBarcode
   useEffect(() => {
@@ -152,7 +147,13 @@ export function ConcertTicket({
     };
 
     const onLeave = () => {
-      gsap.to(host, { rotateX: 0, rotateY: 0, duration: 0.75, ease: 'expo.out', overwrite: 'auto' });
+      gsap.to(host, {
+        rotateX: 0,
+        rotateY: 0,
+        duration: 0.75,
+        ease: 'expo.out',
+        overwrite: 'auto',
+      });
       host.style.setProperty('--shadow-x', '0px');
       host.style.setProperty('--shadow-y', '20px');
     };
@@ -277,8 +278,7 @@ export function ConcertTicket({
 
   const isExternal = /^https?:\/\//.test(artworkSrc);
   const isCatalogCover = artworkSrc.startsWith('/catalog/');
-  const useFallbackBlur =
-    !isExternal && !concert.coverUrl && Boolean(fallbackPoster.blurDataURL);
+  const useFallbackBlur = !isExternal && !concert.coverUrl && Boolean(fallbackPoster.blurDataURL);
 
   return (
     <div className={cn('w-full', className)}>
@@ -296,7 +296,8 @@ export function ConcertTicket({
           className="relative w-full"
           style={{
             transformStyle: 'preserve-3d',
-            filter: 'drop-shadow(var(--shadow-x, 0px) var(--shadow-y, 20px) 26px rgba(18, 17, 16, 0.16))',
+            filter:
+              'drop-shadow(var(--shadow-x, 0px) var(--shadow-y, 20px) 26px rgba(18, 17, 16, 0.16))',
           }}
         >
           {/* ═══════════ FRONT FACE ═══════════ */}
@@ -315,7 +316,9 @@ export function ConcertTicket({
               style={{
                 background: preset.paperBg,
                 color: preset.inkColor,
-                borderColor: preset.fullBleedArtwork ? 'rgba(255,255,255,0.22)' : 'rgba(18,17,16,0.22)',
+                borderColor: preset.fullBleedArtwork
+                  ? 'rgba(255,255,255,0.22)'
+                  : 'rgba(18,17,16,0.22)',
               }}
             >
               {/* Swiss architectural hairline grid */}
@@ -374,7 +377,10 @@ export function ConcertTicket({
               {/* Body inner grid: portrait artwork + editorial details */}
               <div className="relative z-10 flex flex-1 flex-col justify-between gap-4 p-5 sm:flex-row sm:p-6">
                 {!preset.fullBleedArtwork && (
-                  <div className="relative aspect-[3/4] w-28 shrink-0 overflow-hidden rounded-lg border border-ink/15 bg-paper-3 sm:w-36">
+                  <div
+                    data-ticket-artwork=""
+                    className="relative aspect-[3/4] w-28 shrink-0 overflow-hidden rounded-lg border border-ink/15 bg-paper-3 sm:w-36"
+                  >
                     <Image
                       src={artworkSrc}
                       alt={`Poster ${concert.title}`}

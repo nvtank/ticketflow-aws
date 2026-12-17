@@ -36,6 +36,8 @@ export { QueryNotice } from '@/components/ui/query-notice';
 import { LayoutCanvas } from '@/components/seating/layout-canvas';
 import { ArtistCollection } from '@/components/discovery/artists';
 import { EventReviews } from '@/components/discovery/reviews';
+import { ConcertGuide } from './concert-guide';
+import { ConcertComments } from './concert-comments';
 import { SplitReveal } from '@/components/ui/SplitReveal';
 import { PerforationDivider } from '@/components/ui/PerforationDivider';
 import { ConcertTicket } from '@/components/ticket/ConcertTicket';
@@ -62,7 +64,13 @@ function formatSectionLabel(section?: EventData['sections'][number]) {
   return `${section.name} · ${section.ticketType.name}`;
 }
 
-export function EventInformation({ event }: { event: EventData }) {
+export function EventInformation({
+  event,
+  community = false,
+}: {
+  event: EventData;
+  community?: boolean;
+}) {
   const heroPosterRef = useRef<HTMLDivElement>(null);
   const totalDisplayRef = useRef<HTMLSpanElement>(null);
 
@@ -86,8 +94,7 @@ export function EventInformation({ event }: { event: EventData }) {
     defaultTemplateForCategory(event.category),
   );
 
-  const activeSection =
-    event.sections.find((s) => s.id === selectedSectionId) ?? event.sections[0];
+  const activeSection = event.sections.find((s) => s.id === selectedSectionId) ?? event.sections[0];
   const previewSection =
     event.sections.find((s) => s.id === (hoveredSectionId ?? selectedSectionId)) ??
     event.sections[0];
@@ -228,7 +235,8 @@ export function EventInformation({ event }: { event: EventData }) {
   const posterSrc = event.coverUrl || portraitFallback.src;
   const isExternalCover = /^https?:\/\//.test(posterSrc);
   const isDemoEvent = event.slug.startsWith('demo-') || posterSrc.startsWith('/catalog/');
-  const usePosterBlur = !isExternalCover && !event.coverUrl && Boolean(portraitFallback.blurDataURL);
+  const usePosterBlur =
+    !isExternalCover && !event.coverUrl && Boolean(portraitFallback.blurDataURL);
 
   return (
     <div className="space-y-12 pb-28">
@@ -260,7 +268,11 @@ export function EventInformation({ event }: { event: EventData }) {
             blurDataURL={usePosterBlur ? portraitFallback.blurDataURL : undefined}
             src={posterSrc}
             alt={`Poster sự kiện ${event.title}`}
-            className={posterSrc.startsWith('/catalog/') ? 'object-contain bg-ink' : 'object-cover object-[50%_22%]'}
+            className={
+              posterSrc.startsWith('/catalog/')
+                ? 'object-contain bg-ink'
+                : 'object-cover object-[50%_22%]'
+            }
           />
           <div className="absolute top-4 left-4 flex items-center gap-2">
             <span
@@ -370,6 +382,7 @@ export function EventInformation({ event }: { event: EventData }) {
         </div>
       </div>
 
+      {community && <ConcertGuide event={event} />}
       <PerforationDivider code="ZONE.MAP" label="SƠ ĐỒ KHU VỰC & VÉ PREVIEW" />
 
       {/* ── INTERACTIVE TOP-DOWN SEAT / ZONE OVERVIEW + LIVE TICKET PREVIEW ── */}
@@ -518,7 +531,9 @@ export function EventInformation({ event }: { event: EventData }) {
           {/* Preserve real saved venue LayoutCanvas when configured */}
           {event.seatMapLayout && (
             <Card>
-              <h3 className="mb-4 font-display text-xl font-semibold">Mặt bằng chi tiết sân khấu</h3>
+              <h3 className="mb-4 font-display text-xl font-semibold">
+                Mặt bằng chi tiết sân khấu
+              </h3>
               <LayoutCanvas design={event.seatMapLayout} />
               <p className="mt-3 text-xs text-ink-soft">
                 Trạng thái từng ghế trống được khóa theo thời gian thực ở bước chọn ghế.
@@ -569,7 +584,9 @@ export function EventInformation({ event }: { event: EventData }) {
             seat={{
               section: previewSection?.name ?? 'GENERAL',
               row: 'A',
-              seatCode: previewSection ? `${previewSection.name.slice(0, 1).toUpperCase()}08` : 'A08',
+              seatCode: previewSection
+                ? `${previewSection.name.slice(0, 1).toUpperCase()}08`
+                : 'A08',
               gate: 'CỔNG 01',
               tier: previewSection?.ticketType.name ?? 'STANDARD',
               priceVnd: previewSection?.ticketType.priceVnd ?? event.minPriceVnd,
@@ -614,6 +631,14 @@ export function EventInformation({ event }: { event: EventData }) {
         </section>
       )}
 
+      {community && (
+        <div className="grid items-start gap-12 lg:grid-cols-[1.25fr_1fr]">
+          <ConcertComments eventId={event.id} slug={event.slug} />
+          <div className="min-w-0">
+            <EventReviews eventId={event.id} slug={event.slug} />
+          </div>
+        </div>
+      )}
       <PerforationDivider code="MORE.SHOWS" label="CONCERT KHÁC" />
 
       {/* "Concert khác" reusing exact ConcertPosterCard from Section 6.3 */}
@@ -639,9 +664,7 @@ export function EventInformation({ event }: { event: EventData }) {
         <div className="fixed inset-x-0 bottom-3 z-40 px-3 sm:bottom-4 sm:px-6">
           <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 rounded-[14px] border border-ink bg-paper/95 px-4 py-3 shadow-[0_20px_50px_-14px_rgba(18,17,16,0.38)] backdrop-blur-md sm:px-6">
             <div className="min-w-0">
-              <span className="ds-mono block text-accent">
-                {formatSectionLabel(activeSection)}
-              </span>
+              <span className="ds-mono block text-accent">{formatSectionLabel(activeSection)}</span>
               <span className="block font-mono text-lg font-extrabold text-ink sm:text-xl">
                 <span ref={totalDisplayRef}>{formatCurrency(totalVnd)}</span>
               </span>
@@ -708,12 +731,11 @@ export function PublicEventDetail({ slug }: { slug: string }) {
         </Link>
       </Button>
       {query.data ? (
-        <>
-          <EventInformation event={query.data} />
-          <div className="mt-10 max-w-3xl pb-24">
-            <EventReviews eventId={query.data.id} slug={query.data.slug} />
-          </div>
-        </>
+        <EventInformation
+          key={query.data.id}
+          event={query.data}
+          community={['PUBLISHED', 'COMPLETED'].includes(query.data.status)}
+        />
       ) : (
         <QueryNotice
           pending={query.isPending}

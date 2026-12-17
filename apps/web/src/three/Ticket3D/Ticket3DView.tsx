@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { useFrame } from '@react-three/fiber';
-import { View, PerspectiveCamera } from '@react-three/drei';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { PerspectiveCamera } from '@react-three/drei';
 import * as THREE from 'three';
 import { stageTelemetry, useStageStore } from '@/lib/lenis';
-import { hasWebGLSupport } from '@/three/Stage';
+import { hasWebGLSupport, WebGLErrorBoundary } from '@/three/Stage';
 import { ConcertTicket } from '@/components/ticket/ConcertTicket';
 import {
   generateTicketSerial,
@@ -311,6 +311,8 @@ function TicketSlabMesh({
     const dt = Math.min(delta, 0.05);
     const group = groupRef.current;
     if (group) {
+      const visible = state.viewport.getCurrentViewport(state.camera);
+      group.scale.setScalar(Math.min(visible.width / 5.45, visible.height / 3.25));
       const targetY = stageTelemetry.pointerX * 0.42 + (dragRotation.current?.y ?? 0);
       const targetX = -stageTelemetry.pointerY * 0.24 + (dragRotation.current?.x ?? 0);
       const easeRate = 1 - Math.exp(-5.5 * dt);
@@ -379,54 +381,50 @@ export function Ticket3DView({
   const dragRot = useRef({ x: 0, y: 0 });
   const dragging = useRef<{ active: boolean; x: number; y: number }>({ active: false, x: 0, y: 0 });
 
-  if (reducedMotion || !webglReady) {
-    return (
-      <div className="space-y-3">
-        <ConcertTicket concert={concert} seat={seat} variant={variant} interactive showActions />
-        <p className="ds-mono text-center text-ink-soft">
-          CHẾ ĐỘ VÉ TƯƠNG TÁC 3D CSS (THIẾT BỊ ĐANG TẮT WEBGL HOẶC GIẢM CHUYỂN ĐỘNG)
-        </p>
-      </div>
-    );
-  }
+  const fallback = (
+    <div className="space-y-3">
+      <ConcertTicket concert={concert} seat={seat} variant={variant} interactive showActions />
+      <p className="ds-mono text-center text-ink-soft">
+        CHẾ ĐỘ VÉ TƯƠNG TÁC 3D CSS (THIẾT BỊ ĐANG TẮT WEBGL HOẶC GIẢM CHUYỂN ĐỘNG)
+      </p>
+    </div>
+  );
+  if (reducedMotion || !webglReady) return fallback;
 
   return (
-    <div
-      data-cursor="drag"
-      data-cursor-label="XOAY 3D"
-      className={`relative touch-pan-y select-none ${className}`}
-      onPointerDown={(e) => {
-        dragging.current = { active: true, x: e.clientX, y: e.clientY };
-        e.currentTarget.setPointerCapture(e.pointerId);
-      }}
-      onPointerMove={(e) => {
-        if (!dragging.current.active) return;
-        const dx = e.clientX - dragging.current.x;
-        const dy = e.clientY - dragging.current.y;
-        dragging.current.x = e.clientX;
-        dragging.current.y = e.clientY;
-        dragRot.current.y += dx * 0.01;
-        dragRot.current.x = Math.max(-0.7, Math.min(0.7, dragRot.current.x + dy * 0.008));
-      }}
-      onPointerUp={() => {
-        dragging.current.active = false;
-      }}
-      onPointerCancel={() => {
-        dragging.current.active = false;
-      }}
-    >
-      <View className="size-full">
-        <PerspectiveCamera makeDefault position={[0, 0, 5.6]} fov={38} />
-        <ambientLight intensity={1.15} color="#FFFBF4" />
-        <directionalLight position={[4, 5, 6]} intensity={1.1} color="#FFF6E8" />
-        <pointLight position={[-4, -2, 4]} intensity={0.6} color="#FFE4D6" />
-        <TicketSlabMesh
-          concert={concert}
-          seat={seat}
-          variant={variant}
-          dragRotation={dragRot}
-        />
-      </View>
-    </div>
+    <WebGLErrorBoundary fallback={fallback}>
+      <div
+        data-cursor="drag"
+        data-cursor-label="XOAY 3D"
+        className={`relative touch-pan-y select-none ${className}`}
+        onPointerDown={(e) => {
+          dragging.current = { active: true, x: e.clientX, y: e.clientY };
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={(e) => {
+          if (!dragging.current.active) return;
+          const dx = e.clientX - dragging.current.x;
+          const dy = e.clientY - dragging.current.y;
+          dragging.current.x = e.clientX;
+          dragging.current.y = e.clientY;
+          dragRot.current.y += dx * 0.01;
+          dragRot.current.x = Math.max(-0.7, Math.min(0.7, dragRot.current.x + dy * 0.008));
+        }}
+        onPointerUp={() => {
+          dragging.current.active = false;
+        }}
+        onPointerCancel={() => {
+          dragging.current.active = false;
+        }}
+      >
+        <Canvas className="size-full">
+          <PerspectiveCamera makeDefault position={[0, 0, 5.6]} fov={38} />
+          <ambientLight intensity={1.15} color="#FFFBF4" />
+          <directionalLight position={[4, 5, 6]} intensity={1.1} color="#FFF6E8" />
+          <pointLight position={[-4, -2, 4]} intensity={0.6} color="#FFE4D6" />
+          <TicketSlabMesh concert={concert} seat={seat} variant={variant} dragRotation={dragRot} />
+        </Canvas>
+      </div>
+    </WebGLErrorBoundary>
   );
 }

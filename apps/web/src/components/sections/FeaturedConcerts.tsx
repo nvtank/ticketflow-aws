@@ -2,23 +2,24 @@
 
 import { useMemo, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowUpRight } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
-import { gsap, Draggable, ScrollTrigger, registerGsapPlugins } from '@/lib/gsap';
-import { prefersReducedMotion } from '@/lib/motion';
+import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { useStageStore } from '@/lib/lenis';
+import { formatCurrency } from '@/lib/utils';
 import { apiGet, eventListSchema } from '@/lib/api-client';
 import { categoryLabel } from '@/lib/events';
 import { SHOWCASE_CONCERTS } from '@/data/stage-catalog';
 import { STAGE_IMAGES } from '@/lib/images';
 import { resolveConcertAccent } from '@/lib/colors';
 import { useSectionTheme } from '@/hooks/useSectionTheme';
-import { SplitReveal } from '@/components/ui/SplitReveal';
-import { VelocitySkew } from '@/components/ui/VelocitySkew';
 import { StageLink } from '@/components/nav/TicketTransition';
-import { ConcertPosterCard, type ConcertPosterCardData } from './ConcertPosterCard';
+import type { ConcertPosterCardData } from './ConcertPosterCard';
 
 export function FeaturedConcerts() {
   const sectionRef = useRef<HTMLElement>(null);
+  const jump = useRef<(direction: number) => void>(() => {});
   const pinWrapRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
 
@@ -29,7 +30,7 @@ export function FeaturedConcerts() {
     ribbonMode: 'rail',
   });
 
-  // Live API events merged seamlessly with curated portrait Daylight Stage showcases
+  // Keep the same number of sleeves while live events load.
   const eventsQuery = useQuery({
     queryKey: ['events', 'home-featured'],
     queryFn: ({ signal }) =>
@@ -102,106 +103,280 @@ export function FeaturedConcerts() {
     return [...mappedLive, ...fallbackFill].slice(0, 6);
   }, [eventsQuery.data?.items]);
 
-  // Desktop: pinned vertical scroll -> horizontal rail + parallel mouse drag with inertia
   useGSAP(
     () => {
-      const pinWrap = pinWrapRef.current;
-      const rail = railRef.current;
-      if (!pinWrap || !rail || prefersReducedMotion()) return;
-      registerGsapPlugins();
-
+      const section = sectionRef.current!;
+      const viewport = pinWrapRef.current!;
+      const rail = railRef.current!;
       const mm = gsap.matchMedia();
-      mm.add('(min-width: 1024px)', () => {
-        const getDistance = () => Math.max(0, rail.scrollWidth - pinWrap.clientWidth + 96);
+      mm.add(
+        {
+          wide: '(min-width: 960px) and (min-height: 640px) and (pointer: fine)',
+          reduce: '(prefers-reduced-motion: reduce)',
+          all: 'all',
+        },
+        (ctx) => {
+          const { wide, reduce } = ctx.conditions!;
+          const sticky = wide && !reduce && rail.offsetWidth > viewport.clientWidth;
+          let trackWidth = 0,
+            visibleWidth = 0;
+          const distance = () => Math.max(0, trackWidth - visibleWidth);
+          let centers: number[] = [];
+          const sleeves = Array.from(rail.children) as HTMLElement[];
+          const step = () =>
+            sleeves.length > 1 ? sleeves[1]!.offsetLeft - sleeves[0]!.offsetLeft : 0;
+          let trigger: ScrollTrigger | undefined;
+          let offset = 0;
+          const paint = (x: number) => {
+            offset = x;
+            if (sticky) rail.style.transform = 'translate3d(' + -x + 'px,0,0)';
+            section.style.setProperty(
+              '--played',
+              String((visibleWidth + x) / Math.max(1, trackWidth)),
+            );
+            if (!sticky) return;
+            const middle = visibleWidth / 2;
+            for (const [index, sleeve] of sleeves.entries()) {
+              const d = ((centers[index] ?? 0) - x - middle) / Math.max(1, middle);
+              const k = Math.min(1, Math.abs(d));
+              sleeve.style.transform =
+                'perspective(1200px) rotateY(' +
+                -d * 11 +
+                'deg) rotateZ(' +
+                d * 3 +
+                'deg) translateY(' +
+                k * k * 24 +
+                'px)';
+            }
+          };
+          const sync = () => paint(viewport.scrollLeft);
+          if (sticky) {
+            section.dataset.sticky = '';
+            viewport.scrollLeft = 0;
+            trigger = ScrollTrigger.create({
+              trigger: section,
+              start: 'top top',
+              end: 'bottom bottom',
+              onUpdate: (self) => paint(self.progress * distance()),
+              onRefresh: (self) => paint(self.progress * distance()),
+            });
+          } else {
+            viewport.addEventListener('scroll', sync, { passive: true });
+          }
+          const resize = () => {
+            trackWidth = rail.offsetWidth;
+            visibleWidth = viewport.clientWidth;
+            centers = sleeves.map((el) => el.offsetLeft + el.offsetWidth / 2);
+            if (sticky) {
+              section.style.setProperty('--travel', distance() + 'px');
+              ScrollTrigger.refresh();
+            } else sync();
+          };
+          const observer = new ResizeObserver(resize);
+          observer.observe(viewport);
+          observer.observe(rail);
+          resize();
 
-        const tween = gsap.to(rail, {
-          x: () => -getDistance(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: pinWrap,
-            start: 'top top',
-            end: () => `+=${Math.max(700, getDistance())}`,
-            pin: true,
-            scrub: 0.65,
-            invalidateOnRefresh: true,
-            anticipatePin: 1,
-          },
-        });
-
-        // Parallel horizontal mouse drag with InertiaPlugin synced to scroll position
-        const proxy = document.createElement('div');
-        const draggables = Draggable.create(proxy, {
-          trigger: rail,
-          type: 'x',
-          inertia: true,
-          dragClickables: true,
-          onDrag() {
-            const st = tween.scrollTrigger;
-            if (!st) return;
-            const nextScroll = st.scroll() - this.deltaX * 1.4;
-            window.scrollTo({ top: Math.max(st.start, Math.min(st.end, nextScroll)) });
-          },
-        });
-
-        return () => {
-          draggables.forEach((d) => d.kill());
-          tween.scrollTrigger?.kill();
-          tween.kill();
-          ScrollTrigger.refresh();
-        };
-      });
-
+          // Vertical scroll is the sole source of truth on desktop, even during a drag.
+          const move = (x: number, now = false) => {
+            const pos = gsap.utils.clamp(0, distance(), x);
+            if (!trigger) {
+              viewport.scrollTo({ left: pos, behavior: now || reduce ? 'instant' : 'smooth' });
+              return;
+            }
+            const y = trigger.start + pos;
+            const lenis = useStageStore.getState().lenis;
+            if (lenis) lenis.scrollTo(y, { immediate: now, duration: 0.5 });
+            else window.scrollTo({ top: y, behavior: now ? 'instant' : 'smooth' });
+          };
+          jump.current = (direction) => move(offset + direction * step());
+          let start: number | undefined,
+            initial = 0,
+            drag = false;
+          const down = (e: PointerEvent) => {
+            drag = false;
+            if (e.button !== 0 || e.pointerType !== 'mouse') return;
+            start = e.clientX;
+            initial = offset;
+          };
+          const dragMove = (e: PointerEvent) => {
+            if (start === undefined || !e.buttons) return;
+            const dx = start - e.clientX;
+            if (!drag && Math.abs(dx) < 6) return;
+            if (!drag) {
+              rail.setPointerCapture(e.pointerId);
+              drag = true;
+              rail.dataset.dragging = '';
+            }
+            move(initial + dx, true);
+          };
+          const end = () => {
+            start = undefined;
+            delete rail.dataset.dragging;
+          };
+          const blockClick = (e: MouseEvent) => {
+            if (drag && e.detail) {
+              e.preventDefault();
+              e.stopPropagation();
+              drag = false;
+            }
+          };
+          const focus = (e: FocusEvent) => {
+            const tile = (e.target as HTMLElement).closest('article');
+            if (tile && sticky && (e.target as HTMLElement).matches(':focus-visible')) {
+              move(tile.offsetLeft + (tile.offsetWidth - viewport.clientWidth) / 2, true);
+            }
+          };
+          const keys = (event: KeyboardEvent) => {
+            if (event.altKey || event.metaKey || event.ctrlKey) return;
+            const anchor = event.target as HTMLElement;
+            const current = sleeves.findIndex((tile) => tile.contains(anchor));
+            if (current === -1) return;
+            const target =
+              event.key === 'ArrowRight'
+                ? current + 1
+                : event.key === 'ArrowLeft'
+                  ? current - 1
+                  : event.key === 'Home'
+                    ? 0
+                    : event.key === 'End'
+                      ? sleeves.length - 1
+                      : undefined;
+            if (target === undefined) return;
+            event.preventDefault();
+            const tile = sleeves[target];
+            if (!tile) return;
+            tile.querySelector('a')?.focus({ preventScroll: true });
+            if (!sticky) move(tile.offsetLeft + (tile.offsetWidth - visibleWidth) / 2);
+          };
+          rail.addEventListener('keydown', keys);
+          rail.addEventListener('pointerdown', down);
+          rail.addEventListener('pointermove', dragMove);
+          window.addEventListener('pointerup', end);
+          window.addEventListener('pointercancel', end);
+          rail.addEventListener('click', blockClick, true);
+          rail.addEventListener('focusin', focus);
+          return () => {
+            observer.disconnect();
+            trigger?.kill();
+            rail.removeEventListener('keydown', keys);
+            rail.removeEventListener('pointerdown', down);
+            rail.removeEventListener('pointermove', dragMove);
+            window.removeEventListener('pointerup', end);
+            window.removeEventListener('pointercancel', end);
+            rail.removeEventListener('click', blockClick, true);
+            rail.removeEventListener('focusin', focus);
+            viewport.removeEventListener('scroll', sync);
+            rail.style.removeProperty('transform');
+            sleeves.forEach((tile) => tile.style.removeProperty('transform'));
+            delete section.dataset.sticky;
+            section.style.removeProperty('--travel');
+          };
+        },
+      );
       return () => mm.revert();
     },
-    { scope: sectionRef, dependencies: [cards.length] },
+    { scope: sectionRef, dependencies: [cards.map((c) => c.id).join(',')], revertOnUpdate: true },
   );
 
   return (
     <section
-      ref={sectionRef}
       id="featured-concerts"
-      className="relative z-10 overflow-hidden bg-paper py-16 lg:py-0"
+      ref={sectionRef}
+      className="record-shop"
+      aria-labelledby="record-title"
     >
-      <div ref={pinWrapRef} className="flex flex-col justify-center lg:min-h-[100svh] lg:py-20">
-        <div className="stage-container mb-8 flex flex-wrap items-end justify-between gap-6">
+      <div className="record-window">
+        <div className="record-top">
           <div>
-            <p className="eyebrow">SEC.02 · CONCERT NỔI BẬT</p>
-            <SplitReveal
-              as="h2"
-              text="Những Đêm Diễn Đang Chờ Bạn"
-              className="mt-3 font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl"
-            />
+            <p className="story-kicker">02 &nbsp; / &nbsp; Concert nổi bật</p>
+            <h2 id="record-title" className="story-title">
+              Chọn một <em>đêm diễn.</em>
+            </h2>
           </div>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="ds-mono hidden text-ink-soft lg:inline">
-              CUỘN DỌC HOẶC KÉO NGANG ĐỂ LƯỚT POSTER →
-            </span>
-            <StageLink href="/events" className="text-link">
-              Tất cả concert <ArrowUpRight className="size-4" />
-            </StageLink>
-          </div>
+          <StageLink href="/events" className="story-link">
+            Tất cả concert <ArrowUpRight size={19} />
+          </StageLink>
         </div>
-
-        {/* Horizontal poster track: pinned on desktop, touch snap swipe carousel on mobile */}
-        <div className="w-full overflow-x-auto pb-4 lg:overflow-visible lg:pb-0">
+        <div ref={pinWrapRef} className="record-mask">
           <div
+            className="record-track"
             ref={railRef}
+            onDragStart={(e) => e.preventDefault()}
             data-cursor="drag"
-            data-cursor-label="KÉO"
-            className="flex snap-x snap-mandatory gap-5 px-4 sm:px-8 lg:w-max lg:snap-none lg:gap-7 lg:px-[max(2rem,calc((100vw-1440px)/2+2rem))]"
           >
-            {cards.map((item, idx) => (
-              <VelocitySkew
-                key={item.id}
-                axis="x"
-                maxDeg={3.5}
-                className="w-[78vw] max-w-[330px] shrink-0 snap-start sm:w-[310px] lg:w-[330px]"
-              >
-                <ConcertPosterCard item={item} index={idx} className="h-full" />
-              </VelocitySkew>
+            {cards.map((item, index) => (
+              <article key={item.id}>
+                <StageLink
+                  draggable={false}
+                  href={item.href!}
+                  aria-label={item.title}
+                  onClick={(e) => {
+                    const rect = e.currentTarget.querySelector('figure')!.getBoundingClientRect();
+                    useStageStore.getState().setFlipPoster({
+                      src: item.coverSrc,
+                      slug: item.slug,
+                      rect: {
+                        left: rect.left,
+                        top: rect.top,
+                        width: rect.width,
+                        height: rect.height,
+                      },
+                      accentColor: item.accentColor,
+                    });
+                  }}
+                >
+                  <div className="record-sleeve">
+                    <div className="record-vinyl" aria-hidden="true">
+                      <span>
+                        TF
+                        <br />0{index + 1}
+                      </span>
+                    </div>
+                    <figure>
+                      <Image src={item.coverSrc} alt="" fill unoptimized draggable={false} />
+                      <small>
+                        {item.statusTag === 'MINH HỌA'
+                          ? 'Minh họa'
+                          : item.slug.startsWith('demo-')
+                            ? 'Demo'
+                            : item.statusTag}
+                      </small>
+                      <i>
+                        <ArrowUpRight />
+                      </i>
+                    </figure>
+                  </div>
+                  <div className="record-note">
+                    <time dateTime={item.startsAt}>
+                      {new Date(item.startsAt).toLocaleDateString('vi-VN', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        timeZone: 'Asia/Ho_Chi_Minh',
+                      })}
+                    </time>
+                    <div>
+                      <h3>{item.title.replace(/ · Demo$/, '')}</h3>
+                      <p>
+                        {item.city} ·{' '}
+                        {item.availableSeats ? formatCurrency(item.minPriceVnd) : 'Hết vé'}
+                      </p>
+                    </div>
+                  </div>
+                </StageLink>
+              </article>
             ))}
           </div>
+        </div>
+        <div className="record-control">
+          <button aria-label="Poster trước" onClick={() => jump.current(-1)}>
+            <ArrowLeft />
+          </button>
+          <button aria-label="Poster sau" onClick={() => jump.current(1)}>
+            <ArrowRight />
+          </button>
+          <div aria-hidden="true" />
+          <span>Kéo ngang để lướt đĩa</span>
         </div>
       </div>
     </section>

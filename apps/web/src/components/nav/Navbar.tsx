@@ -2,20 +2,19 @@
 
 import { Wordmark } from '@/components/layout/brand';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
-import { ArrowUpRight, Menu, Search, Ticket, Bell } from 'lucide-react';
+import { ArrowUpRight, UserRound, Search, Ticket, Bell } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
-import { gsap, registerGsapPlugins } from '@/lib/gsap';
-import { dur, ease, prefersReducedMotion } from '@/lib/motion';
-import { scrollToTarget, stageTelemetry, useStageStore } from '@/lib/lenis';
+import { gsap } from '@/lib/gsap';
+import { ease, prefersReducedMotion } from '@/lib/motion';
+import { scrollToTarget, useStageStore } from '@/lib/lenis';
 import { usePublicNavigation } from './usePublicNavigation';
 import { apiGet } from '@/lib/api-client';
-import { RollText } from '@/components/ui/RollText';
-import { SectionIndicator } from './SectionIndicator';
+import styles from './navigation.module.css';
 import { MenuOverlay } from './MenuOverlay';
 import { StageLink } from './TicketTransition';
 import {
@@ -86,25 +85,25 @@ export function flyMiniTicketToNav(sourceEl: HTMLElement | null) {
   });
 }
 
-export function Navbar() {
+type NavbarProps = {
+  workspace?: { title: string; onOpen: () => void };
+};
+
+export function Navbar({ workspace }: NavbarProps) {
   const pathname = usePathname();
   const { user, account, tickets, links } = usePublicNavigation();
-  const navTheme = useStageStore((s) => s.navTheme);
   const ticketCount = useStageStore((s) => s.ticketCount);
-  const menuOpen = useStageStore((s) => s.menuOpen);
-  const setMenuOpen = useStageStore((s) => s.setMenuOpen);
-
-  const closeMenu = useCallback(() => setMenuOpen(false), [setMenuOpen]);
+  const navTheme = useStageStore((s) => s.navTheme);
   const [compact, setCompact] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-
+  const [panel, setPanel] = useState<'menu' | 'search' | null>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const shellRef = useRef<HTMLDivElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
-  const lastScrollY = useRef(0);
+  const foldRef = useRef<HTMLDivElement>(null);
+  const highlightRef = useRef<HTMLSpanElement>(null);
+  const light =
+    pathname === '/login' || pathname === '/register' || (pathname === '/' && navTheme === 'dark');
+  const destination =
+    !user && pathname === '/login' ? { href: '/register', label: 'Đăng ký' } : account;
 
-  // Sync live ticket count for authenticated customers (preserves all API logic)
   const myTicketsQuery = useQuery({
     queryKey: ['tickets', 'nav-count', user?.id],
     queryFn: () => apiGet('/tickets/me?page=1&pageSize=1', ticketCountSchema),
@@ -117,309 +116,264 @@ export function Navbar() {
     useStageStore.getState().setTicketCount(myTicketsQuery.data?.pagination.total ?? 0);
   }, [myTicketsQuery.data?.pagination.total]);
 
-  // Continuous perforation tear progress & scroll-direction pill collapse
   useEffect(() => {
-    registerGsapPlugins();
-    let rafId = 0;
+    if (!panel) return;
+    const store = useStageStore.getState();
+    store.setMenuOpen(true);
+    return () => store.setMenuOpen(false);
+  }, [panel]);
 
-    const update = () => {
-      const y = window.scrollY;
-      const delta = y - lastScrollY.current;
-      if (y > 160 && delta > 7 && !menuOpen && !searchOpen) {
-        setCompact(true);
-      } else if (delta < -6 || y <= 110) {
-        setCompact(false);
-      }
-      lastScrollY.current = y;
-
-      if (progressBarRef.current) {
-        const pct = Math.max(0, Math.min(1, stageTelemetry.progress));
-        progressBarRef.current.style.transform = `scaleX(${pct})`;
-      }
-      rafId = requestAnimationFrame(update);
-    };
-
-    rafId = requestAnimationFrame(update);
-    return () => cancelAnimationFrame(rafId);
-  }, [menuOpen, searchOpen]);
-
-  // Smooth GSAP morph between full ticket navbar and compact floating pill
-  useGSAP(
-    () => {
-      if (!shellRef.current) return;
-      if (prefersReducedMotion()) {
-        shellRef.current.style.maxWidth = compact ? '520px' : '1408px';
+  // Accumulate small trackpad deltas and leave room for a deliberate reversal.
+  useEffect(() => {
+    let anchor = Math.max(0, window.scrollY);
+    let folded = false;
+    function onScroll() {
+      const y = Math.max(0, window.scrollY);
+      if (useStageStore.getState().menuOpen || foldRef.current?.querySelector(':focus-visible')) {
+        anchor = y;
         return;
       }
-      gsap.to(shellRef.current, {
-        maxWidth: compact ? 520 : 1408,
-        duration: dur.sm,
-        ease: ease.out,
-        overwrite: 'auto',
+      if (folded) {
+        anchor = Math.max(anchor, y);
+        if (y > 90 && anchor - y < 30) return;
+      } else {
+        anchor = Math.min(anchor, y);
+        if (y < 154 || y - anchor < 66) return;
+      }
+      folded = !folded;
+      anchor = y;
+      setCompact(folded);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useGSAP(
+    () => {
+      if (!prefersReducedMotion()) {
+        gsap.from(headerRef.current, {
+          y: -22,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'expo.out',
+          clearProps: 'transform,opacity',
+        });
+      }
+    },
+    { scope: headerRef },
+  );
+
+  useGSAP(
+    () => {
+      const fold = foldRef.current;
+      if (!fold) return;
+      const motion = !prefersReducedMotion() && fold.offsetParent !== null;
+      gsap.to(fold, {
+        width: compact ? 0 : 'auto',
+        opacity: compact ? 0 : 1,
+        duration: motion ? 0.49 : 0,
+        ease: 'power3.inOut',
+        overwrite: true,
+        clearProps: compact ? '' : 'width,opacity',
       });
     },
     { scope: headerRef, dependencies: [compact] },
   );
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const darkSurface = navTheme === 'dark';
+  const highlight = (item: HTMLElement | null) => {
+    const marker = highlightRef.current;
+    if (!marker) return;
+    const duration = prefersReducedMotion() ? 0 : 0.34;
+    gsap.to(marker, {
+      ...(item ? { x: item.offsetLeft, width: item.offsetWidth } : {}),
+      opacity: item ? 1 : 0,
+      duration,
+      ease: 'power3.out',
+      overwrite: true,
+    });
+  };
 
   return (
-    <>
-      <header
-        ref={headerRef}
-        onFocusCapture={() => setCompact(false)}
-        className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4"
+    <header
+      ref={headerRef}
+      className={cn(styles.bar, workspace && 'workspace-header', workspace && styles.workspace)}
+      data-light={light}
+      data-compact={compact}
+      data-navbar=""
+    >
+      <StageLink
+        href="/"
+        id="ds-nav-logo"
+        aria-label="TickFlow — Trang chủ"
+        className={styles.logo}
       >
-        <div
-          ref={shellRef}
-          className={cn(
-            'pointer-events-auto relative mx-auto flex h-[62px] w-full items-center justify-between gap-2 rounded-[12px] border px-4 shadow-[0_12px_34px_-18px_rgba(18,17,16,0.28)] backdrop-blur-md transition-colors duration-300 sm:h-[68px] sm:px-6',
-            darkSurface
-              ? 'border-paper/20 bg-ink/88 text-paper'
-              : 'border-ink/18 bg-paper/92 text-ink',
-          )}
+        <Wordmark />
+      </StageLink>
+      <div ref={foldRef} className={styles.fold} inert={compact}>
+        <nav
+          aria-label="Điều hướng chính"
+          className={styles.links}
+          onPointerLeave={() => highlight(null)}
+          onBlur={() => highlight(null)}
         >
-          {/* Left & Right ticket semi-circular notches */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 -left-[7px] size-3.5 -translate-y-1/2 rounded-full border-r border-ink/20 bg-paper"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 -right-[7px] size-3.5 -translate-y-1/2 rounded-full border-l border-ink/20 bg-paper"
-          />
-
-          {/* Left ticket half: Brand + Vertical Perforation + Section Indicator */}
-          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-            <StageLink
-              href="/"
-              id="ds-nav-logo"
-              data-cursor="magnet"
-              aria-label="TickFlow — Trang chủ"
-              className="group inline-flex shrink-0 items-center gap-2.5 text-current no-underline"
-            >
-              <Wordmark />
-            </StageLink>
-
-            {/* Vertical perforation separating brand from navigation */}
-            <span
-              aria-hidden="true"
-              className="ds-perf-rule-v hidden h-8 min-[1431px]:block"
-            />
-
-            <SectionIndicator className="max-[1430px]:!hidden" />
-          </div>
-
-          {/* Center navigation links (hidden cleanly when collapsed to compact pill) */}
-          {!compact && (
-            <nav
-              aria-label="Điều hướng chính"
-              className="hidden items-center gap-1 xl:flex"
-            >
-              {links.map((link) => {
-                const active = isActive(link.href);
-                const handleHashClick = (e: React.MouseEvent) => {
-                  if (pathname === '/' && link.homeHash && e.metaKey === false && e.ctrlKey === false) {
-                    const target = document.querySelector(link.homeHash);
-                    if (target) {
-                      e.preventDefault();
-                      scrollToTarget(link.homeHash);
-                    }
+          <span aria-hidden ref={highlightRef} className={styles.marker} />
+          {links.map((link) => {
+            const active = pathname === link.href || pathname.startsWith(link.href + '/');
+            return (
+              <StageLink
+                key={link.href}
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                onPointerEnter={(e) => highlight(e.currentTarget)}
+                onFocus={(e) => highlight(e.currentTarget)}
+                onClick={(e) => {
+                  if (
+                    pathname !== '/' ||
+                    !link.homeHash ||
+                    e.metaKey ||
+                    e.ctrlKey ||
+                    e.shiftKey ||
+                    e.altKey
+                  )
+                    return;
+                  if (document.querySelector(link.homeHash)) {
+                    e.preventDefault();
+                    scrollToTarget(link.homeHash);
                   }
-                };
-                return (
-                  <StageLink
-                    key={link.href}
-                    href={link.href}
-                    onClick={handleHashClick}
-                    aria-current={active ? 'page' : undefined}
-                    data-cursor="magnet"
-                    className={cn(
-                      'group relative inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[13px] font-medium no-underline transition-colors',
-                      darkSurface ? 'text-paper/90 hover:text-paper' : 'text-ink/85 hover:text-ink',
-                    )}
-                  >
-                    {/* Circular stamp dot popping on hover or active */}
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'size-1.5 rounded-full bg-accent transition-transform duration-200',
-                        active ? 'scale-100' : 'scale-0 group-hover:scale-100',
-                      )}
-                    />
-                    <RollText text={link.label} />
-                  </StageLink>
-                );
-              })}
-            </nav>
-          )}
-
-          {/* Right ticket stub actions */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {!compact && (
-              <>
-                {user && (
-                  <StageLink
-                    href="/notifications"
-                    aria-label="Thông báo"
-                    data-cursor="magnet"
-                    className={cn(
-                      'inline-flex size-10 items-center justify-center rounded-lg border transition-colors',
-                      darkSurface
-                        ? 'border-paper/20 hover:bg-paper/10'
-                        : 'border-ink/15 hover:bg-highlight',
-                    )}
-                  >
-                    <Bell className="size-4" />
-                  </StageLink>
-                )}
-
-                <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
-                  <DialogTrigger asChild>
-                    <button
-                      type="button"
-                      aria-label="Tìm kiếm concert"
-                      data-cursor="magnet"
-                      className={cn(
-                        'inline-flex size-10 items-center justify-center rounded-lg border transition-colors',
-                        darkSurface
-                          ? 'border-paper/20 hover:bg-paper/10'
-                          : 'border-ink/15 hover:bg-highlight',
-                      )}
-                    >
-                      <Search className="size-4" />
-                    </button>
-                  </DialogTrigger>
-                  <DialogContent closeLabel="Đóng tìm kiếm">
-                    <DialogTitle className="font-display text-2xl font-semibold">
-                      Tìm đêm diễn tiếp theo
-                    </DialogTitle>
-                    <DialogDescription className="mt-1 text-sm text-ink-soft">
-                      Nhập tên concert, nghệ sĩ hoặc thành phố bạn muốn tham dự.
-                    </DialogDescription>
-                    <form action="/events" className="mt-5 flex gap-2">
-                      <label htmlFor="ds-nav-search-input" className="sr-only">
-                        Tên concert hoặc nghệ sĩ
-                      </label>
-                      <input
-                        id="ds-nav-search-input"
-                        name="q"
-                        type="search"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Ví dụ: Đêm nhạc Hà Nội, Indie, Jazz…"
-                        className="h-12 flex-1 rounded-lg border border-ink/20 bg-paper-2 px-4 text-sm text-ink outline-none focus-visible:border-accent"
-                      />
-                      <button
-                        type="submit"
-                        className="inline-flex h-12 items-center gap-1.5 rounded-lg bg-ink px-5 font-mono text-xs font-semibold text-paper uppercase hover:bg-accent"
-                      >
-                        Tìm <ArrowUpRight className="size-4" />
-                      </button>
-                    </form>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {[
-                        { label: 'Âm nhạc', cat: 'MUSIC' },
-                        { label: 'Workshop', cat: 'WORKSHOP' },
-                        { label: 'Hội nghị', cat: 'CONFERENCE' },
-                        { label: 'Thể thao', cat: 'SPORTS' },
-                      ].map((item) => (
-                        <DialogClose asChild key={item.cat}>
-                          <Link
-                            href={`/events?category=${item.cat}`}
-                            className="rounded-md border border-dashed border-ink/25 bg-paper-2 px-3 py-1.5 font-mono text-[11px] font-semibold text-ink uppercase hover:bg-highlight"
-                          >
-                            {item.label} ↗
-                          </Link>
-                        </DialogClose>
-                      ))}
-                    </div>
-                  </DialogContent>
-                </Dialog>
-
-                {/* Ticket-stub button: "Vé của tôi" with live badge */}
-                {tickets && (
-                  <StageLink
-                    id="ds-nav-my-tickets"
-                    href={tickets.href}
-                    data-cursor="buy"
-                    data-cursor-label="VÉ"
-                    className="ds-stub-shape hidden h-10 items-center gap-2 bg-accent px-4 font-mono text-[11px] font-bold tracking-[0.1em] text-white uppercase no-underline transition-colors hover:bg-ink hover:text-paper sm:inline-flex"
-                  >
-                    <Ticket className="size-3.5" />
-                    <span>{tickets.label}</span>
-                    <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-highlight px-1.5 py-0.5 text-[10px] font-extrabold text-ink">
-                      {ticketCount}
-                    </span>
-                  </StageLink>
-                )}
-
-                <StageLink
-                  href={account.href}
-                  data-cursor="magnet"
-                  className={cn(
-                    'hidden h-10 items-center gap-1 rounded-lg border px-3.5 font-mono text-[11px] font-semibold tracking-[0.08em] uppercase no-underline transition-colors md:inline-flex',
-                    darkSurface
-                      ? 'border-paper/25 text-paper hover:bg-paper hover:text-ink'
-                      : 'border-ink/20 bg-paper-2 text-ink hover:bg-highlight',
-                  )}
-                >
-                  {account.label}
-                  <ArrowUpRight className="size-3.5" />
-                </StageLink>
-              </>
-            )}
-
-            {/* Menu booklet trigger */}
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              aria-expanded={menuOpen}
-              aria-label="Mở sổ vé điều hướng"
-              data-cursor="magnet"
-              className={cn(
-                'inline-flex h-10 items-center gap-2 rounded-lg border px-3 font-mono text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors',
-                darkSurface
-                  ? 'border-paper/30 bg-paper/10 text-paper hover:bg-accent hover:border-accent'
-                  : 'border-ink bg-ink text-paper hover:bg-accent hover:border-accent',
-              )}
-            >
-              <Menu className="size-4" />
-              <span className="hidden sm:inline">Menu</span>
-            </button>
-          </div>
-
-          {/* Bottom perforated scroll-progress tear track */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute right-4 bottom-0 left-4 h-[3px] overflow-hidden"
+                }}
+              >
+                {link.label}
+              </StageLink>
+            );
+          })}
+        </nav>
+      </div>
+      <div className={styles.actions}>
+        <SearchDialog
+          open={panel === 'search'}
+          onOpenChange={(open) => setPanel(open ? 'search' : null)}
+        />
+        {user && (
+          <StageLink
+            className={cn(styles.icon, styles.bell)}
+            data-cursor="magnet"
+            aria-label="Thông báo"
+            href="/notifications"
+            title="Thông báo"
           >
-            <div
-              className="h-full w-full opacity-25"
-              style={{
-                backgroundImage:
-                  'radial-gradient(circle, currentColor 1.2px, transparent 1.4px)',
-                backgroundSize: '10px 3px',
-                backgroundRepeat: 'repeat-x',
-              }}
-            />
-            <div
-              ref={progressBarRef}
-              className="absolute inset-0 origin-left will-change-transform"
-              style={{
-                transform: 'scaleX(0)',
-                backgroundImage:
-                  'radial-gradient(circle, var(--accent) 1.4px, transparent 1.6px)',
-                backgroundSize: '10px 3px',
-                backgroundRepeat: 'repeat-x',
-              }}
-            />
-          </div>
-        </div>
-      </header>
+            <Bell size={17} />
+          </StageLink>
+        )}
+        {tickets && (
+          <StageLink
+            id="ds-nav-my-tickets"
+            data-cursor="magnet"
+            href={tickets.href}
+            className={cn(styles.icon, styles.ticket)}
+            aria-label={tickets.label + ' · ' + ticketCount}
+            title={tickets.label}
+          >
+            <Ticket size={19} />
+            {ticketCount > 0 && <b>{ticketCount > 99 ? '99+' : ticketCount}</b>}
+          </StageLink>
+        )}
+        <StageLink
+          href={destination.href}
+          className={styles.account}
+          aria-label={destination.label}
+          title={workspace?.title ?? destination.label}
+        >
+          <span>{destination.label}</span>
+          <ArrowUpRight size={15} />
+          <UserRound size={17} />
+        </StageLink>
+        {workspace && (
+          <button
+            type="button"
+            data-cursor="magnet"
+            aria-label="Mở điều hướng dashboard"
+            onClick={workspace.onOpen}
+            className={cn(styles.toggle, styles.sidebarToggle)}
+          >
+            <span />
+            <span />
+          </button>
+        )}
+        <MenuOverlay
+          open={panel === 'menu'}
+          onOpenChange={(open) => setPanel(open ? 'menu' : null)}
+          workspace={!!workspace}
+        />
+      </div>
+    </header>
+  );
+}
 
-      <MenuOverlay open={menuOpen} onClose={closeMenu} />
-    </>
+function SearchDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
+  const [searchQuery, setSearchQuery] = useState('');
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogTrigger asChild>
+        <button
+          type="button"
+          data-cursor="magnet"
+          aria-label="Tìm kiếm concert"
+          className={styles.icon}
+        >
+          <Search size={18} />
+        </button>
+      </DialogTrigger>
+      <DialogContent data-lenis-prevent className="rounded-3xl" closeLabel="Đóng tìm kiếm">
+        <DialogTitle className="pr-8 font-display text-2xl font-semibold">
+          Tìm đêm diễn tiếp theo
+        </DialogTitle>
+        <DialogDescription className="mt-1 text-sm text-ink-soft">
+          Nhập tên concert, nghệ sĩ hoặc thành phố bạn muốn tham dự.
+        </DialogDescription>
+        <form action="/events" className="mt-5 flex gap-2">
+          <label htmlFor="ds-nav-search-input" className="sr-only">
+            Tên concert hoặc nghệ sĩ
+          </label>
+          <input
+            id="ds-nav-search-input"
+            name="q"
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Ví dụ: Đêm nhạc Hà Nội, Indie, Jazz…"
+            className="h-12 min-w-0 flex-1 rounded-lg border border-ink/20 bg-paper-2 px-4 text-sm text-ink outline-none focus-visible:border-accent"
+          />
+          <button
+            type="submit"
+            className="inline-flex h-12 items-center gap-1.5 rounded-lg bg-ink px-5 font-mono text-xs font-semibold text-paper uppercase hover:bg-accent"
+          >
+            Tìm <ArrowUpRight className="size-4" />
+          </button>
+        </form>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {[
+            { label: 'Âm nhạc', cat: 'MUSIC' },
+            { label: 'Workshop', cat: 'WORKSHOP' },
+            { label: 'Hội nghị', cat: 'CONFERENCE' },
+            { label: 'Thể thao', cat: 'SPORTS' },
+          ].map((item) => (
+            <DialogClose asChild key={item.cat}>
+              <Link
+                href={`/events?category=${item.cat}`}
+                className="rounded-md border border-dashed border-ink/25 bg-paper-2 px-3 py-1.5 font-mono text-[11px] font-semibold text-ink uppercase hover:bg-highlight"
+              >
+                {item.label} ↗
+              </Link>
+            </DialogClose>
+          ))}
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }

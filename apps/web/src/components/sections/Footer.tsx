@@ -1,208 +1,98 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { useRef } from 'react';
+import { Encore } from './Encore';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { useGSAP } from '@gsap/react';
 import { gsap } from '@/lib/gsap';
-import { prefersReducedMotion } from '@/lib/motion';
+import { scrollToTarget } from '@/lib/lenis';
 import { repositoryUrl } from '@/lib/site';
 import { usePublicNavigation } from '@/components/nav/usePublicNavigation';
 import { StageLink } from '@/components/nav/TicketTransition';
-
-const WORDMARK = 'TICKFLOW'.split('');
+import { useSectionTheme } from '@/hooks/useSectionTheme';
 
 export function Footer() {
+  const ref = useRef<HTMLElement>(null);
   const { user, account, tickets, workspaceAction } = usePublicNavigation();
-  const accountLinks = [
-    account,
-    ...(tickets ? [tickets] : []),
-    ...(workspaceAction ? [workspaceAction] : []),
-    ...(!user ? [{ href: '/register', label: 'Đăng ký' }] : [{ href: '/notifications', label: 'Thông báo' }]),
+  useSectionTheme(ref, { code: 'TF', label: 'HẠ MÀN', navTheme: 'dark', ribbonMode: 'footer' });
+  const columns = [
+    {
+      title: 'Khám phá',
+      links: [
+        { href: '/events', label: 'Tất cả concert' },
+        { href: '/artists', label: 'Nghệ sĩ' },
+        { href: '/community', label: 'Cộng đồng' },
+        { href: '/guide', label: 'Hướng dẫn đặt vé' },
+      ],
+    },
+    {
+      title: 'Tài khoản',
+      links: [
+        account,
+        ...(tickets ? [tickets] : []),
+        ...(workspaceAction ? [workspaceAction] : []),
+        user
+          ? { href: '/notifications', label: 'Thông báo' }
+          : { href: '/register', label: 'Đăng ký' },
+      ],
+    },
+    {
+      title: 'TickFlow',
+      links: [
+        { href: '/about', label: 'Giới thiệu' },
+        { href: '/contributors', label: 'Đội ngũ' },
+        { href: '/system', label: 'Trạng thái hệ thống' },
+        { href: '/guide#faq', label: 'Trợ giúp' },
+      ],
+    },
   ];
-  const [visitInfo, setVisitInfo] = useState({ date: '22.11.2026', time: '20:00', serial: 'DS-GUEST-0842' });
-
-  useEffect(() => {
-    const now = new Date();
-    const date = now.toLocaleDateString('vi-VN', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    });
-    const time = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-    const serial = `DS-${now.getFullYear()}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
-    const timer = window.setTimeout(() => setVisitInfo({ date, time, serial }), 0);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  const bounceLetter = (el: HTMLElement) => {
-    if (prefersReducedMotion()) return;
-    gsap.fromTo(
-      el,
-      { y: 0, color: 'var(--ink)' },
-      {
-        y: -22,
-        color: 'var(--accent)',
-        duration: 0.24,
-        ease: 'power2.out',
-        yoyo: true,
-        repeat: 1,
-        overwrite: 'auto',
-      },
-    );
-  };
-
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.encore-key', {
+          yPercent: 52,
+          opacity: 0,
+          rotate: 10,
+          stagger: 0.055,
+          duration: 0.8,
+          ease: 'power4.out',
+          scrollTrigger: { trigger: '.encore-keys', start: 'top 96%', once: true },
+          clearProps: 'transform,opacity',
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: ref },
+  );
   return (
-    <footer className="relative z-10 overflow-hidden border-t border-dashed border-ink/25 bg-paper-2 pt-16 pb-10 text-ink">
-      <div className="stage-container">
-        {/* Top grid: Navigation columns + Personalized Souvenir Visit Ticket */}
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
-            <div>
-              <p className="ds-mono text-accent">KHÁM PHÁ</p>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <StageLink href="/events" className="hover:text-accent">
-                    Tất cả Concert
-                  </StageLink>
-                </li>
-                <li>
-                  <StageLink href="/artists" className="hover:text-accent">
-                    Đội hình Nghệ sĩ
-                  </StageLink>
-                </li>
-                <li>
-                  <StageLink href="/community" className="hover:text-accent">
-                    Cộng đồng
-                  </StageLink>
-                </li>
-                <li>
-                  <StageLink href="/guide" className="hover:text-accent">
-                    Hướng dẫn đặt vé
-                  </StageLink>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <p className="ds-mono text-accent">TÀI KHOẢN & VÉ</p>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                {accountLinks.map(({ href, label }) => (
-                  <li key={href}>
-                    <StageLink href={href} className="hover:text-accent">
-                      {label}
-                    </StageLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <p className="ds-mono text-accent">NỀN TẢNG</p>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <StageLink href="/about" className="hover:text-accent">
-                    Về TickFlow
-                  </StageLink>
-                </li>
-                <li>
-                  <StageLink href="/contributors" className="hover:text-accent">
-                    Đội ngũ phát triển
-                  </StageLink>
-                </li>
-                <li>
-                  <StageLink href="/system" className="hover:text-accent">
-                    Trạng thái hệ thống
-                  </StageLink>
-                </li>
-                <li>
-                  <a
-                    href={repositoryUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-accent"
-                  >
-                    GitHub <ArrowUpRight className="size-3.5" />
-                  </a>
-                </li>
-              </ul>
-            </div>
+    <footer id="story-end" ref={ref} className="story-end">
+      <Encore />
+      <div className="end-grid">
+        {columns.map((column) => (
+          <div key={column.title}>
+            <h3>{column.title}</h3>
+            {column.links.map((link) => (
+              <StageLink key={link.href} href={link.href}>
+                {link.label}
+                <ArrowUpRight size={15} />
+              </StageLink>
+            ))}
           </div>
-
-          {/* Personalized "Vé lưu niệm" stamped with visitor's live timestamp */}
-          <div className="lg:col-span-5">
-            <div className="relative flex overflow-hidden rounded-[14px] border border-dashed border-ink/30 bg-paper p-5 shadow-xs">
-              <div className="flex-1 pr-4">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-[0.14em] text-accent uppercase">
-                  <Sparkles className="size-3" /> VÉ LƯU NIỆM GHÉ THĂM
-                </span>
-                <p className="mt-1.5 font-display text-xl font-semibold text-ink">
-                  Daylight Stage Visitor Pass
-                </p>
-                <p className="mt-2 font-mono text-[11px] text-ink-soft">
-                  NGÀY: <strong className="text-ink">{visitInfo.date}</strong> · GIỜ:{' '}
-                  <strong className="text-ink">{visitInfo.time}</strong>
-                </p>
-                <p className="mt-1 font-mono text-[10px] text-ink-soft">
-                  SERIAL: {visitInfo.serial} · SEAT: FRONT ROW
-                </p>
-              </div>
-              <div className="ds-perf-rule-v mx-1" aria-hidden="true" />
-              <div className="flex w-20 flex-col items-center justify-between pl-3 text-center">
-                <span className="rounded bg-highlight px-2 py-0.5 font-mono text-[9px] font-extrabold text-ink">
-                  GUEST
-                </span>
-                <span className="font-display text-2xl font-bold text-accent">✦</span>
-                <Link
-                  href="/events"
-                  className="font-mono text-[9px] font-bold text-ink underline hover:text-accent"
-                >
-                  ĐẶT VÉ ↗
-                </Link>
-              </div>
-            </div>
-          </div>
+        ))}
+        <div className="end-dock">
+          <button onClick={() => scrollToTarget(0, 0)}>
+            Về đầu trang <ArrowUp size={17} />
+          </button>
+          <div aria-hidden="true" data-pass-dock="" />
         </div>
-
-        {/* Full-bleed interactive bouncing wordmark + Light Ribbon converged dot */}
-        <div className="mt-14 border-t border-dashed border-ink/20 pt-8">
-          <div className="flex items-baseline justify-between gap-2 select-none">
-            <div
-              aria-label="TickFlow"
-              className="flex flex-1 items-baseline justify-between font-display text-[clamp(3.4rem,14.5vw,16rem)] font-bold leading-[0.86] tracking-[-0.045em] text-ink"
-            >
-              {WORDMARK.map((char, idx) => (
-                <span
-                  key={`${char}-${idx}`}
-                  onMouseEnter={(e) => bounceLetter(e.currentTarget)}
-                  className="inline-block cursor-default will-change-transform"
-                >
-                  {char}
-                </span>
-              ))}
-            </div>
-            {/* Converged Light Ribbon glowing dot resting right next to the logo */}
-            <span
-              aria-hidden="true"
-              className="mb-2 inline-block size-[clamp(14px,2.4vw,32px)] shrink-0 rounded-full bg-accent shadow-[0_0_24px_var(--accent)]"
-            />
-          </div>
-        </div>
-
-        {/* Bottom legal strip */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-5 font-mono text-[11px] text-ink-soft">
-          <span>© {new Date().getFullYear()} TICKFLOW · DAYLIGHT STAGE EDITION</span>
-          <div className="flex flex-wrap gap-5">
-            <Link href="/guide#faq" className="hover:text-ink">
-              Trợ giúp & FAQ
-            </Link>
-            <Link href="/contributors" className="hover:text-ink">
-              Đội ngũ
-            </Link>
-            <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
-              Mã nguồn ↗
-            </a>
-          </div>
-        </div>
+      </div>
+      <div className="end-credits">
+        <span>© {new Date().getFullYear()} TickFlow</span>
+        <span>Live in Việt Nam</span>
+        <a href={repositoryUrl} rel="noopener noreferrer" target="_blank">
+          Mã nguồn ↗
+        </a>
       </div>
     </footer>
   );

@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { type ReactNode } from 'react';
 import { useStageStore } from '@/lib/lenis';
@@ -11,11 +12,16 @@ const StageCanvas = dynamic(() => import('@/three/Stage'), {
 });
 
 export function StageProvider({ children }: { children: ReactNode }) {
+  const home = usePathname() === '/';
   const reducedMotion = useStageStore((s) => s.reducedMotion);
 
   return (
     <>
-      {reducedMotion ? <LightRibbonSvgFallback /> : <StageCanvas />}
+      {!home && (
+        <div className="ds-stage-background" aria-hidden="true">
+          {reducedMotion ? <LightRibbonSvgFallback /> : <StageCanvas />}
+        </div>
+      )}
       {children}
     </>
   );

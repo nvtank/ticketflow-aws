@@ -43,6 +43,7 @@ model User {
   waitingSessions  WaitingRoomSession[]
   notifications    Notification[]
   reviews          EventReview[]
+  comments         EventComment[]
   ownedTickets     Ticket[] @relation("TicketOwner")
 
   @@index([role, createdAt])
@@ -203,6 +204,8 @@ model Event {
   waitingSessions    WaitingRoomSession[]
   artists            EventArtist[]
   reviews            EventReview[]
+  comments           EventComment[]
+  guide              ConcertGuide?
   gates              EventGate[]
 
   @@index([status, startsAt])
@@ -397,6 +400,33 @@ model EventArtist {
 
   @@id([eventId, artistId])
   @@index([artistId])
+}
+
+model ConcertGuide {
+  eventId String @id @db.Uuid
+  content Json
+  event   Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+model EventComment {
+  id           String   @id @default(uuid()) @db.Uuid
+  eventId      String   @db.Uuid
+  authorId     String?  @db.Uuid
+  sampleKey    String?  @unique
+  sampleName   String?  @db.VarChar(100)
+  sampleRating Int?
+  message      String   @db.VarChar(1000)
+  replyToId    String?  @db.Uuid
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @db.Timestamptz(3)
+  event        Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  author       User?    @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  replyTo      EventComment? @relation("Replies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies      EventComment[] @relation("Replies")
+
+  @@index([eventId, createdAt, id])
+  @@index([authorId])
+  @@index([replyToId])
 }
 
 model EventReview {

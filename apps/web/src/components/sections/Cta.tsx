@@ -2,74 +2,89 @@
 
 import { useRef } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight, Ticket } from 'lucide-react';
-import { STAGE_IMAGES } from '@/lib/images';
-import { useMagnetic } from '@/hooks/useMagnetic';
+import { ArrowUpRight } from 'lucide-react';
+import { useGSAP } from '@gsap/react';
+import { gsap } from '@/lib/gsap';
 import { useSectionTheme } from '@/hooks/useSectionTheme';
-import { SplitReveal } from '@/components/ui/SplitReveal';
 import { StageLink } from '@/components/nav/TicketTransition';
+import { useSeatPreview } from './seat-preview';
+import { usePass } from './pass-state';
 
-export function Cta() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const magneticBtn = useMagnetic<HTMLAnchorElement>(0.36);
-  const banner = STAGE_IMAGES.ctaBanner;
-
-  useSectionTheme(sectionRef, {
+export function Cta({ showPass = false }: { showPass?: boolean }) {
+  const ref = useRef<HTMLElement>(null);
+  const seat = useSeatPreview((s) => s.zone);
+  const flip = usePass((s) => s.flip);
+  useSectionTheme(ref, {
     code: 'SEC.09',
     label: 'GIỮ CHỖ',
-    navTheme: 'light',
+    navTheme: 'dark',
     ribbonMode: 'footer',
   });
-
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.fromTo(
+          '.finale-scene',
+          { scale: 1.32, yPercent: -9 },
+          {
+            scale: 1.03,
+            yPercent: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: ref.current,
+              start: 'top bottom',
+              end: 'bottom bottom',
+              scrub: true,
+            },
+          },
+        );
+        gsap.from('.finale h2>*', {
+          opacity: 0,
+          y: 60,
+          rotateX: -38,
+          transformOrigin: 'bottom',
+          duration: 0.9,
+          stagger: 0.14,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: ref.current, start: 'top 75%', once: true },
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: ref },
+  );
   return (
-    <section ref={sectionRef} id="cta" className="relative z-10 bg-paper py-20 sm:py-28">
-      <div className="stage-container">
-        <div className="relative overflow-hidden rounded-[22px] border border-ink/20 bg-ink text-paper">
-          {/* Landscape crowd backdrop */}
-          <Image
-            src={banner.src}
-            alt={banner.alt}
-            fill
-            loading="lazy"
-            unoptimized
-            sizes="100vw"
-            className="object-cover opacity-45"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/65 to-ink/40"
-          />
-
-          <div className="relative z-10 flex flex-col items-start justify-between gap-8 p-8 sm:p-14 lg:flex-row lg:items-end lg:p-20">
-            <div className="max-w-3xl">
-              <p className="eyebrow">FINAL CALL · CỬA SÂN KHẤU ĐANG MỞ</p>
-              <SplitReveal
-                as="h2"
-                text="GIỮ CHỖ CỦA BẠN"
-                className="mt-4 font-display text-[clamp(2.8rem,8vw,6.8rem)] font-bold leading-[0.94] tracking-tight text-paper"
-              />
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-paper/80">
-                Đừng chỉ xem lại qua màn hình. Chọn ghế ngay hôm nay, in tấm vé offset độc bản và
-                bước vào ánh đèn sân khấu.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <StageLink
-                ref={magneticBtn}
-                href="/events"
-                data-cursor="buy"
-                data-cursor-label="GIỮ CHỖ"
-                className="ds-stub-shape inline-flex min-h-14 items-center gap-3 bg-highlight px-8 font-mono text-xs font-extrabold tracking-[0.14em] text-ink uppercase no-underline transition-colors hover:bg-accent hover:text-white"
-              >
-                <Ticket className="size-4" />
-                Chọn concert ngay
-                <ArrowUpRight className="size-4" />
-              </StageLink>
-            </div>
-          </div>
-        </div>
+    <section id="cta" className="finale" ref={ref}>
+      <div className="finale-scene">
+        <Image fill unoptimized src="/stage/floor.webp" alt="" />
       </div>
+      <div>
+        <p className="story-kicker">09 &nbsp; / &nbsp; Mở cửa đón bạn</p>
+        <h2 className="story-title">
+          <span>Hẹn gặp</span>{' '}
+          <em>
+            ở hàng ghế <br />
+            khán giả.
+          </em>
+        </h2>
+        <StageLink className="story-button" href="/events">
+          Chọn concert ngay <ArrowUpRight />
+        </StageLink>
+      </div>
+      {showPass && (
+        <button
+          className="finale-flip"
+          onClick={flip}
+          data-cursor="view"
+          data-cursor-label="LẬT"
+          aria-label="Lật vé kỷ niệm"
+        >
+          <span>
+            Vé mẫu &nbsp; / &nbsp; {seat.section} · {seat.seatCode}
+          </span>
+        </button>
+      )}
     </section>
   );
 }

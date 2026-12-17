@@ -44,32 +44,38 @@ export function usePublicNavigation() {
   const create = role === 'ORGANIZER' ? createEvent : null;
   const workspaceAction = role === 'ADMIN' ? reviewEvents : create;
 
-  const links: NavigationLink[] = [
+  const explore: NavigationLink[] = [
     {
       href: '/events',
+      label: 'Sự kiện',
+      subtitle: 'Tất cả sự kiện, từ âm nhạc đến thể thao',
+    },
+    {
+      href: '/events?category=MUSIC',
       label: 'Concert',
       homeHash: '#featured-concerts',
-      subtitle: 'Lịch diễn và săn vé trực tuyến',
+      subtitle: 'Lịch diễn và vé các đêm nhạc',
     },
     {
       href: '/artists',
       label: 'Nghệ sĩ',
-      homeHash: '#lineup',
       subtitle: 'Âm sắc và câu chuyện sân khấu',
     },
-    ...(workspaceAction ? [workspaceAction] : []),
-    {
-      href: '/guide',
-      label: 'Hướng dẫn',
-      homeHash: '#schedule',
-      subtitle: 'Quy trình đặt ghế và hoàn chuyển vé',
-    },
-  ];
-  const menu: NavigationLink[] = [
-    ...links,
-    ...(tickets ? [tickets] : []),
     { href: '/community', label: 'Cộng đồng', subtitle: 'Khoảnh khắc và cảm nhận khán giả' },
+  ];
+  const guide = {
+    href: '/guide',
+    label: 'Hướng dẫn',
+    subtitle: 'Quy trình đặt ghế, hoàn và chuyển vé',
+  };
+  const links: NavigationLink[] = [...explore, workspaceAction ?? guide];
+  const menu: NavigationLink[] = [
+    ...explore,
+    ...(workspaceAction ? [workspaceAction] : []),
+    ...(tickets ? [tickets] : []),
+    guide,
     { href: '/about', label: 'Về TickFlow', subtitle: 'Câu chuyện của TickFlow' },
+    { href: '/contributors', label: 'Đội ngũ', subtitle: 'Những người tạo nên TickFlow' },
   ];
 
   return { user, account, tickets, create, workspaceAction, links, menu };

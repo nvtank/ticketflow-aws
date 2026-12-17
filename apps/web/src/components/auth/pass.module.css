@@ -6,7 +6,7 @@
   min-height: 100svh;
   align-items: center;
   justify-items: center;
-  padding: clamp(22px, 5vh, 70px) 5%;
+  padding: 100px 5% clamp(22px, 5vh, 70px);
   background: radial-gradient(ellipse at 12% 28%, #173948, transparent 60%), #111112;
   color: var(--ink);
   isolation: isolate;
@@ -32,7 +32,7 @@
   width: min(1090px, 100%);
   display: grid;
   grid-template-columns: 46% 54%;
-  min-height: min(720px, 87svh);
+  min-height: min(720px, 81svh);
   filter: drop-shadow(0 24px 38px #0006);
 }
 .art,
@@ -76,9 +76,7 @@
 }
 .venue,
 .stub,
-.venue span,
-.top,
-.top > a:last-child {
+.venue span {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -142,18 +140,11 @@
   inset-block: 0;
   border-left: 2px dashed #0004;
 }
-.top > a:last-child {
-  font-size: 13px;
-  font-weight: 500;
-  gap: 5px;
-}
-.top > a:hover,
 .content h1 i {
   color: var(--accent);
 }
 .content {
   margin: auto 0;
-  padding-top: 42px;
 }
 .content h1 {
   font: 600 clamp(38px, 4.1vw, 58px)/1.14 var(--font-display);
@@ -219,7 +210,7 @@
 }
 @media (max-width: 800px) {
   .room {
-    padding: 18px 4%;
+    padding: 83px 4% 18px;
   }
   .pass {
     grid-template-columns: 1fr;
@@ -260,9 +251,6 @@
     inset: 0 0 auto;
     border: 0;
     border-top: 2px dashed #0003;
-  }
-  .content {
-    padding-top: 25px;
   }
   .content form {
     margin-top: 20px;

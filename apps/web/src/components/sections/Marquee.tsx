@@ -7,15 +7,15 @@ import { stageTelemetry, useStageStore } from '@/lib/lenis';
 
 const MARQUEE_ITEMS = [
   'SOOBIN HOÀNG SƠN',
-  'INDIE LIVE',
+  'BỨC TƯỜNG',
   'VŨ CÁT TƯỜNG',
-  'SYMPHONIC STAGE',
+  'RHYDER',
   'CHILLIES',
-  'HÀ NỘI · SÀI GÒN · ĐÀ NẴNG',
+  'EM XINH SAY HI',
   'HÒA MINZY',
-  'DAYLIGHT PASS',
+  'ANH TRAI SAY HI',
   'MỸ ANH',
-  'OFFSET CONCERT TICKET',
+  'AMEE',
 ];
 
 export function Marquee() {
@@ -61,22 +61,19 @@ export function Marquee() {
   return (
     <div
       aria-label="Dải nghệ sĩ và thể loại âm nhạc"
-      className="relative z-10 overflow-hidden bg-paper-2 py-5"
+      className="artist-tape relative z-10 overflow-hidden py-5"
     >
       {/* Top perforation tear seam */}
       <div className="ds-perf-rule-h mb-4 opacity-70" aria-hidden="true" />
 
       <div className="relative flex items-center">
-        <div
-          ref={trackRef}
-          className="flex w-max items-center gap-8 will-change-transform"
-        >
+        <div ref={trackRef} className="flex w-max items-center gap-8 will-change-transform">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
             <div key={`${item}-${idx}`} className="flex items-center gap-8 whitespace-nowrap">
               <span className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
                 {item}
               </span>
-              <span aria-hidden="true" className="text-2xl text-accent sm:text-3xl">
+              <span aria-hidden="true" className="text-2xl text-ink sm:text-3xl">
                 ✦
               </span>
             </div>

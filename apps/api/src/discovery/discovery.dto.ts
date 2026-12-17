@@ -18,6 +18,17 @@ export class ArtistQueryDto extends PageDto {
   @ApiPropertyOptional() @IsOptional() @IsString() @MaxLength(60) genre?: string;
   @ApiPropertyOptional() @IsOptional() @IsUUID() eventId?: string;
 }
+export class CommentDto {
+  @ApiProperty({ minLength: 1, maxLength: 1000 })
+  @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @MinLength(1)
+  @MaxLength(1000)
+  message!: string;
+}
+export class NewCommentDto extends CommentDto {
+  @ApiPropertyOptional() @IsOptional() @IsUUID() replyToId?: string;
+}
 export class ReviewQueryDto extends PageDto {
   @ApiPropertyOptional() @IsOptional() @IsUUID() eventId?: string;
   @ApiPropertyOptional({ minimum: 1, maximum: 5 })

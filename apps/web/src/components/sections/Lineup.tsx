@@ -91,10 +91,10 @@ export function Lineup() {
       <div className="stage-container relative">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow">SEC.03 · ĐỘI HÌNH NGHỆ SĨ</p>
+            <p className="eyebrow">03 / ĐỘI HÌNH NGHỆ SĨ</p>
             <SplitReveal
               as="h2"
-              text="Âm Sắc Trên Sân Khấu Mùa Này"
+              text="Bạn muốn nghe ai hát?"
               className="mt-3 font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl"
             />
           </div>

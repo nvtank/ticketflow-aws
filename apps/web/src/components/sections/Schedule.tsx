@@ -106,10 +106,10 @@ export function Schedule() {
       <div className="stage-container">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow">SEC.06 · LỊCH CONCERT</p>
+            <p className="eyebrow">06 / LỊCH CONCERT</p>
             <SplitReveal
               as="h2"
-              text="Lịch Diễn Toàn Quốc"
+              text="Chọn ngày đi xem."
               className="mt-3 font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl"
             />
           </div>

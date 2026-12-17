@@ -19,14 +19,12 @@ import {
   type BookingData,
 } from '@/lib/booking';
 import { useBookingSelection } from '@/stores/booking-selection';
-import { formatCurrency } from '@/lib/utils';
 import { DEFAULT_ACCENT, resolveConcertAccent } from '@/lib/colors';
 import { useStageStore } from '@/lib/lenis';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { QueryNotice } from '@/components/events/event-detail';
-import { ConcertTicket } from '@/components/ticket/ConcertTicket';
+import { BookingTicket } from './booking-ticket';
 import { flyMiniTicketToNav } from '@/components/nav/Navbar';
 import { SeatMap } from './seat-map';
 import { HoldCountdown } from './hold-countdown';
@@ -198,14 +196,10 @@ function BookingFlow({ event, admissionToken }: { event: EventDetail; admissionT
   const hold = data.activeHold;
   const available = data.seats.filter((s) => s.status === 'AVAILABLE').map((s) => s.id);
   const selected =
-    selection.eventId === event.id
-      ? selection.seatIds.filter((id) => available.includes(id))
-      : [];
+    selection.eventId === event.id ? selection.seatIds.filter((id) => available.includes(id)) : [];
   const chosen = data.seats.filter((s) => selected.includes(s.id));
   const held = data.seats.filter((s) => s.status === 'HELD_BY_ME');
   const activeSeats = hold ? held : chosen;
-  const firstSeat = activeSeats[0];
-  const firstSection = event.sections.find((s) => s.id === firstSeat?.sectionId);
 
   const saleOpen =
     Date.parse(data.serverTime) >= Date.parse(data.salesStartAt) &&
@@ -255,116 +249,69 @@ function BookingFlow({ event, admissionToken }: { event: EventDetail; admissionT
           }}
         />
 
-        <div className="space-y-5 lg:sticky lg:top-24">
-          <Card className="space-y-5">
-            <h2 className="font-display text-2xl font-semibold">
-              {hold ? 'Ghế bạn đang giữ' : 'Lựa chọn của bạn'}
-            </h2>
-            <p className="text-xs text-ink-soft">Tối đa {data.maxTicketsPerOrder} vé mỗi lượt.</p>
-            {activeSeats.length ? (
-              <ul className="space-y-3">
-                {activeSeats.map((seat) => (
-                  <li key={seat.id} className="flex justify-between gap-3 text-sm">
-                    <span className="font-mono font-semibold">Ghế {seat.code}</span>
-                    <strong className="font-mono">{formatCurrency(seat.priceVnd)}</strong>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm text-ink-soft">Chọn ghế còn trống trên sơ đồ.</p>
-            )}
-            <div className="flex justify-between border-t border-dashed border-ink/20 pt-4">
-              <span className="ds-mono">Tổng tiền</span>
-              <strong className="font-mono text-lg text-accent">
-                {formatCurrency(activeSeats.reduce((sum, s) => sum + s.priceVnd, 0))}
-              </strong>
-            </div>
-
-            {hold ? (
-              <>
+        <BookingTicket
+          event={event}
+          seats={activeSeats}
+          held={!!hold}
+          limit={data.maxTicketsPerOrder}
+          onRemove={
+            hold || reserve.isPending || checkout.isPending
+              ? undefined
+              : (id) => selection.toggle(event.id, id, data.maxTicketsPerOrder)
+          }
+        >
+          {hold ? (
+            <>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs text-ink-soft">Thời gian giữ ghế còn lại</span>
                 <HoldCountdown
                   key={hold.expiresAt + data.serverTime}
                   expiresAt={hold.expiresAt}
                   serverTime={data.serverTime}
                   onExpired={expire}
                 />
-                <Button
-                  variant="stub"
-                  className="w-full"
-                  loading={checkout.isPending}
-                  disabled={checkout.isPending}
-                  onClick={() => checkout.mutate(hold)}
-                >
-                  {checkout.isPending ? 'Đang tạo đơn…' : 'Tiếp tục đến đơn hàng'}
-                </Button>
-                {checkout.isError && (
-                  <p role="alert" className="text-sm text-danger">
-                    Chưa thể chuyển sang thanh toán: {checkout.error.message} Ghế vẫn được giữ trong
-                    thời gian còn lại. Bấm tiếp tục để thử lại.
-                  </p>
-                )}
-                <Button
-                  variant="outline"
-                  className="w-full"
-                  disabled={checkout.isPending}
-                  onClick={() => setConfirmRelease(true)}
-                >
-                  Hủy giữ ghế
-                </Button>
-              </>
-            ) : (
-              <>
-                <p className="text-xs leading-6 text-ink-soft">
-                  Xác nhận giữ ghế để chuyển sang thanh toán. Bạn có tối đa 5 phút để hoàn tất; tạo
-                  đơn hàng không gia hạn thời gian này.
+              </div>
+              <Button
+                variant="accent"
+                className="w-full"
+                loading={checkout.isPending}
+                disabled={checkout.isPending}
+                onClick={() => checkout.mutate(hold)}
+              >
+                {checkout.isPending ? 'Đang tạo đơn…' : 'Tiếp tục đến đơn hàng'}
+              </Button>
+              {checkout.isError && (
+                <p role="alert" className="text-sm text-danger">
+                  Chưa thể chuyển sang thanh toán: {checkout.error.message} Ghế vẫn được giữ trong
+                  thời gian còn lại. Bấm tiếp tục để thử lại.
                 </p>
-                <Button
-                  ref={reserveBtnRef}
-                  variant="stub"
-                  className="w-full"
-                  loading={reserve.isPending || checkout.isPending}
-                  disabled={!selected.length || reserve.isPending || checkout.isPending || !saleOpen}
-                  onClick={() => reserve.mutate(selected)}
-                >
-                  {checkout.isPending
-                    ? 'Đang chuyển sang thanh toán…'
-                    : reserve.isPending
-                      ? 'Đang xác nhận…'
-                      : 'Xác nhận giữ ghế'}
-                </Button>
-              </>
-            )}
-          </Card>
-
-          {/* Live synced mini Ticket Preview reflecting chosen seat */}
-          {firstSeat && (
-            <ConcertTicket
-              concert={{
-                id: event.id,
-                slug: event.slug,
-                title: event.title,
-                artist: event.organization.name,
-                category: event.category,
-                startsAt: event.startsAt,
-                venueName: event.venue.name,
-                city: event.city,
-                coverUrl: event.coverUrl,
-                accentColor: concertAccent,
-              }}
-              seat={{
-                section: firstSection?.name ?? 'KHU GHẾ',
-                row: firstSeat.rowLabel,
-                seatCode: firstSeat.code,
-                priceVnd: firstSeat.priceVnd,
-                tier: firstSection?.ticketType.name ?? 'STANDARD',
-              }}
-              statusLabel={hold ? 'ĐANG GIỮ' : 'ĐANG CHỌN'}
-              interactive={false}
-              tearable={false}
-              compact
-            />
+              )}
+              <Button
+                variant="outline"
+                className="w-full"
+                disabled={checkout.isPending}
+                onClick={() => setConfirmRelease(true)}
+              >
+                Hủy giữ ghế
+              </Button>
+            </>
+          ) : (
+            <Button
+              ref={reserveBtnRef}
+              variant="accent"
+              className="w-full"
+              loading={reserve.isPending || checkout.isPending}
+              disabled={!selected.length || reserve.isPending || checkout.isPending || !saleOpen}
+              onClick={() => reserve.mutate(selected)}
+            >
+              {checkout.isPending
+                ? 'Đang chuyển sang thanh toán…'
+                : reserve.isPending
+                  ? 'Đang xác nhận…'
+                  : 'Xác nhận giữ ghế'}
+            </Button>
           )}
-        </div>
+        </BookingTicket>
       </div>
 
       <Dialog open={confirmRelease} onOpenChange={setConfirmRelease}>

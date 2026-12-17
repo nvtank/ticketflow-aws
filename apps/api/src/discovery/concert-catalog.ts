@@ -506,6 +506,16 @@ export const performers = [
     imageUrl: '/catalog/artists/ariana-grande.jpg',
     imageSourceUrl: 'https://music.apple.com/vn/artist/ariana-grande/412778295',
   },
+  {
+    slug: 'bigbang',
+    name: 'BIGBANG',
+    genre: 'K-pop',
+    tagline: 'Từ Alive đến MADE, những điệp khúc vang khắp khán đài.',
+    biography:
+      'BIGBANG là nhóm nhạc Hàn Quốc kết hợp hip-hop, pop và nhạc điện tử. Hai ca khúc Fantastic Baby và Bang Bang Bang gắn liền với những sân khấu lớn của nhóm.',
+    imageUrl: '/catalog/artists/bigbang.jpg',
+    imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Big_Bang_2012.jpg',
+  },
 ];
 
 export const shows = [
@@ -852,6 +862,16 @@ export const shows = [
     description:
       'Những bản phối pop và R&B nhiều lớp giọng hát đưa người nghe đến với các ca khúc trong eternal sunshine.',
     coverUrl: '/catalog/concerts/ariana-grande-eternal-sunshine.jpg',
+  },
+  {
+    slug: 'demo-bigbang-da-nang',
+    title: 'BIGBANG · Đà Nẵng',
+    venue: 'da-nang',
+    priceVnd: 1200000,
+    lineup: ['bigbang'],
+    description:
+      'Thử hình dung một đêm ở Đà Nẵng khi hàng nghìn vương miện vàng cùng bật sáng theo nhịp Fantastic Baby. Đây là ý tưởng do TickFlow dựng để trải nghiệm đặt vé, chưa có thông báo biểu diễn chính thức.',
+    coverUrl: '/catalog/concerts/bigbang-da-nang.jpg',
   },
 ] as const;
 

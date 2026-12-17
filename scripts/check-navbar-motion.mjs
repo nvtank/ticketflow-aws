@@ -1,9 +1,12 @@
-/* global process, console, document, window, getComputedStyle, DOMMatrixReadOnly, sessionStorage, innerWidth, innerHeight */
+/* global process, console, document, window, getComputedStyle, innerWidth, innerHeight */
 import { chromium, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 const base = process.env.FLOW_QA_URL || 'http://127.0.0.1:3000/';
-const b = await chromium.launch({ args: ['--no-sandbox'] });
-await fs.mkdir('/tmp/tikflow-nav-motion', { recursive: true });
+const output = join(tmpdir(), 'tickflow-nav-motion');
+const b = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
+await fs.mkdir(output, { recursive: true });
 for (const width of [1440, 390, 320]) {
   const c = await b.newContext({
     viewport: { width, height: 1000 },
@@ -18,46 +21,71 @@ for (const width of [1440, 390, 320]) {
     if (m.type() === 'error' && /RangeError|Maximum call stack/.test(m.text()))
       errors.push(m.text());
   });
-  await p.addInitScript(() => sessionStorage.setItem('tikflow-ticket-intro-v5', 'seen'));
   await p.route('**/api/v1/auth/refresh', (r) =>
     r.fulfill({ status: 401, json: { message: 'QA' } }),
   );
-  await p.goto(base, { waitUntil: 'networkidle' });
-  await p.waitForFunction(() => document.querySelector('.tf-intro')?.dataset.phase === 'ready');
-  await p.waitForTimeout(2300);
-  await p.screenshot({ path: `/tmp/tikflow-nav-motion/${width}-hero.png` });
+  await p.goto(base, { waitUntil: 'load' });
+  await p.evaluate(() => document.fonts.ready.then(() => true));
+  const bar = p.locator('header[data-navbar]');
+  await expect(bar).toHaveCSS('opacity', '1');
+  await expect(p.locator('.flying-pass canvas')).toHaveCount(1);
+  const expanded = await bar.evaluate((el) => el.offsetWidth);
+  expect(expanded).toBeLessThan(Math.min(760, width - 18));
+  const centered = () =>
+    bar.evaluate((el) =>
+      Math.abs(el.getBoundingClientRect().left + el.offsetWidth / 2 - innerWidth / 2),
+    );
+  expect(await centered()).toBeLessThan(2);
+  await p.screenshot({ path: `${output}/${width}-hero.png` });
   if (width > 1100) {
-    const links = p.locator('.tf-nav-links a');
+    const links = p.locator('[data-navbar] nav a');
+    await expect(bar.getByRole('link', { name: 'Sự kiện', exact: true })).toHaveAttribute(
+      'href',
+      '/events',
+    );
+    await expect(bar.getByRole('link', { name: 'Cộng đồng', exact: true })).toHaveAttribute(
+      'href',
+      '/community',
+    );
     await links.nth(0).hover();
     await p.waitForTimeout(500);
-    const before = await p.locator('.tf-nav-hover').evaluate((x) => getComputedStyle(x).transform);
+    const before = await p
+      .locator('[data-navbar] nav > span')
+      .evaluate((x) => getComputedStyle(x).transform);
     await links.nth(2).hover();
     await p.waitForTimeout(500);
-    const after = await p.locator('.tf-nav-hover').evaluate((x) => getComputedStyle(x).transform);
+    const after = await p
+      .locator('[data-navbar] nav > span')
+      .evaluate((x) => getComputedStyle(x).transform);
     if (before === after) throw Error('Highlight did not move');
-    await p.screenshot({ path: `/tmp/tikflow-nav-motion/${width}-hover.png` });
+    await p.screenshot({ path: `${output}/${width}-hover.png` });
     await p.mouse.move(800, 600);
     await p.evaluate(() => {
       document.activeElement?.blur();
       window.scrollTo(0, 900);
     });
-    await p.waitForTimeout(1000);
-    await expect(p.locator('.tf-nav')).toHaveAttribute('data-hidden', 'true');
+    await expect(bar).toHaveAttribute('data-compact', 'true');
+    await expect.poll(() => bar.evaluate((el) => el.offsetWidth)).toBeLessThan(expanded - 180);
+    expect(await centered()).toBeLessThan(2);
     await p.evaluate(() => window.scrollTo(0, 650));
-    await p.waitForTimeout(800);
-    await expect(p.locator('.tf-nav')).toHaveAttribute('data-hidden', 'false');
-    const scale = await p
-      .locator('.tf-nav-shell')
-      .evaluate((x) => new DOMMatrixReadOnly(getComputedStyle(x).transform).a);
-    if (scale >= 0.99) throw Error('Navbar did not compact');
+    await expect(bar).toHaveAttribute('data-compact', 'false');
+    await expect.poll(() => bar.evaluate((el) => el.offsetWidth)).toBe(expanded);
   }
-  const trigger = p.getByRole('button', { name: 'Open menu', exact: true });
+  const trigger = p.getByRole('button', { name: 'Mở menu', exact: true });
   await trigger.focus();
   await trigger.click();
-  await p.waitForTimeout(2500);
+  await expect(p.locator('[data-menu-link]').last()).toHaveCSS('opacity', '1');
   const dialog = p.getByRole('dialog');
   await expect(dialog).toBeVisible();
-  await p.screenshot({ path: `/tmp/tikflow-nav-motion/${width}-menu.png` });
+  for (const [name, href] of [
+    ['Sự kiện', '/events'],
+    ['Concert', '/events?category=MUSIC'],
+    ['Cộng đồng', '/community'],
+    ['Đội ngũ', '/contributors'],
+  ]) {
+    await expect(dialog.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+  }
+  await p.screenshot({ path: `${output}/${width}-menu.png` });
   const overflow = await dialog.evaluate((el) => {
     const r = el.getBoundingClientRect();
     return (
@@ -89,9 +117,11 @@ for (const width of [1440, 390, 320]) {
   await p.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();
-  await p.getByRole('button', { name: 'Search events', exact: true }).click();
-  await expect(p.getByRole('searchbox', { name: 'Event name' })).toBeFocused();
+  await p.getByRole('button', { name: 'Tìm kiếm concert', exact: true }).click();
+  await expect(p.getByRole('searchbox', { name: 'Tên concert hoặc nghệ sĩ' })).toBeFocused();
   await p.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(p.locator('html')).not.toHaveClass(/lenis-stopped/);
   if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1))
     throw Error('Page overflow');
   if (errors.length) throw Error(errors.join('\n'));

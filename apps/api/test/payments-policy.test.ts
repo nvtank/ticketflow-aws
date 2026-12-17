@@ -208,8 +208,8 @@ describe('Signed opaque ticket credentials', () => {
 });
 
 describe('Demo concert catalog PayOS payment guard', () => {
-  it('identifies all 32 demo concert catalog events while allowing real and base events', () => {
-    expect(shows).toHaveLength(32);
+  it('identifies all demo concert catalog events while allowing real and base events', () => {
+    expect(shows).toHaveLength(33);
     for (const show of shows) {
       expect(isDemoCatalogEvent({ slug: show.slug })).toBe(true);
       expect(isDemoCatalogEvent({ slug: 'renamed-slug', coverUrl: show.coverUrl })).toBe(true);

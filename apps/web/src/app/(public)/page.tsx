@@ -1,5 +1,5 @@
-import { BoxOffice, SeatViews } from '@/components/sections/BoxOffice';
 import type { Metadata } from 'next';
+import { BoxOffice, SeatViews } from '@/components/sections/BoxOffice';
 import { Hero } from '@/components/sections/Hero';
 import { Marquee } from '@/components/sections/Marquee';
 import { FeaturedConcerts } from '@/components/sections/FeaturedConcerts';
@@ -11,7 +11,7 @@ import { Gallery } from '@/components/sections/Gallery';
 import { Faq } from '@/components/sections/Faq';
 import { Cta } from '@/components/sections/Cta';
 import { Footer } from '@/components/sections/Footer';
-import { PerforationDivider } from '@/components/ui/PerforationDivider';
+import { FlyingPass } from '@/components/sections/FlyingPass';
 
 export const metadata: Metadata = {
   title: 'Khám phá concert và đặt vé',
@@ -21,24 +21,20 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="relative">
+    <div className="concert-story">
+      <FlyingPass />
       <Hero />
       <Marquee />
-      <BoxOffice />
       <FeaturedConcerts />
-      <PerforationDivider code="CUT.02" label="ĐỘI HÌNH NGHỆ SĨ" />
+      <BoxOffice />
       <Lineup />
-      <SeatViews />
       <Venue />
-      <PerforationDivider code="CUT.05" label="TẤM VÉ OFFSET 3D" />
+      <SeatViews />
       <TicketShowcase />
-      <PerforationDivider code="CUT.06" label="BẢNG GIỜ SÂN KHẤU" />
       <Schedule />
-      <PerforationDivider code="CUT.07" label="KHOẢNH KHẮC LIVE" />
       <Gallery />
-      <PerforationDivider code="CUT.08" label="GIẢI ĐÁP" />
       <Faq />
-      <Cta />
+      <Cta showPass />
       <Footer />
     </div>
   );

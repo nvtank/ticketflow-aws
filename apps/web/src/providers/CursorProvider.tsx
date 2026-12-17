@@ -8,12 +8,6 @@ const VALID_MODES = new Set<CursorMode>(['default', 'view', 'drag', 'buy', 'magn
 
 export function CursorProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!finePointer.matches || reduced.matches) return;
-
-    document.body.classList.add('ds-custom-cursor');
-
     const resolveTarget = (target: EventTarget | null) => {
       const el = target instanceof Element ? target : null;
       if (!el) {
@@ -38,19 +32,8 @@ export function CursorProvider({ children }: { children: ReactNode }) {
     };
 
     const onOver = (e: PointerEvent) => resolveTarget(e.target);
-    const onLeaveDoc = () => useStageStore.getState().setCursor('hidden');
-    const onEnterDoc = () => useStageStore.getState().setCursor('default');
-
-    document.addEventListener('pointerover', onOver, { passive: true });
-    document.addEventListener('pointerleave', onLeaveDoc);
-    document.addEventListener('pointerenter', onEnterDoc);
-
-    return () => {
-      document.body.classList.remove('ds-custom-cursor');
-      document.removeEventListener('pointerover', onOver);
-      document.removeEventListener('pointerleave', onLeaveDoc);
-      document.removeEventListener('pointerenter', onEnterDoc);
-    };
+    document.addEventListener('pointerover', onOver, { capture: true, passive: true });
+    return () => document.removeEventListener('pointerover', onOver, true);
   }, []);
 
   return (

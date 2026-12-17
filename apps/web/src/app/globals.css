@@ -98,6 +98,8 @@ html.lenis body {
 
 body {
   margin: 0;
+  /* Keep negative decorative layers above the paper, below all page content. */
+  isolation: isolate;
   min-height: 100dvh;
   background-color: var(--paper);
   color: var(--ink);
@@ -116,12 +118,21 @@ body {
   }
 }
 
-/* Subtle archival print paper grain across the entire viewport (3.8% opacity) */
+.ds-stage-background,
 .ds-paper-grain {
   position: fixed;
   inset: 0;
-  z-index: 60;
   pointer-events: none;
+}
+
+.ds-stage-background {
+  z-index: -1;
+  overflow: hidden;
+  opacity: 0.24;
+}
+
+.ds-paper-grain {
+  z-index: -2;
   opacity: 0.038;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 220px 220px;

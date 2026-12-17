@@ -134,6 +134,8 @@ export const STAGE_IMAGES = {
   /** Navigation menu preview thumbnails (landscape) */
   menuPreviews: {
     '/events': pick('live-crowd.jpg', landscapeImages, 3),
+    '/events?category=MUSIC': stagePhoto('headliner', 'Ca sĩ trên sân khấu', 900, 600),
+    '/contributors': stagePhoto('mixer', 'Bàn trộn âm thanh', 720, 480),
     '/artists': pick('083A0326-Web.jpg', landscapeImages, 4),
     '/my-tickets': pick('microphone.jpg', landscapeImages, 5),
     '/organizer/events/new': pick(
