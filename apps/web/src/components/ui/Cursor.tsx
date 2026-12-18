@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useSyncExternalStore } from 'react';
-import { gsap } from '@/lib/gsap';
 import { useStageStore } from '@/lib/lenis';
 
 function subscribeFinePointer(cb: () => void) {
@@ -35,9 +34,6 @@ export function Cursor() {
     if (!active || !dotRef.current) return;
     const node = dotRef.current;
 
-    const xTo = gsap.quickTo(node, 'x', { duration: 0.24, ease: 'power3.out' });
-    const yTo = gsap.quickTo(node, 'y', { duration: 0.24, ease: 'power3.out' });
-
     const hide = () => {
       node.style.visibility = 'hidden';
       document.body.classList.remove('ds-custom-cursor');
@@ -45,19 +41,10 @@ export function Cursor() {
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return hide();
+      node.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
       if (node.style.visibility !== 'visible') {
-        gsap.set(node, { x: e.clientX, y: e.clientY });
         node.style.visibility = 'visible';
         document.body.classList.add('ds-custom-cursor');
-      }
-      const target = e.target instanceof Element ? e.target.closest('[data-cursor="magnet"]') : null;
-      if (target) {
-        const rect = target.getBoundingClientRect();
-        xTo(rect.left + rect.width / 2 + (e.clientX - (rect.left + rect.width / 2)) * 0.25);
-        yTo(rect.top + rect.height / 2 + (e.clientY - (rect.top + rect.height / 2)) * 0.25);
-      } else {
-        xTo(e.clientX);
-        yTo(e.clientY);
       }
     };
 
@@ -69,8 +56,6 @@ export function Cursor() {
       window.removeEventListener('pointermove', onMove, true);
       document.removeEventListener('pointerleave', hide);
       window.removeEventListener('blur', hide);
-      xTo.tween.kill();
-      yTo.tween.kill();
     };
   }, [active]);
 
