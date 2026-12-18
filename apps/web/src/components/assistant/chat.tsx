@@ -14,7 +14,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Conversations } from './conversations';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { API_PREFIX, assistantPages } from '@tixflow/shared';
+import { API_PREFIX, assistantPages, musicSource } from '@tixflow/shared';
 import { gsap } from '@/lib/gsap';
 import { useAuthState } from '@/stores/auth';
 import { refreshSession } from '@/lib/auth-session';
@@ -41,7 +41,9 @@ const attachmentSchema = z.object({
 });
 type Attachment = z.infer<typeof attachmentSchema>;
 const pageLink = z.object({
-  href: z.string().regex(/^\/(?![/\\])[a-zA-Z0-9_/#-]*$/),
+  href: z
+    .string()
+    .refine((href) => /^\/(?![/\\])[a-zA-Z0-9_/#-]*$/.test(href) || !!musicSource(href)),
   label: z.string(),
 });
 const historySchema = z.array(
@@ -88,6 +90,26 @@ type Show = {
   initialRow: string;
   seats: { id: string; code: string; free: boolean; row: string }[];
 };
+function citedAnswer(answer: string, links: Turn['links']) {
+  if (!answer || !links?.length) return answer;
+  return answer.split(/(\[\d{1,2}\])/g).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const source = links[Number(part.slice(1, -1)) - 1];
+    if (!source || !musicSource(source.href)) return part;
+    return (
+      <a
+        key={i}
+        className="tf-citation"
+        href={source.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {source.label}
+      </a>
+    );
+  });
+}
+
 type Turn = {
   id?: string;
   conversationId?: string;
@@ -485,6 +507,7 @@ function Session({
             delta?: string;
             guest?: unknown;
           };
+          if (data.links) data.links = z.array(pageLink).safeParse(data.links).data;
           if (!delta) {
             update(data);
             continue;
@@ -625,7 +648,7 @@ function Session({
                   ? 'Tôi có thể giúp bạn tạo sự kiện, phân công nhân viên và theo dõi doanh thu.'
                   : role === 'STAFF'
                     ? 'Tôi có thể giúp bạn xem lịch phân công và kiểm tra vé tại cổng.'
-                    : 'Tôi có thể giúp bạn tìm concert, chọn ghế và hướng dẫn bạn đặt vé.'}
+                    : 'Bạn có thể hỏi về nghệ sĩ, lịch diễn, bài hát hoặc nhờ tôi tìm concert và chọn ghế. Tôi có thể tra thêm nguồn trên web khi cần.'}
             </p>
             <button className="tf-prompt" disabled={busy} onClick={() => void ask(prompt)}>
               {prompt} <ArrowUpRight size={15} aria-hidden />
@@ -636,19 +659,22 @@ function Session({
           <div key={t.id ?? 'live-' + (i - saved.length)}>
             <p className="tf-question">{t.question}</p>
             <p className="tf-answer">
-              {t.answer || (!t.notice ? (t.progress ?? 'Tôi đang đọc câu hỏi của bạn…') : '')}
+              {citedAnswer(t.answer, t.links) ||
+                (!t.notice ? (t.progress ?? 'Tôi đang đọc câu hỏi của bạn…') : '')}
             </p>
-            {t.links?.map((link) => (
-              <Link
-                key={link.href}
-                className="tf-prompt"
-                prefetch={false}
-                href={link.href}
-                onClick={close}
-              >
-                {link.label} <ArrowUpRight size={15} aria-hidden />
-              </Link>
-            ))}
+            {t.links
+              ?.filter((link) => link.href.startsWith('/'))
+              .map((link) => (
+                <Link
+                  key={link.href}
+                  className="tf-prompt"
+                  prefetch={false}
+                  href={link.href}
+                  onClick={close}
+                >
+                  {link.label} <ArrowUpRight size={15} aria-hidden />
+                </Link>
+              ))}
             {t.notice && <small>{t.notice}</small>}
             {t.tool && <ActionPanel tool={t.tool} question={t.question} close={close} />}
             {user?.role === 'ADMIN' && !!t.approvals?.length && (

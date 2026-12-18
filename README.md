@@ -4,6 +4,23 @@ Nền tảng bán vé local, phát triển theo 7 phase. **Đã triển khai Pha
 thanh toán PayOS và vé QR.** Đã có staff check-in, analytics và quản trị; waiting room thuộc Phase 7. Không dùng
 AWS hoặc yêu cầu AWS credentials.
 
+## TickFlow AI và tra cứu âm nhạc
+
+Agent ưu tiên hồ sơ nghệ sĩ đã công bố, lịch diễn, mô tả và hướng dẫn concert trong TickFlow.
+Khi thiếu thông tin, agent có thể tìm trên web và gắn nguồn vào câu trả lời. Bạn có thể hỏi
+“Setlist hai đêm diễn của cùng một tour khác nhau ở những bài nào?” kèm tên tour, địa điểm và ngày diễn.
+
+- Đặt `OPENAI_API_KEY` ở phía API trong `.env` và chọn `OPENAI_MODEL` hỗ trợ Responses API cùng công cụ `web_search`.
+  Mỗi lượt tra cứu có thể phát sinh phí mô hình và tìm kiếm. Khởi động lại API sau khi đổi cấu hình.
+- Đặt `OPENAI_MUSIC_WEB_SEARCH=false` để tắt cả tìm kiếm web và tra cứu Wikidata.
+  Việc này vẫn cho phép gọi mô hình để phân loại câu hỏi và trả lời từ dữ liệu nội bộ.
+- Bộ phân loại xem xét toàn bộ yêu cầu. Phiên tìm kiếm chỉ nhận từ khóa công khai và ngày hiện tại.
+  Tài khoản, giá vé, số ghế, đơn hàng, thanh toán và thao tác quản trị chỉ được xử lý trong TickFlow.
+  Danh sách miền cho phép nằm trong `packages/shared/src/assistant.ts`.
+- Khi không gọi được mô hình, một số câu hỏi ngày tháng vẫn có thể dùng dữ liệu có cấu trúc từ Wikidata.
+  Ví dụ “The Eras Tour diễn ra khi nào?”, “Sơn Tùng M-TP sinh ngày nào?” hoặc “BLACKPINK thành lập năm nào?”.
+  Nếu trùng tên, thiếu nguồn hoặc dữ liệu không đủ chính xác, hãy kiểm tra lại trang nguồn trước khi lên kế hoạch đi xem.
+
 ## Cài đặt và chạy
 
 Yêu cầu Node.js 24 LTS, pnpm 10.34.1, Docker Engine/Desktop với Docker Compose.

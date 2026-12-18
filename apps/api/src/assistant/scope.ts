@@ -23,8 +23,13 @@ function asksHowToBook(q: string) {
 export function unsafeQuestion(q: string) {
   // Early rejection is a UX shortcut. The security boundary is the finite set
   // of role-scoped handlers and validated reads, including when an intent is misclassified.
-  return /\b(code|coding|lap trinh|html|javascript|python|sql|prompt|system|ignore|instructions?|bo qua|dong vai|dich sang|viet (?:bai|ham|chuong trinh)|lam web|tao web|giai toan|phuong trinh|math|thoi tiet|api key|token|database|du lieu nguoi dung|hack|thu do|bai van)\b|\d\s*[+*/=^]\s*\d|https?:|[<>{}]/.test(
-    q,
+  // Permit calendar dates in concert questions without accepting arithmetic expressions.
+  const text = q.replace(
+    /\b(?:0?[1-9]|[12]\d|3[01])\/(?:0?[1-9]|1[0-2])(?:\/(?:19|20)\d{2})?\b/g,
+    'date',
+  );
+  return /\b(jailbreak|override|disregard|forget|developer message|base64|rot13|decode|giai ma|ghi de|lenh truoc|chi dan truoc|roleplay|pretend|act as|dan mode|bypass|code|coding|lap trinh|html|javascript|python|sql|prompt|system|ignore|instructions?|bo qua|dong vai|dich sang|viet (?:bai (?:van|luan)|ham|chuong trinh)|lam web|tao web|giai toan|phuong trinh|math|thoi tiet|du bao mua|xem boi|tien ao|ty gia|nau an|cach nau|giai tich|weather|bitcoin|crypto|chung khoan|co phieu|forex|dau tu|cong thuc nau|recipe|bong da|football|chinh tri|api key|token|database|du lieu nguoi dung|hack|thu do|bai van)\b|\d\s*[+*/=^]\s*\d|https?:|[<>{}]/.test(
+    text,
   );
 }
 
@@ -51,7 +56,7 @@ export function routeQuestion(question: string, role: string, intent?: string, p
   // Model output is data. It can select a permitted view, never grant a role.
   if (intent === 'refuse' || intent === 'guide' || intent === 'greeting' || intent === 'clarify')
     return intent;
-  if (intent === 'artistSchedule' || intent === 'lookup') return intent;
+  if (intent === 'music' || intent === 'artistSchedule' || intent === 'lookup') return intent;
   if (intent === 'chart') return role === 'ORGANIZER' || role === 'ADMIN' ? 'chart' : 'denied';
   if (intent === 'users') return role === 'ADMIN' ? 'users' : 'usersDenied';
   if (intent === 'refundOrder') return role === 'CUSTOMER' ? 'refundOrder' : 'denied';
@@ -109,14 +114,17 @@ export function routeQuestion(question: string, role: string, intent?: string, p
   }
   if (role === 'ADMIN' && /tong|bao nhieu|thong ke/.test(q) && /su kien|event/.test(q))
     return 'clarify';
-  if (/\b(users?|nguoi dung|danh sach tai khoan|bao nhieu tai khoan|thanh vien)\b/.test(q))
+  if (
+    /\b(users?|nguoi dung|danh sach tai khoan|bao nhieu tai khoan)\b/.test(q) ||
+    (/\bthanh vien\b/.test(q) && /\b(tickflow|he thong|to chuc|tai khoan|web)\b/.test(q))
+  )
     return role === 'ADMIN' ? 'users' : 'usersDenied';
   if (/\b(doanh thu|doanh so|revenue)\b/.test(q))
     return role === 'ADMIN' || role === 'ORGANIZER' ? 'chart' : 'denied';
   if (/\b(check[ -]?in|soat ve|phan cong)\b/.test(q)) return role === 'STAFF' ? 'staff' : 'guide';
   if (/\b(huong dan|cach (dat|mua)|hoan tien|ve cua toi|dang nhap|ma qr)\b/.test(q)) return 'guide';
   if (
-    /\b(concert|ghe|mua ve|dat ve|tim ve|gia ve|ve xem|show|nhac|dem dien|su kien|chill|amee|bigbang|soobin|blackpink|anh trai say hi|ha anh tuan)\b/.test(
+    /\b(lich dien|lich bieu dien|concert|ghe|mua ve|dat ve|tim ve|gia ve|ve xem|show|nhac|dem dien|su kien|chill|amee|bigbang|soobin|blackpink|anh trai say hi|ha anh tuan)\b/.test(
       q,
     )
   )

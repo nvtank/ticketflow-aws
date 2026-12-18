@@ -317,4 +317,4 @@ export interface WaitingRoomStatus {
 }
 
 export * from './seating';
-export { assistantPages } from './assistant';
+export { assistantPages, musicDomains, musicSource } from './assistant';

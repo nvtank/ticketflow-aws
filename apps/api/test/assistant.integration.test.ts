@@ -17,6 +17,7 @@ describe('Assistant conversations with authenticated PostgreSQL reads', () => {
     await f.db.user.update({ where: { id: f.ids[3] }, data: { role: 'ADMIN' } });
   });
   afterEach(async () => {
+    vi.unstubAllGlobals();
     vi.unstubAllEnvs();
     await f?.close();
   });
@@ -133,6 +134,47 @@ describe('Assistant conversations with authenticated PostgreSQL reads', () => {
       .set(f.headers())
       .send({ question: 'xem', role: 'ADMIN' })
       .expect(400);
+  });
+  it('persists verified music sources and skips external requests for a known show', async () => {
+    const external = vi.fn();
+    vi.stubGlobal('fetch', external);
+    vi.stubEnv('OPENAI_MUSIC_WEB_SEARCH', 'true');
+    expect((await ask('VKU CONCERT diễn ra ngày nào?')).delta).toContain('VKU CONCERT');
+    expect(external).not.toHaveBeenCalled();
+    const statement = (value: unknown) => [{ rank: 'normal', mainsnak: { datavalue: { value } } }];
+    const date = (day: string) =>
+      statement({
+        time: '+' + day + 'T00:00:00Z',
+        precision: 11,
+        calendarmodel: 'http://www.wikidata.org/entity/Q1985727',
+      });
+    external
+      .mockResolvedValueOnce(
+        Response.json({ search: [{ id: 'Q114977368', label: 'The Eras Tour' }] }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({
+          entities: {
+            Q114977368: {
+              claims: {
+                P31: statement({ id: 'Q1573906' }),
+                P580: date('2023-03-17'),
+                P582: date('2024-12-08'),
+              },
+            },
+          },
+        }),
+      );
+    const reply = await ask('The Eras Tour diễn ra khi nào?');
+    expect(reply.delta).toContain('17/03/2023');
+    expect(reply.links[0].href).toBe('https://www.wikidata.org/wiki/Q114977368');
+    const saved = await f
+      .http()
+      .get(api + 'history?conversationId=' + reply.conversationId)
+      .set(f.headers())
+      .expect(200);
+    expect(saved.body[0].links).toEqual(reply.links);
+    expect(external).toHaveBeenCalledTimes(2);
   });
   it('rejects guest attempts to supply role, owner or private UI state', async () => {
     await f

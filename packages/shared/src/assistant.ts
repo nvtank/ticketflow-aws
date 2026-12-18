@@ -63,3 +63,37 @@ export function assistantPages(role: string): Record<string, string[]> {
       return { ...common, login: ['Đăng nhập', '/login'], register: ['Đăng ký', '/register'] };
   }
 }
+// Shared by the search tool, API citation parser and chat history renderer.
+export const musicDomains = [
+  'billboard.com',
+  'grammy.com',
+  'allmusic.com',
+  'music.apple.com',
+  'musicbrainz.org',
+  'rollingstone.com',
+  'nme.com',
+  'pitchfork.com',
+  'setlist.fm',
+  'songkick.com',
+  'bandsintown.com',
+  'ticketmaster.com',
+  'livenation.com',
+  'livenation.asia',
+  'ticketbox.vn',
+  'vietcetera.com',
+  'billboardvn.vn',
+  'weverse.io',
+  'concertarchives.org',
+];
+
+export function musicSource(href: string) {
+  if (/^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(href)) return 'wikidata.org';
+  if (!/^https:\/\//.test(href) || href.length > 500 || /[\s\\]/.test(href)) return;
+  try {
+    const url = new URL(href);
+    if (url.username || url.password || url.port) return;
+    return musicDomains.find((d) => url.hostname === d || url.hostname.endsWith('.' + d));
+  } catch {
+    return;
+  }
+}

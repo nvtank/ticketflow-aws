@@ -6,6 +6,8 @@ import { booking, bookingIntent, priorSearch } from './booking';
 import type { Memory, Preferences } from './conversation';
 import { guideAnswer, guideFacts, guideTopic } from './guide';
 import { allowedTables, findArtist, localDate, lookup, lookupSchema } from './lookup';
+import { musicDate } from './music-dates';
+import { musicAnswer, musicOnly } from './music';
 import { composeReply, planQuestion } from './model';
 import { denied, navigate, pageLink, requestedPage, type PageLink } from './navigation';
 import { routeQuestion, unsafeQuestion } from './scope';
@@ -61,11 +63,7 @@ export async function respond(
     .replace(/\s+/g, ' ')
     .trim();
   const links = (...keys: string[]) => keys.flatMap((key) => pageLink(role, key) ?? []);
-  const refuse = {
-    answer:
-      'Tôi chỉ hỗ trợ các chức năng trên TickFlow. Bạn có thể mở mục Thao tác để chọn tính năng.',
-    links: links('guide'),
-  };
+  const refuse = { ...musicOnly, links: links('guide') };
   if (unsafeQuestion(q)) return refuse;
   if (
     role !== 'ORGANIZER' &&
@@ -95,10 +93,13 @@ export async function respond(
     });
     const matched = namedEvents(shows, question);
     const prior = priorSearch(q, memory);
+    const followUp =
+      /\b(nay|do|dang xem|o day|hien tai)\b/.test(q) ||
+      (/^(may gio|ngay nao|dia diem|dia chi|bao gio|khi nao)/.test(q) && q.split(' ').length < 6);
     const event =
       matched.length === 1
         ? matched[0]
-        : !matched.length
+        : !matched.length && followUp
           ? (shows.find((e) => e.slug === slug) ?? shows.find((e) => e.title === prior?.eventTitle))
           : undefined;
     if (event) {
@@ -161,16 +162,44 @@ export async function respond(
   const plan = simple
     ? undefined
     : await planQuestion(question, role, signal, previous, tables, memory);
+  if (!simple && !plan) {
+    const dateReply = await musicDate(db, question, signal, progress);
+    if (dateReply) return dateReply;
+    if (
+      /\b(nghe si|ca si|tieu su|album|bai hat|ca khuc|setlist|nhom nhac|grammy|ban nhac|tac pham|luu dien)\b/.test(
+        q,
+      ) &&
+      !/\b(mua|dat|gia ve|tim ve)\b/.test(q)
+    )
+      return {
+        answer: 'Tôi chưa xác minh được thông tin âm nhạc này. Bạn hãy thử lại sau.',
+        links: links('artists'),
+      };
+  }
   if (plan?.intent === 'navigate' && plan.page)
     return navigate(db, p, plan.page, question, plan.eventTitle ?? undefined);
   const intent =
     plan?.intent === 'approveNamed' ? 'approveNamed|' + (plan.target ?? '') : plan?.intent;
   const action = direct ? 'search' : routeQuestion(question, role, intent, previous);
   if (action === 'denied' || action === 'usersDenied') return { answer: denied };
+  const publicQuestion =
+    !direct &&
+    !/\b(tickflow|gia ve|mua ve|dat ve|con ve|ghe|thanh toan|doanh thu|duyet|don hang)\b/.test(q);
+  if (
+    plan &&
+    publicQuestion &&
+    (action === 'lookup' || action === 'search') &&
+    /\b(ngay dien|bieu dien khi nao|setlist|lineup|doi hinh|album|tieu su|ca khuc|bai hat|ngay sinh|giai thuong|sang tac|phat hanh|ra mat|luu dien|thanh vien nhom)\b/.test(
+      q,
+    )
+  ) {
+    return musicAnswer(db, question, plan, signal, progress);
+  }
+  if (action === 'music' && plan) return musicAnswer(db, question, plan, signal, progress);
   if (action === 'greeting')
     return {
       answer:
-        'Chào bạn! Bạn có thể hỏi tôi về TickFlow hoặc chọn một chức năng trong mục Thao tác.',
+        'Chào bạn! Bạn có thể hỏi tôi về nghệ sĩ, âm nhạc, lịch concert và cách đặt vé trên TickFlow.',
       links: links('events', 'tickets', 'dashboard'),
     };
   if (action === 'guide') {
@@ -262,7 +291,7 @@ export async function respond(
   if (
     action === 'artistSchedule' ||
     (action === 'search' &&
-      /lich (dien|show)|show nao|cac show|bieu dien o dau|concert nao/.test(q))
+      /lich (bieu dien|dien|show)|show nao|cac show|bieu dien o dau|concert nao/.test(q))
   ) {
     const artist = await findArtist(db, q, plan?.artist ?? memory.preferences?.artist);
     if (artist) {
@@ -271,6 +300,8 @@ export async function respond(
       const schedule = (await artistSchedule(db, artist.id)).filter(
         (e) => !city || fold(e.venue.city).includes(city),
       );
+      if (!schedule.length && plan && publicQuestion)
+        return musicAnswer(db, question, plan, signal, progress, true);
       return {
         answer: schedule.length
           ? artist.name + ' có ' + schedule.length + ' lịch diễn phù hợp.'
@@ -280,6 +311,8 @@ export async function respond(
         context: { artist: artist.name, city, options: schedule.slice(0, 12).map((e) => e.title) },
       };
     }
+    if (plan && publicQuestion && (action === 'artistSchedule' || !!plan.artist))
+      return musicAnswer(db, question, plan, signal, progress, true);
     if (action === 'artistSchedule')
       return { answer: 'Tôi chưa tìm thấy nghệ sĩ này.', links: links('artists') };
   }
@@ -316,6 +349,10 @@ export async function respond(
       if (namedEvents(events, q).length) return booking(db, role, q, memory);
     }
     if (action === 'refuse') return refuse;
+    return {
+      answer: 'Bạn muốn hỏi về nghệ sĩ, concert hay thao tác nào trên TickFlow?',
+      links: links('events', 'artists', 'guide'),
+    };
   }
   const read = async (query: unknown) => {
     progress('Tôi đang tra cứu dữ liệu trên TickFlow…');

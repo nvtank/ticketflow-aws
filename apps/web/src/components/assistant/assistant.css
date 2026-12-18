@@ -245,6 +245,14 @@
 .tf-chat button:disabled {
   opacity: 0.45;
 }
+.tf-citation {
+  font-size: 0.9em;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  overflow-wrap: anywhere;
+}
+
 .tf-prompt,
 .tf-total a {
   border-radius: 24px;
